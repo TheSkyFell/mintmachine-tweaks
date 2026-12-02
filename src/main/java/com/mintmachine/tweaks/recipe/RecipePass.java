@@ -71,6 +71,15 @@ public final class RecipePass {
     }
 
     public static void afterRead(RecipeManager manager, HolderLookup.Provider registries) {
+        try {
+            removeAfterReading(manager, registries);
+        } finally {
+            // The pass is over: let go of this reload's tag files
+            RecipeFilter.TAGS = RecipeFilter.NO_TAGS;
+        }
+    }
+
+    private static void removeAfterReading(RecipeManager manager, HolderLookup.Provider registries) {
         RecipeEdits.Result result = PENDING.remove(manager);
         if (result == null || !result.hasRemovals()) {
             return;

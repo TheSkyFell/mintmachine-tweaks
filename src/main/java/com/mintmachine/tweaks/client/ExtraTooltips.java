@@ -18,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
@@ -38,7 +39,8 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 public final class ExtraTooltips extends SimpleJsonResourceReloadListener {
     public static final String FOLDER = "mintmachine_tweaks/tooltips";
 
-    private static volatile Map<String, List<Component>> lines = Map.of();
+    /** Keyed by item, so a tooltip needs no id lookup and an id written without "minecraft:" still matches. */
+    private static volatile Map<Item, List<Component>> lines = Map.of();
 
     private ExtraTooltips() {
         super(new Gson(), FOLDER);
@@ -52,7 +54,7 @@ public final class ExtraTooltips extends SimpleJsonResourceReloadListener {
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager resources, ProfilerFiller profiler) {
-        Map<String, List<Component>> out = new HashMap<>();
+        Map<Item, List<Component>> out = new HashMap<>();
         int count = 0;
         for (Map.Entry<ResourceLocation, JsonElement> f : files.entrySet()) {
             try {
@@ -69,10 +71,11 @@ public final class ExtraTooltips extends SimpleJsonResourceReloadListener {
                     add.add(Component.literal(line).withStyle(ChatFormatting.GRAY));
                 }
                 for (String item : TagEdits.strings(o.get("items"))) {
-                    if (!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(item))) {
+                    ResourceLocation id = ResourceLocation.parse(item);
+                    if (!BuiltInRegistries.ITEM.containsKey(id)) {
                         continue;
                     }
-                    out.computeIfAbsent(item, k -> new ArrayList<>()).addAll(add);
+                    out.computeIfAbsent(BuiltInRegistries.ITEM.get(id), k -> new ArrayList<>()).addAll(add);
                     count++;
                 }
             } catch (Exception ex) {
@@ -84,11 +87,11 @@ public final class ExtraTooltips extends SimpleJsonResourceReloadListener {
     }
 
     private static void onTooltip(ItemTooltipEvent event) {
-        Map<String, List<Component>> map = lines;
+        Map<Item, List<Component>> map = lines;
         if (map.isEmpty() || event.getItemStack().isEmpty()) {
             return;
         }
-        List<Component> add = map.get(BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem()).toString());
+        List<Component> add = map.get(event.getItemStack().getItem());
         if (add != null) {
             event.getToolTip().addAll(add);
         }

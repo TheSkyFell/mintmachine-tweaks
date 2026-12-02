@@ -38,11 +38,15 @@ public abstract class RecipeFilter {
         }
     }
 
+    /** No tag has members: {@link #TAGS} outside the recipe pass. */
+    public static final Function<String, Set<String>> NO_TAGS = t -> Set.of();
+
     /**
      * Item tag members for {@code "output": "#tag"} filters, read from the datapacks' tag files (the game hasn't loaded
-     * tags when recipes are edited). Set by the recipe pass; empty otherwise.
+     * tags when recipes are edited). Set by the recipe pass for its duration; {@link #NO_TAGS} otherwise, so the tag
+     * files (and the resource manager they read from) aren't kept after a reload.
      */
-    public static volatile Function<String, Set<String>> TAGS = t -> Set.of();
+    public static volatile Function<String, Set<String>> TAGS = NO_TAGS;
 
     public abstract boolean test(Recipe r);
 
