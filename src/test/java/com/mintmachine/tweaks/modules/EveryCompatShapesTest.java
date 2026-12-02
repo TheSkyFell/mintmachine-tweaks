@@ -22,34 +22,42 @@ class EveryCompatShapesTest {
     static final class Set_ implements RecipeSet {
         final Map<String, JsonObject> map = new LinkedHashMap<>();
 
+        @Override
         public Iterable<Map.Entry<String, JsonObject>> all() {
             return map.entrySet();
         }
 
+        @Override
         public JsonObject get(String id) {
             return map.get(id);
         }
 
+        @Override
         public void add(String id, JsonObject json) {
             map.put(id, json);
         }
 
+        @Override
         public boolean remove(String id) {
             return map.remove(id) != null;
         }
 
+        @Override
         public boolean itemExists(String id) {
             return true;
         }
 
+        @Override
         public boolean modLoaded(String modId) {
             return true;
         }
 
+        @Override
         public Set<String> itemTag(String tag) {
             return Set.of();
         }
 
+        @Override
         public boolean conditionsMet(JsonObject json) {
             return true;
         }
