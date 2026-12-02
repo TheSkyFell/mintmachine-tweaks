@@ -1,5 +1,7 @@
 package com.mintmachine.tweaks.modules;
 
+import java.util.Map;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -14,25 +16,37 @@ final class Json {
         for (int i = 0; i < pairs.length; i += 2) {
             Object v = pairs[i + 1];
             String k = (String) pairs[i];
-            if (v instanceof JsonElement e) o.add(k, e.deepCopy());
-            else if (v instanceof String s) o.addProperty(k, s);
-            else if (v instanceof Number n) o.addProperty(k, n);
-            else if (v instanceof Boolean b) o.addProperty(k, b);
-            else throw new IllegalArgumentException("unsupported value for " + k);
+            if (v instanceof JsonElement e) {
+                o.add(k, e.deepCopy());
+            } else if (v instanceof String s) {
+                o.addProperty(k, s);
+            } else if (v instanceof Number n) {
+                o.addProperty(k, n);
+            } else if (v instanceof Boolean b) {
+                o.addProperty(k, b);
+            } else {
+                throw new IllegalArgumentException("unsupported value for " + k);
+            }
         }
         return o;
     }
 
     static JsonArray arr(JsonElement... items) {
         JsonArray a = new JsonArray();
-        for (JsonElement e : items) a.add(e.deepCopy());
+        for (JsonElement e : items) {
+            a.add(e.deepCopy());
+        }
         return a;
     }
 
     /** The element as a list: a list stays one, anything else becomes a one-entry list, null an empty one. */
     static JsonArray list(JsonElement e) {
-        if (e == null || e.isJsonNull()) return new JsonArray();
-        if (e.isJsonArray()) return e.getAsJsonArray().deepCopy();
+        if (e == null || e.isJsonNull()) {
+            return new JsonArray();
+        }
+        if (e.isJsonArray()) {
+            return e.getAsJsonArray().deepCopy();
+        }
         return arr(e);
     }
 
@@ -50,8 +64,12 @@ final class Json {
     static JsonObject result(JsonElement r) {
         JsonObject o = r.getAsJsonObject();
         String id = str(o, "id");
-        if (id == null) id = str(o, "item");
-        if (id == null) throw new IllegalArgumentException("a result without an id: " + r);
+        if (id == null) {
+            id = str(o, "item");
+        }
+        if (id == null) {
+            throw new IllegalArgumentException("a result without an id: " + r);
+        }
         return obj("id", id, "count", num(o, "count", 1));
     }
 
@@ -67,10 +85,14 @@ final class Json {
     /** A new recipe that loads only if its source does: the source's neoforge:conditions come first. */
     static JsonObject withConditionsOf(JsonObject source, JsonObject recipe) {
         JsonElement c = source.get(Conditions.KEY);
-        if (c == null) return recipe;
+        if (c == null) {
+            return recipe;
+        }
         JsonObject o = new JsonObject();
         o.add(Conditions.KEY, c.deepCopy());
-        for (var e : recipe.entrySet()) o.add(e.getKey(), e.getValue());
+        for (Map.Entry<String, JsonElement> e : recipe.entrySet()) {
+            o.add(e.getKey(), e.getValue());
+        }
         return o;
     }
 }

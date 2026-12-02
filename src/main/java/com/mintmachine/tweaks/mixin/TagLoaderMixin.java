@@ -23,10 +23,14 @@ abstract class TagLoaderMixin {
     @Final
     private String directory;
 
-    @Inject(method = "load(Lnet/minecraft/server/packs/resources/ResourceManager;)Ljava/util/Map;", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "load(Lnet/minecraft/server/packs/resources/ResourceManager;)Ljava/util/Map;", at = @At("RETURN"),
+            cancellable = true)
     private void mintmachine_tweaks$tagEdits(ResourceManager resources,
-                                             CallbackInfoReturnable<Map<ResourceLocation, List<TagLoader.EntryWithSource>>> cir) {
-        Map<ResourceLocation, List<TagLoader.EntryWithSource>> changed = TagPass.afterLoad(directory, resources, cir.getReturnValue());
-        if (changed != null) cir.setReturnValue(changed);
+            CallbackInfoReturnable<Map<ResourceLocation, List<TagLoader.EntryWithSource>>> cir) {
+        Map<ResourceLocation, List<TagLoader.EntryWithSource>> changed = TagPass.afterLoad(directory, resources,
+                cir.getReturnValue());
+        if (changed != null) {
+            cir.setReturnValue(changed);
+        }
     }
 }

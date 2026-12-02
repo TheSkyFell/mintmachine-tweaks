@@ -30,19 +30,32 @@ final class TagFiles {
 
     Set<String> items(String tag) {
         Set<String> cached = cache.get(tag);
-        if (cached != null) return cached;
+        if (cached != null) {
+            return cached;
+        }
         cache.put(tag, Set.of()); // guards against a tag that includes itself
         Set<String> out = new LinkedHashSet<>();
         Set<String> removed = new LinkedHashSet<>();
         ResourceLocation id = ResourceLocation.tryParse(tag);
         if (id != null) {
-            ResourceLocation file = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "tags/item/" + id.getPath() + ".json");
+            ResourceLocation file = ResourceLocation.fromNamespaceAndPath(id.getNamespace(),
+                    "tags/item/" + id.getPath() + ".json");
             for (Resource r : resources.getResourceStack(file)) {
                 try (Reader reader = r.openAsReader()) {
                     JsonObject o = JsonParser.parseReader(reader).getAsJsonObject();
-                    if (o.has("replace") && o.get("replace").getAsBoolean()) out.clear();
-                    if (o.has("values")) for (JsonElement e : o.getAsJsonArray("values")) add(e, out);
-                    if (o.has("remove")) for (JsonElement e : o.getAsJsonArray("remove")) add(e, removed);
+                    if (o.has("replace") && o.get("replace").getAsBoolean()) {
+                        out.clear();
+                    }
+                    if (o.has("values")) {
+                        for (JsonElement e : o.getAsJsonArray("values")) {
+                            add(e, out);
+                        }
+                    }
+                    if (o.has("remove")) {
+                        for (JsonElement e : o.getAsJsonArray("remove")) {
+                            add(e, removed);
+                        }
+                    }
                 } catch (Exception e) {
                     PackTweaks.LOG.warn("[Pack Tweaks] tag file {} skipped: {}", file, e.toString());
                 }
@@ -56,7 +69,10 @@ final class TagFiles {
 
     private void add(JsonElement e, Set<String> into) {
         String v = e.isJsonObject() ? e.getAsJsonObject().get("id").getAsString() : e.getAsString();
-        if (v.startsWith("#")) into.addAll(items(v.substring(1)));
-        else into.add(v);
+        if (v.startsWith("#")) {
+            into.addAll(items(v.substring(1)));
+        } else {
+            into.add(v);
+        }
     }
 }

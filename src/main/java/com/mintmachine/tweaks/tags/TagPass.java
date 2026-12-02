@@ -49,25 +49,36 @@ public final class TagPass {
 
     public static final List<TagModule> MODULES = new ArrayList<>();
 
-    private static final Map<ResourceManager, List<TagEdits.EditFile>> FILES = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Map<ResourceManager, List<TagEdits.EditFile>> FILES =
+            Collections.synchronizedMap(new WeakHashMap<>());
 
     /** Returns the map with the additions, or null if this registry has none. */
-    public static Map<ResourceLocation, List<TagLoader.EntryWithSource>> afterLoad(String directory, ResourceManager resources,
-                                                                               Map<ResourceLocation, List<TagLoader.EntryWithSource>> loaded) {
+    public static Map<ResourceLocation, List<TagLoader.EntryWithSource>> afterLoad(String directory,
+            ResourceManager resources, Map<ResourceLocation, List<TagLoader.EntryWithSource>> loaded) {
         List<TagEdits.EditFile> files = FILES.computeIfAbsent(resources, TagPass::loadFiles);
         Map<String, Map<String, List<String>>> bySource = new LinkedHashMap<>();
         Set<String> entries = null;
         Predicate<String> modLoaded = id -> ModList.get() != null && ModList.get().isLoaded(id);
         for (TagEdits.EditFile f : files) {
-            if (!directory.equals(dirOf(f.registry()))) continue;
-            if (entries == null) entries = entriesOf(f.registry());
-            if (entries == null) break;
+            if (!directory.equals(dirOf(f.registry()))) {
+                continue;
+            }
+            if (entries == null) {
+                entries = entriesOf(f.registry());
+            }
+            if (entries == null) {
+                break;
+            }
             bySource.put(f.name(), TagEdits.resolve(f, entries, modLoaded));
         }
         for (TagModule m : MODULES) {
-            if (!directory.equals(dirOf(m.registry()))) continue;
+            if (!directory.equals(dirOf(m.registry()))) {
+                continue;
+            }
             Set<String> e = entries != null ? entries : entriesOf(m.registry());
-            if (e == null) continue;
+            if (e == null) {
+                continue;
+            }
             entries = e;
             try {
                 bySource.put(m.name(), m.tags(e, modLoaded));
@@ -75,25 +86,34 @@ public final class TagPass {
                 PackTweaks.LOG.error("[Pack Tweaks] tag module {} failed; its tags are skipped", m.name(), ex);
             }
         }
-        if (bySource.isEmpty()) return null;
+        if (bySource.isEmpty()) {
+            return null;
+        }
         Map<ResourceLocation, List<TagLoader.EntryWithSource>> out = new HashMap<>(loaded);
         for (Map.Entry<String, Map<String, List<String>>> src : bySource.entrySet()) {
             String source = PackTweaks.MOD_ID + ":" + src.getKey();
             int count = 0;
             for (Map.Entry<String, List<String>> t : src.getValue().entrySet()) {
                 ResourceLocation tag = ResourceLocation.tryParse(t.getKey());
-                if (tag == null) continue;
+                if (tag == null) {
+                    continue;
+                }
                 List<TagLoader.EntryWithSource> list = new ArrayList<>(out.getOrDefault(tag, List.of()));
                 for (String id : t.getValue()) {
                     ResourceLocation rl = ResourceLocation.tryParse(id);
-                    if (rl == null) continue;
+                    if (rl == null) {
+                        continue;
+                    }
                     list.add(new TagLoader.EntryWithSource(TagEntry.optionalElement(rl), source));
                     count++;
                 }
                 out.put(tag, list);
             }
-            PackTweaks.LOG.info("[Pack Tweaks] {} ({}): {} tag(s), {} entries: {}", src.getKey(), directory, src.getValue().size(), count,
-                    src.getValue().entrySet().stream().map(e -> e.getKey() + " " + e.getValue()).collect(Collectors.joining("; ")));
+            String detail = src.getValue().entrySet().stream()
+                    .map(e -> e.getKey() + " " + e.getValue())
+                    .collect(Collectors.joining("; "));
+            PackTweaks.LOG.info("[Pack Tweaks] {} ({}): {} tag(s), {} entries: {}", src.getKey(), directory,
+                    src.getValue().size(), count, detail);
         }
         return out;
     }
@@ -106,17 +126,23 @@ public final class TagPass {
     private static Set<String> entriesOf(String registry) {
         ResourceLocation rl = ResourceLocation.tryParse(registry);
         Registry<?> reg = rl == null ? null : BuiltInRegistries.REGISTRY.get(rl);
-        if (reg == null) return null;
+        if (reg == null) {
+            return null;
+        }
         Set<String> out = new TreeSet<>();
-        for (ResourceLocation key : reg.keySet()) out.add(key.toString());
+        for (ResourceLocation key : reg.keySet()) {
+            out.add(key.toString());
+        }
         return out;
     }
 
     private static List<TagEdits.EditFile> loadFiles(ResourceManager resources) {
-        Map<ResourceLocation, Resource> found = new TreeMap<>(resources.listResources(TagEdits.FOLDER, rl -> rl.getPath().endsWith(".json")));
+        Map<ResourceLocation, Resource> found =
+                new TreeMap<>(resources.listResources(TagEdits.FOLDER, rl -> rl.getPath().endsWith(".json")));
         List<TagEdits.EditFile> files = new ArrayList<>();
         for (Map.Entry<ResourceLocation, Resource> e : found.entrySet()) {
-            String name = e.getKey().getNamespace() + ":" + e.getKey().getPath().substring(TagEdits.FOLDER.length() + 1).replace(".json", "");
+            String file = e.getKey().getPath().substring(TagEdits.FOLDER.length() + 1);
+            String name = e.getKey().getNamespace() + ":" + file.replace(".json", "");
             try (Reader reader = e.getValue().openAsReader()) {
                 files.add(TagEdits.parse(name, JsonParser.parseReader(reader).getAsJsonObject()));
             } catch (Exception ex) {

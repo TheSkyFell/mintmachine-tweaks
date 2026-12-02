@@ -41,7 +41,11 @@ public final class PackTweaks {
         RecipePass.MODULES.add(new BeltGrinderCopies());
         RecipePass.MODULES.add(new EveryCompatShapes());
         TagPass.MODULES.add(new CreateSaHidden());
-        if (ModList.get().isLoaded("curios")) CuriosSlotMerge.register();
-        if (FMLEnvironment.dist == Dist.CLIENT) ExtraTooltips.register(modBus);
+        if (ModList.get().isLoaded("curios")) {
+            CuriosSlotMerge.register();
+        }
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            ExtraTooltips.register(modBus);
+        }
     }
 }

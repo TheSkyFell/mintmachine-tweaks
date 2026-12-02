@@ -18,34 +18,60 @@ public final class Conditions {
 
     public static boolean met(JsonObject json, Predicate<String> modLoaded, Predicate<String> itemExists) {
         JsonElement c = json.get(KEY);
-        if (c == null || !c.isJsonArray()) return true;
-        for (JsonElement e : c.getAsJsonArray()) if (!test(e, modLoaded, itemExists)) return false;
+        if (c == null || !c.isJsonArray()) {
+            return true;
+        }
+        for (JsonElement e : c.getAsJsonArray()) {
+            if (!test(e, modLoaded, itemExists)) {
+                return false;
+            }
+        }
         return true;
     }
 
     static boolean test(JsonElement e, Predicate<String> modLoaded, Predicate<String> itemExists) {
-        if (!e.isJsonObject()) return true;
+        if (!e.isJsonObject()) {
+            return true;
+        }
         JsonObject o = e.getAsJsonObject();
         String type = RecipeJson.string(o, "type");
-        if (type == null) return true;
-        switch (type) {
-            case "neoforge:true": return true;
-            case "neoforge:false": return false;
-            case "neoforge:mod_loaded": return o.has("modid") && modLoaded.test(o.get("modid").getAsString());
-            case "neoforge:item_exists": return o.has("item") && itemExists.test(o.get("item").getAsString());
-            case "neoforge:not": return o.has("value") && !test(o.get("value"), modLoaded, itemExists);
-            case "neoforge:and": {
-                JsonArray a = o.getAsJsonArray("values");
-                if (a != null) for (JsonElement x : a) if (!test(x, modLoaded, itemExists)) return false;
+        if (type == null) {
+            return true;
+        }
+        return switch (type) {
+            case "neoforge:true" -> true;
+            case "neoforge:false" -> false;
+            case "neoforge:mod_loaded" -> o.has("modid") && modLoaded.test(o.get("modid").getAsString());
+            case "neoforge:item_exists" -> o.has("item") && itemExists.test(o.get("item").getAsString());
+            case "neoforge:not" -> o.has("value") && !test(o.get("value"), modLoaded, itemExists);
+            case "neoforge:and" -> all(o.getAsJsonArray("values"), modLoaded, itemExists);
+            case "neoforge:or" -> any(o.getAsJsonArray("values"), modLoaded, itemExists);
+            default -> true;
+        };
+    }
+
+    /** neoforge:and: true without a list. */
+    private static boolean all(JsonArray values, Predicate<String> modLoaded, Predicate<String> itemExists) {
+        if (values != null) {
+            for (JsonElement x : values) {
+                if (!test(x, modLoaded, itemExists)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /** neoforge:or: true without a list. */
+    private static boolean any(JsonArray values, Predicate<String> modLoaded, Predicate<String> itemExists) {
+        if (values == null) {
+            return true;
+        }
+        for (JsonElement x : values) {
+            if (test(x, modLoaded, itemExists)) {
                 return true;
             }
-            case "neoforge:or": {
-                JsonArray a = o.getAsJsonArray("values");
-                if (a == null) return true;
-                for (JsonElement x : a) if (test(x, modLoaded, itemExists)) return true;
-                return false;
-            }
-            default: return true;
         }
+        return false;
     }
 }
