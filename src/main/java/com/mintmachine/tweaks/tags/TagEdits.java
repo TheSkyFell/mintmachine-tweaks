@@ -2,6 +2,7 @@ package com.mintmachine.tweaks.tags;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -38,8 +39,7 @@ public final class TagEdits {
 
     /** One edit file, read. */
     public record EditFile(String name, String registry, List<String> requiresMods, int minMembers,
-            Map<String, List<String>> add, List<String> nameNamespaces, Map<String,
-            List<String>> byName) {}
+            Map<String, List<String>> add, List<String> nameNamespaces, Map<String, List<String>> byName) {}
 
     public static EditFile parse(String name, JsonObject o) {
         String registry = o.has("registry") ? o.get("registry").getAsString() : "minecraft:item";
@@ -51,10 +51,10 @@ public final class TagEdits {
         Map<String, List<String>> add = new LinkedHashMap<>();
         if (o.has("add")) {
             for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("add").entrySet()) {
-            if (!e.getKey().startsWith("_")) {
-                add.put(e.getKey(), strings(e.getValue()));
+                if (!e.getKey().startsWith("_")) {
+                    add.put(e.getKey(), strings(e.getValue()));
+                }
             }
-        }
         }
         List<String> namespaces = List.of();
         Map<String, List<String>> byName = new LinkedHashMap<>();
@@ -63,10 +63,10 @@ public final class TagEdits {
             namespaces = strings(b.get("namespaces"));
             if (b.has("tags")) {
                 for (Map.Entry<String, JsonElement> e : b.getAsJsonObject("tags").entrySet()) {
-                if (!e.getKey().startsWith("_")) {
-                    byName.put(e.getKey(), strings(e.getValue()));
+                    if (!e.getKey().startsWith("_")) {
+                        byName.put(e.getKey(), strings(e.getValue()));
+                    }
                 }
-            }
             }
         }
         return new EditFile(name, registry, requires, Math.max(1, min), add, namespaces, byName);
@@ -85,12 +85,13 @@ public final class TagEdits {
                 return out;
             }
         }
-        Set<String> exists = entries instanceof Set<String> set ? set : new java.util.HashSet<>(entries);
+        Set<String> exists = entries instanceof Set<String> set ? set : new HashSet<>(entries);
         Map<String, List<String>> byPath = new LinkedHashMap<>();
         Map<String, List<String>> byNamespace = new LinkedHashMap<>();
         for (String id : new TreeSet<>(entries)) {
             int i = id.indexOf(':');
-            String ns = id.substring(0, i), path = id.substring(i + 1);
+            String ns = id.substring(0, i);
+            String path = id.substring(i + 1);
             byNamespace.computeIfAbsent(ns, k -> new ArrayList<>()).add(id);
             if (f.nameNamespaces().contains(ns)) {
                 byPath.computeIfAbsent(path, k -> new ArrayList<>()).add(id);

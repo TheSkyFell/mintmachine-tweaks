@@ -28,21 +28,29 @@ public final class EveryCompatShapes implements RecipeModule {
     private static final Pattern PATH_UPRIGHT = Pattern.compile("^everycomp:mcp/botania/");
     private static final Pattern LOUVERED = Pattern.compile("^everycomp:mcw/.+_louvered_shutter$");
 
+    @Override
     public String name() {
         return "Every Compat shapes";
     }
 
+    @Override
     public String run(RecipeSet recipes) {
         if (!recipes.modLoaded("everycomp")) {
             return "Every Compat not installed";
         }
         List<Map.Entry<String, JsonObject>> changes = new ArrayList<>();
-        int paths = 0, pathsReady = 0, pathsReshaped = 0, pathsUpright = 0;
-        int louvered = 0, louveredReady = 0, louveredReshaped = 0;
+        int paths = 0;
+        int pathsReady = 0;
+        int pathsReshaped = 0;
+        int pathsUpright = 0;
+        int louvered = 0;
+        int louveredReady = 0;
+        int louveredReshaped = 0;
         List<String> unknown = new ArrayList<>();
         for (Map.Entry<String, JsonObject> e : recipes.all()) {
             String id = e.getKey();
-            boolean isPath = PATH.matcher(id).find(), isLouvered = LOUVERED.matcher(id).find();
+            boolean isPath = PATH.matcher(id).find();
+            boolean isLouvered = LOUVERED.matcher(id).find();
             if (!isPath && !isLouvered) {
                 continue;
             }
@@ -52,24 +60,26 @@ public final class EveryCompatShapes implements RecipeModule {
                 louvered++;
             }
             JsonObject j = e.getValue();
-            if (!RecipeJson.type(j).startsWith("minecraft:crafting_") || !j.has("result") || !j.get("result")
-                    .isJsonObject()) {
+            if (!RecipeJson.type(j).startsWith("minecraft:crafting_")
+                    || !j.has("result") || !j.get("result").isJsonObject()) {
                 unknown.add(id);
                 continue;
             }
-            boolean shaped = j.has("key") && j.get("key").isJsonObject() && j.has("pattern") && j.get("pattern")
-                    .isJsonArray();
+            boolean shaped = j.has("key") && j.get("key").isJsonObject()
+                    && j.has("pattern") && j.get("pattern").isJsonArray();
             if (isPath) {
                 boolean upright = PATH_UPRIGHT.matcher(id).find();
-                if (j.has("ingredients") && j.get("ingredients").isJsonArray() && j.getAsJsonArray("ingredients")
-                        .size() == 1) {
+                if (j.has("ingredients") && j.get("ingredients").isJsonArray()
+                        && j.getAsJsonArray("ingredients").size() == 1) {
                     // Macaw's old shape: one slab makes the paths
                     JsonObject made = Json.result(j.get("result"));
                     made.addProperty("count", made.get("count").getAsInt() * 2);
-                    changes.add(Map.entry(id, Json.withConditionsOf(j, Json.obj("type", "minecraft:crafting_shaped",
+                    changes.add(Map.entry(id, Json.withConditionsOf(j, Json.obj(
+                            "type", "minecraft:crafting_shaped",
                             "category", "misc",
-                            "pattern", twoSlabs("#", upright), "key", Json.obj("#",
-                            j.getAsJsonArray("ingredients").get(0)), "result", made))));
+                            "pattern", twoSlabs("#", upright),
+                            "key", Json.obj("#", j.getAsJsonArray("ingredients").get(0)),
+                            "result", made))));
                     pathsReshaped++;
                 } else if (shaped && j.getAsJsonObject("key").size() == 1) {
                     String k = j.getAsJsonObject("key").keySet().iterator().next();
@@ -94,10 +104,11 @@ public final class EveryCompatShapes implements RecipeModule {
                 String k = key.keySet().iterator().next();
                 if (key.size() == 1 && p.equals(strings(k, k, k))) {
                     // Macaw's old shape: three stacked slabs (Quark's vertical slab recipe)
-                    changes.add(Map.entry(id, Json.withConditionsOf(j, Json.obj("type", "minecraft:crafting_shaped",
+                    changes.add(Map.entry(id, Json.withConditionsOf(j, Json.obj(
+                            "type", "minecraft:crafting_shaped",
                             "category", "misc",
-                            "pattern", strings("B", "S", "B"), "key", Json.obj("B", key.get(k), "S", Json.obj("tag",
-                            "c:rods/wooden")),
+                            "pattern", strings("B", "S", "B"),
+                            "key", Json.obj("B", key.get(k), "S", Json.obj("tag", "c:rods/wooden")),
                             "result", Json.result(j.get("result"))))));
                     louveredReshaped++;
                 } else if (key.size() == 2 && isSlabStickSlab(key, p)) {
@@ -113,17 +124,17 @@ public final class EveryCompatShapes implements RecipeModule {
             recipes.add(c.getKey(), c.getValue());
         }
         String line = paths + " plank paths (" + pathsReady + " already two slabs, " + pathsUpright
-                + " turned upright, " +
-                pathsReshaped + " reshaped from one slab), " + louvered + " louvered shutters (" + louveredReady +
-                " already slab-stick-slab, " + louveredReshaped + " reshaped)";
+                + " turned upright, " + pathsReshaped + " reshaped from one slab), " + louvered
+                + " louvered shutters (" + louveredReady + " already slab-stick-slab, " + louveredReshaped
+                + " reshaped)";
         if (!unknown.isEmpty()) {
             String first = unknown.get(0);
             String json = String.valueOf(recipes.get(first));
             if (json.length() > 700) {
                 json = json.substring(0, 700) + "...";
             }
-            line += "; " + unknown.size() + " left alone (shape not recognised), e.g. " +
-                    unknown.subList(0, Math.min(5, unknown.size())) + "; " + first + " is " + json;
+            line += "; " + unknown.size() + " left alone (shape not recognised), e.g. "
+                    + unknown.subList(0, Math.min(5, unknown.size())) + "; " + first + " is " + json;
         }
         return line;
     }
@@ -146,7 +157,9 @@ public final class EveryCompatShapes implements RecipeModule {
                 return false;
             }
         }
-        String top = p.get(0).getAsString(), mid = p.get(1).getAsString(), bottom = p.get(2).getAsString();
+        String top = p.get(0).getAsString();
+        String mid = p.get(1).getAsString();
+        String bottom = p.get(2).getAsString();
         if (top.length() != 1 || mid.length() != 1 || !top.equals(bottom) || top.equals(mid)) {
             return false;
         }

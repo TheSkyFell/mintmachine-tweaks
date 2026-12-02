@@ -1,6 +1,7 @@
 package com.mintmachine.tweaks.recipe;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -44,8 +45,7 @@ public final class RecipeEdits {
     public record Swap(String old, Map<String, JsonObject> recipes) {}
 
     public record EditFile(String name, List<String> requiredMods, RecipeFilter remove, List<Replace> replaceInput,
-            List<Replace> replaceOutput, List<Replace> replaceFluid, List<Patch> patch,
-            List<Swap> swap) {}
+            List<Replace> replaceOutput, List<Replace> replaceFluid, List<Patch> patch, List<Swap> swap) {}
 
     /** What the JSON pass did, and what it leaves for the pass after the recipes are read. */
     public static final class Result {
@@ -101,25 +101,25 @@ public final class RecipeEdits {
         List<Patch> patches = new ArrayList<>();
         if (o.has("patch")) {
             for (JsonElement x : o.getAsJsonArray("patch")) {
-            JsonObject p = x.getAsJsonObject();
-            patches.add(new Patch(RecipeFilter.parse(p.get("filter")), p.getAsJsonObject("set")));
-        }
+                JsonObject p = x.getAsJsonObject();
+                patches.add(new Patch(RecipeFilter.parse(p.get("filter")), p.getAsJsonObject("set")));
+            }
         }
         List<Swap> swaps = new ArrayList<>();
         if (o.has("swap")) {
             for (JsonElement x : o.getAsJsonArray("swap")) {
-            JsonObject w = x.getAsJsonObject();
-            Map<String, JsonObject> in = new LinkedHashMap<>();
-            if (w.has("recipes")) {
-                for (Map.Entry<String, JsonElement> r : w.getAsJsonObject("recipes").entrySet()) {
-                    in.put(r.getKey(), r.getValue().getAsJsonObject());
+                JsonObject w = x.getAsJsonObject();
+                Map<String, JsonObject> in = new LinkedHashMap<>();
+                if (w.has("recipes")) {
+                    for (Map.Entry<String, JsonElement> r : w.getAsJsonObject("recipes").entrySet()) {
+                        in.put(r.getKey(), r.getValue().getAsJsonObject());
+                    }
                 }
+                if (w.has("id")) {
+                    in.put(w.get("id").getAsString(), w.getAsJsonObject("recipe"));
+                }
+                swaps.add(new Swap(w.get("old").getAsString(), in));
             }
-            if (w.has("id")) {
-                in.put(w.get("id").getAsString(), w.getAsJsonObject("recipe"));
-            }
-            swaps.add(new Swap(w.get("old").getAsString(), in));
-        }
         }
         return new EditFile(name, mods, remove, replaces(o.get("replace_input")), replaces(o.get("replace_output")),
                 replaces(o.get("replace_fluid")), patches, swaps);
@@ -165,13 +165,18 @@ public final class RecipeEdits {
         }
         result.removalsUseOutputs = result.removals.stream().anyMatch(RecipeFilter::usesOutputs);
 
+        // Recipe id to key, built once if any file swaps; a recipe swapped out by an earlier file is no longer in
+        // the map, so a later swap of it is skipped as before
+        Map<String, K> keys = null;
         for (EditFile f : active) {
             if (f.swap().isEmpty()) {
                 continue;
             }
-            Map<String, K> keys = new java.util.HashMap<>();
-            for (K k : recipes.keySet()) {
-                keys.put(idOf.apply(k), k);
+            if (keys == null) {
+                keys = new HashMap<>();
+                for (K k : recipes.keySet()) {
+                    keys.put(idOf.apply(k), k);
+                }
             }
             for (Swap w : f.swap()) {
                 K oldKey = keys.get(w.old());
@@ -184,7 +189,7 @@ public final class RecipeEdits {
                 for (Map.Entry<String, JsonObject> in : w.recipes().entrySet()) {
                     JsonObject fresh = in.getValue().deepCopy();
                     if (conds != null && conds.isJsonArray()) {
-                        com.google.gson.JsonArray all = conds.getAsJsonArray().deepCopy();
+                        JsonArray all = conds.getAsJsonArray().deepCopy();
                         JsonElement own = fresh.remove(Conditions.KEY);
                         if (own != null && own.isJsonArray()) {
                             all.addAll(own.getAsJsonArray());

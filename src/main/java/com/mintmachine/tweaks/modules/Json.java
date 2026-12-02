@@ -1,5 +1,7 @@
 package com.mintmachine.tweaks.modules;
 
+import java.util.Map;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -88,7 +90,7 @@ final class Json {
         }
         JsonObject o = new JsonObject();
         o.add(Conditions.KEY, c.deepCopy());
-        for (var e : recipe.entrySet()) {
+        for (Map.Entry<String, JsonElement> e : recipe.entrySet()) {
             o.add(e.getKey(), e.getValue());
         }
         return o;

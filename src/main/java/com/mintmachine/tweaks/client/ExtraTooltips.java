@@ -5,7 +5,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.mintmachine.tweaks.PackTweaks;
 import com.mintmachine.tweaks.tags.TagEdits;
 
@@ -39,7 +41,7 @@ public final class ExtraTooltips extends SimpleJsonResourceReloadListener {
     private static volatile Map<String, List<Component>> lines = Map.of();
 
     private ExtraTooltips() {
-        super(new com.google.gson.Gson(), FOLDER);
+        super(new Gson(), FOLDER);
     }
 
     public static void register(IEventBus modBus) {
@@ -54,7 +56,7 @@ public final class ExtraTooltips extends SimpleJsonResourceReloadListener {
         int count = 0;
         for (Map.Entry<ResourceLocation, JsonElement> f : files.entrySet()) {
             try {
-                var o = f.getValue().getAsJsonObject();
+                JsonObject o = f.getValue().getAsJsonObject();
                 boolean loaded = true;
                 for (String mod : TagEdits.strings(o.get("requires_mods"))) {
                     loaded &= ModList.get().isLoaded(mod);

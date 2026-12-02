@@ -22,10 +22,12 @@ public final class BeltGrinderCopies implements RecipeModule {
     private static final int TIME = 100;      // ticks, as the mod's own rose quartz recipe
     private static final int MAX_RESULTS = 4;
 
+    @Override
     public String name() {
         return "Belt Grinder";
     }
 
+    @Override
     public String run(RecipeSet recipes) {
         if (!recipes.modLoaded("vintage_grinder")) {
             return "Vintage Grinder not installed";
@@ -48,7 +50,8 @@ public final class BeltGrinderCopies implements RecipeModule {
         for (Map.Entry<String, JsonObject> e : sandpaper) {
             JsonObject j = e.getValue();
             JsonArray ings = j.has("ingredients") && j.get("ingredients").isJsonArray()
-                    ? j.getAsJsonArray("ingredients") : null;
+                    ? j.getAsJsonArray("ingredients")
+                    : null;
             JsonArray results = j.has("results") && j.get("results").isJsonArray() ? j.getAsJsonArray("results") : null;
             if (ings == null || results == null || ings.size() != 1 || results.isEmpty()) {
                 skipped.add(e.getKey());
@@ -62,8 +65,10 @@ public final class BeltGrinderCopies implements RecipeModule {
                 firstResults.add(results.get(i).deepCopy());
             }
             int time = Json.num(j, "processing_time", 0);
-            JsonObject copy = Json.obj("type", "vintage_grinder:polishing", "ingredients", ings, "results",
-                    firstResults,
+            JsonObject copy = Json.obj(
+                    "type", "vintage_grinder:polishing",
+                    "ingredients", ings,
+                    "results", firstResults,
                     "processing_time", time > 0 ? time : TIME);
             recipes.add("kubejs:belt_grinder/" + e.getKey().replace(':', '/'), Json.withConditionsOf(j, copy));
             added++;

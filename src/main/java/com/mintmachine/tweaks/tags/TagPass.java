@@ -49,14 +49,12 @@ public final class TagPass {
 
     public static final List<TagModule> MODULES = new ArrayList<>();
 
-    private static final Map<ResourceManager,
-            List<TagEdits.EditFile>> FILES = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Map<ResourceManager, List<TagEdits.EditFile>> FILES =
+            Collections.synchronizedMap(new WeakHashMap<>());
 
     /** Returns the map with the additions, or null if this registry has none. */
     public static Map<ResourceLocation, List<TagLoader.EntryWithSource>> afterLoad(String directory,
-            ResourceManager resources,
-                    Map<ResourceLocation,
-                    List<TagLoader.EntryWithSource>> loaded) {
+            ResourceManager resources, Map<ResourceLocation, List<TagLoader.EntryWithSource>> loaded) {
         List<TagEdits.EditFile> files = FILES.computeIfAbsent(resources, TagPass::loadFiles);
         Map<String, Map<String, List<String>>> bySource = new LinkedHashMap<>();
         Set<String> entries = null;
@@ -111,10 +109,11 @@ public final class TagPass {
                 }
                 out.put(tag, list);
             }
+            String detail = src.getValue().entrySet().stream()
+                    .map(e -> e.getKey() + " " + e.getValue())
+                    .collect(Collectors.joining("; "));
             PackTweaks.LOG.info("[Pack Tweaks] {} ({}): {} tag(s), {} entries: {}", src.getKey(), directory,
-                    src.getValue().size(), count,
-                    src.getValue().entrySet().stream().map(e -> e.getKey() + " " + e.getValue())
-                    .collect(Collectors.joining("; ")));
+                    src.getValue().size(), count, detail);
         }
         return out;
     }
@@ -138,12 +137,12 @@ public final class TagPass {
     }
 
     private static List<TagEdits.EditFile> loadFiles(ResourceManager resources) {
-        Map<ResourceLocation, Resource> found = new TreeMap<>(resources.listResources(TagEdits.FOLDER,
-                rl -> rl.getPath().endsWith(".json")));
+        Map<ResourceLocation, Resource> found =
+                new TreeMap<>(resources.listResources(TagEdits.FOLDER, rl -> rl.getPath().endsWith(".json")));
         List<TagEdits.EditFile> files = new ArrayList<>();
         for (Map.Entry<ResourceLocation, Resource> e : found.entrySet()) {
-            String name = e.getKey().getNamespace() + ":" + e.getKey().getPath().substring(TagEdits.FOLDER.length() + 1)
-                    .replace(".json", "");
+            String file = e.getKey().getPath().substring(TagEdits.FOLDER.length() + 1);
+            String name = e.getKey().getNamespace() + ":" + file.replace(".json", "");
             try (Reader reader = e.getValue().openAsReader()) {
                 files.add(TagEdits.parse(name, JsonParser.parseReader(reader).getAsJsonObject()));
             } catch (Exception ex) {

@@ -12,14 +12,17 @@ import com.mintmachine.tweaks.tags.TagPass;
  * item tag c:hidden_from_recipe_viewers while the tags load. Was the JEI part of create_sa_cleanup.js.
  */
 public final class CreateSaHidden implements TagPass.TagModule {
+    @Override
     public String name() {
         return "Create Stuff 'N Additions hidden from JEI";
     }
 
+    @Override
     public String registry() {
         return "minecraft:item";
     }
 
+    @Override
     public Map<String, List<String>> tags(Set<String> entries, Predicate<String> modLoaded) {
         if (!modLoaded.test("create_sa")) {
             return Map.of();

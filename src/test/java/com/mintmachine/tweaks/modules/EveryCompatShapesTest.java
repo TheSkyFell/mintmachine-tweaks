@@ -55,7 +55,8 @@ class EveryCompatShapesTest {
         }
     }
 
-    static final String TWO_SIDE = "{'type':'minecraft:crafting_shaped','category':'misc','pattern':['##'],'key':{'#':{'item':'%s'}},'result':{'id':'%s','count':6}}";
+    static final String TWO_SIDE = "{'type':'minecraft:crafting_shaped','category':'misc','pattern':['##'],"
+            + "'key':{'#':{'item':'%s'}},'result':{'id':'%s','count':6}}";
 
     @Test
     void copiesBuiltFromTheChangedMacawRecipes() {
@@ -66,7 +67,8 @@ class EveryCompatShapesTest {
                 "botania:livingwood_planks_slab", "everycomp:mcp/botania/livingwood_planks_path")));
         s.add("everycomp:mcw/quark/azalea_louvered_shutter",
                 json("{'type':'minecraft:crafting_shaped','pattern':['B','S','B'],"
-                + "'key':{'B':{'item':'quark:azalea_slab'},'S':{'tag':'c:rods/wooden'}},'result':{'id':'everycomp:mcw/quark/azalea_louvered_shutter','count':3}}"));
+                + "'key':{'B':{'item':'quark:azalea_slab'},'S':{'tag':'c:rods/wooden'}},"
+                + "'result':{'id':'everycomp:mcw/quark/azalea_louvered_shutter','count':3}}"));
         String line = new EveryCompatShapes().run(s);
         assertEquals("2 plank paths (1 already two slabs, 1 turned upright, 0 reshaped from one slab), 1 louvered "
                 + "shutters (1 already slab-stick-slab, 0 reshaped)", line);
@@ -84,10 +86,12 @@ class EveryCompatShapesTest {
         Set_ s = new Set_();
         s.add("everycomp:mcp/quark/azalea_planks_path",
                 json("{'neoforge:conditions':[{'type':'neoforge:mod_loaded','modid':'quark'}],"
-                + "'type':'minecraft:crafting_shapeless','ingredients':[{'item':'quark:azalea_slab'}],'result':{'id':'everycomp:mcp/quark/azalea_planks_path','count':3}}"));
+                + "'type':'minecraft:crafting_shapeless','ingredients':[{'item':'quark:azalea_slab'}],"
+                + "'result':{'id':'everycomp:mcp/quark/azalea_planks_path','count':3}}"));
         s.add("everycomp:mcw/quark/azalea_louvered_shutter",
                 json("{'type':'minecraft:crafting_shaped','pattern':['#','#','#'],"
-                + "'key':{'#':{'item':'quark:azalea_slab'}},'result':{'id':'everycomp:mcw/quark/azalea_louvered_shutter','count':3}}"));
+                + "'key':{'#':{'item':'quark:azalea_slab'}},"
+                + "'result':{'id':'everycomp:mcw/quark/azalea_louvered_shutter','count':3}}"));
         s.add("everycomp:mcw/quark/odd_louvered_shutter",
                 json("{'type':'minecraft:crafting_shapeless','ingredients':[],'result':{'id':'x:y'}}"));
         String line = new EveryCompatShapes().run(s);
@@ -105,12 +109,14 @@ class EveryCompatShapesTest {
     void slabStickSlabWhateverTheStickBecame() {
         Set_ s = new Set_();
         s.add("everycomp:mcw/x/y_louvered_shutter", json("{'type':'minecraft:crafting_shaped','pattern':['B','S','B'],"
-                + "'key':{'B':{'item':'x:y_slab'},'S':[{'item':'minecraft:stick'}]},'result':{'id':'everycomp:mcw/x/y_louvered_shutter','count':3}}"));
+                + "'key':{'B':{'item':'x:y_slab'},'S':[{'item':'minecraft:stick'}]},"
+                + "'result':{'id':'everycomp:mcw/x/y_louvered_shutter','count':3}}"));
         assertEquals("0 plank paths (0 already two slabs, 0 turned upright, 0 reshaped from one slab), 1 louvered "
                 + "shutters (1 already slab-stick-slab, 0 reshaped)",
                 new EveryCompatShapes().run(s));
         s.add("everycomp:mcw/x/z_louvered_shutter", json("{'type':'minecraft:crafting_shaped','pattern':['BSB'],"
-                + "'key':{'B':{'item':'x:z_slab'},'S':{'item':'minecraft:stick'}},'result':{'id':'everycomp:mcw/x/z_louvered_shutter','count':3}}"));
+                + "'key':{'B':{'item':'x:z_slab'},'S':{'item':'minecraft:stick'}},"
+                + "'result':{'id':'everycomp:mcw/x/z_louvered_shutter','count':3}}"));
         String line = new EveryCompatShapes().run(s);
         assertTrue(line.contains("1 left alone") && line.contains("everycomp:mcw/x/z_louvered_shutter is {"), line);
     }

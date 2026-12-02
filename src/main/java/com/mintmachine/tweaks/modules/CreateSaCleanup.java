@@ -1,9 +1,12 @@
 package com.mintmachine.tweaks.modules;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -34,7 +37,9 @@ public final class CreateSaCleanup implements RecipeModule {
             "create_sa:netherite_jetpack_chestplate", "create_nj:netherite_jetpack_chestplate");
     private static final List<String> ARMOR = List.of("helmet", "chestplate", "leggings", "boots");
     private static final List<String> SKIP_MODS = List.of("astralsorcery", "appliedas");
+    private static final Pattern SA_COPPER_OR_BRASS = Pattern.compile("^create_sa:(copper|brass)_(\\w+)$");
 
+    @Override
     public String name() {
         return "Create Stuff 'N Additions clean-up";
     }
@@ -44,10 +49,11 @@ public final class CreateSaCleanup implements RecipeModule {
         return hidden(recipes::modLoaded);
     }
 
-    static List<String> hidden(java.util.function.Predicate<String> modLoaded) {
+    static List<String> hidden(Predicate<String> modLoaded) {
         List<String> out = new ArrayList<>();
         for (ResourceLocation rl : BuiltInRegistries.ITEM.keySet()) {
-            String ns = rl.getNamespace(), path = rl.getPath();
+            String ns = rl.getNamespace();
+            String path = rl.getPath();
             boolean jetpack = path.contains("jetpack") && !KEEP_JETPACKS_FROM.contains(ns);
             boolean dupeGear = ns.equals(NAMESPACE) && SA_GEAR.matcher(path).matches();
             if (jetpack || dupeGear) {
@@ -66,17 +72,19 @@ public final class CreateSaCleanup implements RecipeModule {
         if (REPLACED_BY.containsKey(id)) {
             return REPLACED_BY.get(id);
         }
-        Matcher m = Pattern.compile("^create_sa:(copper|brass)_(\\w+)$").matcher(id);
+        Matcher m = SA_COPPER_OR_BRASS.matcher(id);
         if (!m.matches()) {
             return null;
         }
         if (m.group(1).equals("copper")) {
             return "minecraft:copper_" + m.group(2);
         }
-        return ARMOR.contains(m.group(2)) ? "create_ironworks:brass_armor_" + m.group(2) : "create_ironworks:brass_"
-                + m.group(2);
+        return ARMOR.contains(m.group(2))
+                ? "create_ironworks:brass_armor_" + m.group(2)
+                : "create_ironworks:brass_" + m.group(2);
     }
 
+    @Override
     public String run(RecipeSet recipes) {
         if (!recipes.modLoaded(NAMESPACE)) {
             return "Create Stuff 'N Additions not installed";
@@ -85,6 +93,7 @@ public final class CreateSaCleanup implements RecipeModule {
         if (hidden.isEmpty()) {
             return "nothing to hide";
         }
+        Set<String> hiddenIds = new HashSet<>(hidden);
         Map<String, String> swaps = new LinkedHashMap<>();
         for (String id : hidden) {
             String eq = equivalentOf(id);
@@ -92,11 +101,12 @@ public final class CreateSaCleanup implements RecipeModule {
                 swaps.put(id, eq);
             }
         }
-        List<String> removed = new ArrayList<>(), stillNeeded = new ArrayList<>();
+        List<String> removed = new ArrayList<>();
+        List<String> stillNeeded = new ArrayList<>();
         int changed = 0;
         for (Map.Entry<String, JsonObject> e : recipes.all()) {
             JsonObject j = e.getValue();
-            if (RecipeJson.outputs(j).stream().anyMatch(hidden::contains)) {
+            if (RecipeJson.outputs(j).stream().anyMatch(hiddenIds::contains)) {
                 removed.add(e.getKey());
                 continue;
             }
@@ -105,7 +115,7 @@ public final class CreateSaCleanup implements RecipeModule {
             if (SKIP_MODS.contains(mod) || type.startsWith("astralsorcery:")) {
                 continue;
             }
-            var inputs = RecipeJson.inputs(j);
+            Set<String> inputs = RecipeJson.inputs(j);
             boolean any = false;
             for (Map.Entry<String, String> s : swaps.entrySet()) {
                 if (inputs.contains(s.getKey())) {
@@ -114,14 +124,15 @@ public final class CreateSaCleanup implements RecipeModule {
             }
             if (any) {
                 changed++;
+                inputs = RecipeJson.inputs(j); // read again: the swaps changed them
             }
-            if (RecipeJson.inputs(j).stream().anyMatch(hidden::contains)) {
+            if (inputs.stream().anyMatch(hiddenIds::contains)) {
                 stillNeeded.add(e.getKey());
             }
         }
         removed.forEach(recipes::remove);
         return "hid " + hidden.size() + " items " + hidden + ", removed " + removed.size() + " recipes, " + changed
-                + " recipes take the kept equivalent" + (stillNeeded.isEmpty() ? "" : "; still using a hidden item: "
-                + stillNeeded);
+                + " recipes take the kept equivalent"
+                + (stillNeeded.isEmpty() ? "" : "; still using a hidden item: " + stillNeeded);
     }
 }
