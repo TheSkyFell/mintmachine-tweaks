@@ -21,7 +21,9 @@ public final class CreateSaHidden implements TagPass.TagModule {
     }
 
     public Map<String, List<String>> tags(Set<String> entries, Predicate<String> modLoaded) {
-        if (!modLoaded.test("create_sa")) return Map.of();
+        if (!modLoaded.test("create_sa")) {
+            return Map.of();
+        }
         List<String> hidden = CreateSaCleanup.hidden(modLoaded).stream().filter(entries::contains).toList();
         return hidden.isEmpty() ? Map.of() : Map.of("c:hidden_from_recipe_viewers", hidden);
     }

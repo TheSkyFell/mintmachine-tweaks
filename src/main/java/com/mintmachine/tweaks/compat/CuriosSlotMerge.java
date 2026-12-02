@@ -33,22 +33,34 @@ public final class CuriosSlotMerge {
     private static Holder<Attribute> attribute;
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, CurioAttributeModifierEvent.class, CuriosSlotMerge::onModifiers);
+        NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, CurioAttributeModifierEvent.class,
+                CuriosSlotMerge::onModifiers);
     }
 
     private static void onModifiers(CurioAttributeModifierEvent event) {
         SlotContext ctx = event.getSlotContext();
-        if (!SLOT.equals(ctx.identifier())) return;
+        if (!SLOT.equals(ctx.identifier())) {
+            return;
+        }
         ItemStack stack = event.getItemStack();
-        if (stack.isEmpty() || !RING.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString())) return;
+        if (stack.isEmpty() || !RING.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString())) {
+            return;
+        }
         if (!looked) {
             looked = true;
             attribute = BuiltInRegistries.ATTRIBUTE.getHolder(ATTRIBUTE).map(h -> (Holder<Attribute>) h).orElse(null);
-            if (attribute == null) PackTweaks.LOG.error("[Pack Tweaks] {} is not registered; the Ring of Grudged gets no bonus in the ring slot", ATTRIBUTE);
+            if (attribute == null) {
+                PackTweaks.LOG.error(
+                        "[Pack Tweaks] {} is not registered; the Ring of Grudged gets no bonus in the ring slot",
+                        ATTRIBUTE);
+            }
         }
-        if (attribute == null) return;
+        if (attribute == null) {
+            return;
+        }
         // One id per ring slot, so two rings in two slots both count (as they did in Cataclysm's two slots)
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("mintmachine", "ring_of_grudged_" + SLOT + "_" + ctx.index());
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("mintmachine",
+                "ring_of_grudged_" + SLOT + "_" + ctx.index());
         event.addModifier(attribute, new AttributeModifier(id, BONUS, AttributeModifier.Operation.ADD_VALUE));
     }
 }

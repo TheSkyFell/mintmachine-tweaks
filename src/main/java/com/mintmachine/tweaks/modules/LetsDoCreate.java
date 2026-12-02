@@ -36,15 +36,20 @@ import com.mintmachine.tweaks.recipe.RecipeSet;
  *   Vinery apple mashing        -> Millstone; apple fermenting and wine -> Mixer, with juice and a wine bottle
  * </pre>
  * Almost Unified runs afterwards, so these recipes use the merged items too. Skipped where another installed mod
- * already covers it: [Let's Do Addon] Compat turns crafting bowl recipes into Create mixing, and Farm &amp; Charm cooking
- * pot recipes into Farmer's Delight ones that Create: Central Kitchen lets the Mixer make. Corn kernels get no smoker
- * drying recipe (they make popcorn there). Ids: kubejs:letsdo/&lt;machine&gt;/&lt;source id&gt;. Was letsdo_create.js.
+ * already covers it: [Let's Do Addon] Compat turns crafting bowl recipes into Create mixing, and Farm &amp; Charm
+ * cooking pot recipes into Farmer's Delight ones that Create: Central Kitchen lets the Mixer make. Corn kernels get no
+ * smoker drying recipe (they make popcorn there). Ids: kubejs:letsdo/&lt;machine&gt;/&lt;source id&gt;. Was
+ * letsdo_create.js.
  */
 public final class LetsDoCreate implements RecipeModule {
-    private static final List<String> TYPES = List.of("minecraft:smoking", "minecraft:smelting", "farm_and_charm:cutting_board",
-            "farm_and_charm:mincer", "farm_and_charm:drying", "farm_and_charm:crafting_bowl", "farm_and_charm:pot_cooking",
-            "farm_and_charm:roaster", "farm_and_charm:stove", "farm_and_charm:cutting_board_assembly", "bakery:jam_cooking",
-            "brewery:brewing", "meadow:cooking", "meadow:cheese", "herbalbrews:kettle_brewing", "beachparty:palm_bar_mixing",
+    private static final List<String> TYPES = List.of("minecraft:smoking", "minecraft:smelting",
+            "farm_and_charm:cutting_board",
+            "farm_and_charm:mincer", "farm_and_charm:drying", "farm_and_charm:crafting_bowl",
+            "farm_and_charm:pot_cooking",
+            "farm_and_charm:roaster", "farm_and_charm:stove", "farm_and_charm:cutting_board_assembly",
+            "bakery:jam_cooking",
+            "brewery:brewing", "meadow:cooking", "meadow:cheese", "herbalbrews:kettle_brewing",
+            "beachparty:palm_bar_mixing",
             "vinery:apple_mashing", "vinery:apple_fermenting", "vinery:wine_fermentation");
     private static final Set<String> DRYING_SKIP = Set.of("cornexpansion:farm_and_charm/drying/dried_kernels");
 
@@ -61,17 +66,23 @@ public final class LetsDoCreate implements RecipeModule {
         made.clear();
         failed.clear();
         Map<String, List<Map.Entry<String, JsonObject>>> byType = new HashMap<>();
-        for (String t : TYPES) byType.put(t, new ArrayList<>());
+        for (String t : TYPES) {
+            byType.put(t, new ArrayList<>());
+        }
         for (Map.Entry<String, JsonObject> e : recipes.all()) {
             List<Map.Entry<String, JsonObject>> list = byType.get(RecipeJson.type(e.getValue()));
-            if (list != null && recipes.conditionsMet(e.getValue())) list.add(e);
+            if (list != null && recipes.conditionsMet(e.getValue())) {
+                list.add(e);
+            }
         }
         Set<String> cooked = new HashSet<>();
         for (String t : List.of("minecraft:smoking", "minecraft:smelting")) {
             for (var e : byType.get(t)) {
                 for (JsonElement i : Json.list(e.getValue().get("ingredient"))) {
                     String item = i.isJsonObject() ? Json.str(i.getAsJsonObject(), "item") : null;
-                    if (item != null) cooked.add(item);
+                    if (item != null) {
+                        cooked.add(item);
+                    }
                 }
             }
         }
@@ -79,30 +90,47 @@ public final class LetsDoCreate implements RecipeModule {
         boolean kitchen = recipes.modLoaded("create_central_kitchen");
 
         each(byType, "farm_and_charm:cutting_board", (j, id) -> add("cutting", id, j, Json.obj("type", "create:cutting",
-                "ingredients", Json.arr(j.get("ingredient")), "results", results(j.get("result")), "processing_time", 50)));
+                "ingredients", Json.arr(j.get("ingredient")), "results", results(j.get("result")),
+                "processing_time", 50)));
         each(byType, "farm_and_charm:mincer", (j, id) -> add("milling", id, j, Json.obj("type", "create:milling",
-                "ingredients", Json.arr(j.get("ingredient")), "results", results(j.get("result")), "processing_time", 100)));
+                "ingredients", Json.arr(j.get("ingredient")), "results", results(j.get("result")),
+                "processing_time", 100)));
         each(byType, "farm_and_charm:drying", (j, id) -> {
             JsonElement in = j.get("ingredient");
             String item = in != null && in.isJsonObject() ? Json.str(in.getAsJsonObject(), "item") : null;
-            if (item != null && cooked.contains(item)) return;
-            if (DRYING_SKIP.contains(id)) return;
-            add("drying", id, j, Json.obj("type", "minecraft:smoking", "ingredient", in, "result", Json.result(j.get("result")),
+            if (item != null && cooked.contains(item)) {
+                return;
+            }
+            if (DRYING_SKIP.contains(id)) {
+                return;
+            }
+            add("drying", id, j, Json.obj("type", "minecraft:smoking", "ingredient", in, "result",
+                    Json.result(j.get("result")),
                     "cookingtime", 300, "experience", 0.1));
         });
-        if (!compat) each(byType, "farm_and_charm:crafting_bowl", (j, id) -> add("mixing", id, j, Json.obj("type", "create:mixing",
+        if (!compat) {
+            each(byType, "farm_and_charm:crafting_bowl", (j, id) -> add("mixing", id, j, Json.obj("type",
+                    "create:mixing",
                 "ingredients", j.get("ingredients"), "results", Json.arr(Json.result(j.get("result"))))));
-        if (!(compat && kitchen)) each(byType, "farm_and_charm:pot_cooking", (j, id) -> heatedWithContainer(j, id,
+        }
+        if (!(compat && kitchen)) {
+            each(byType, "farm_and_charm:pot_cooking", (j, id) -> heatedWithContainer(j, id,
                 !(j.has("requireContainer") && !j.get("requireContainer").getAsBoolean())));
+        }
         each(byType, "farm_and_charm:roaster", (j, id) -> heatedWithContainer(j, id, true));
-        each(byType, "farm_and_charm:stove", (j, id) -> add("heated_compacting", id, j, Json.obj("type", "create:compacting",
-                "ingredients", j.get("ingredients"), "results", Json.arr(Json.result(j.get("result"))), "heat_requirement", "heated")));
-        each(byType, "farm_and_charm:cutting_board_assembly", (j, id) -> add("compacting", id, j, Json.obj("type", "create:compacting",
+        each(byType, "farm_and_charm:stove", (j, id) -> add("heated_compacting", id, j, Json.obj("type",
+                "create:compacting",
+                "ingredients", j.get("ingredients"), "results", Json.arr(Json.result(j.get("result"))),
+                "heat_requirement", "heated")));
+        each(byType, "farm_and_charm:cutting_board_assembly", (j, id) -> add("compacting", id, j, Json.obj("type",
+                "create:compacting",
                 "ingredients", j.get("ingredients"), "results", Json.arr(Json.result(j.get("result"))))));
         each(byType, "bakery:jam_cooking", (j, id) -> {
             JsonObject res = Json.result(j.get("result"));
             JsonArray ings = Json.list(j.get("ingredients"));
-            for (int i = 0; i < res.get("count").getAsInt(); i++) ings.add(Json.item("bakery:jar"));
+            for (int i = 0; i < res.get("count").getAsInt(); i++) {
+                ings.add(Json.item("bakery:jar"));
+            }
             add("heated_mixing", id, j, heatedMixing(ings, res));
         });
         each(byType, "brewery:brewing", (j, id) -> {
@@ -117,14 +145,17 @@ public final class LetsDoCreate implements RecipeModule {
             JsonArray ings = Json.list(j.get("ingredients"));
             if (j.has("liquid") && j.get("liquid").isJsonObject()) {
                 JsonObject liquid = j.getAsJsonObject("liquid");
-                if (!"meadow:water".equals(Json.str(liquid, "id"))) return; // only water has a Create equivalent
+                if (!"meadow:water".equals(Json.str(liquid, "id"))) {
+                    return; // only water has a Create equivalent
+                }
                 ings.add(Json.water(250 * Json.num(liquid, "amount", 1)));
             }
             add("heated_mixing", id, j, heatedMixing(ings, Json.result(j.get("result"))));
         });
         each(byType, "meadow:cheese", (j, id) -> add("compacting", id, j, Json.obj("type", "create:compacting",
                 "ingredients", Json.arr(j.get("bucket"), j.get("ingredient")),
-                "results", Json.arr(Json.result(j.get("result")), Json.obj("id", "meadow:wooden_bucket", "count", 1)))));
+                "results", Json.arr(Json.result(j.get("result")), Json.obj("id", "meadow:wooden_bucket",
+                "count", 1)))));
         each(byType, "herbalbrews:kettle_brewing", (j, id) -> {
             JsonArray ings = Json.list(j.get("ingredients"));
             ings.add(Json.water(250));
@@ -133,30 +164,49 @@ public final class LetsDoCreate implements RecipeModule {
         each(byType, "beachparty:palm_bar_mixing", (j, id) -> add("mixing", id, j, Json.obj("type", "create:mixing",
                 "ingredients", j.get("ingredients"), "results", Json.arr(Json.result(j.get("result"))))));
         each(byType, "vinery:apple_mashing", (j, id) -> add("milling", id, j, Json.obj("type", "create:milling",
-                "ingredients", Json.arr(j.get("input")), "results", Json.arr(Json.result(j.get("output"))), "processing_time", 100)));
+                "ingredients", Json.arr(j.get("input")), "results", Json.arr(Json.result(j.get("output"))),
+                "processing_time", 100)));
         each(byType, "vinery:apple_fermenting", (j, id) -> {
             JsonArray ings = Json.arr(j.get("input"));
-            if (bottleRequired(j)) ings.add(Json.item("vinery:wine_bottle"));
-            add("mixing", id, j, Json.obj("type", "create:mixing", "ingredients", ings, "results", Json.arr(Json.result(j.get("output")))));
+            if (bottleRequired(j)) {
+                ings.add(Json.item("vinery:wine_bottle"));
+            }
+            add("mixing", id, j, Json.obj("type", "create:mixing", "ingredients", ings, "results",
+                    Json.arr(Json.result(j.get("output")))));
         });
         each(byType, "vinery:wine_fermentation", (j, id) -> {
             JsonArray ings = Json.list(j.get("ingredients"));
-            if (j.has("juice") && j.get("juice").isJsonObject() && Json.num(j.getAsJsonObject("juice"), "amount", 0) > 0) {
+            if (j.has("juice") && j.get("juice").isJsonObject() && Json.num(j.getAsJsonObject("juice"), "amount",
+                    0) > 0) {
                 String t = String.valueOf(Json.str(j.getAsJsonObject("juice"), "type"));
-                ings.add(Json.item(t.equals("apple") ? "vinery:apple_juice" : "vinery:" + t.replace("_general", "") + "_grapejuice"));
+                ings.add(Json.item(t.equals("apple") ? "vinery:apple_juice" : "vinery:" + t.replace("_general",
+                        "") + "_grapejuice"));
             }
-            if (bottleRequired(j)) ings.add(Json.item("vinery:wine_bottle"));
-            add("mixing", id, j, Json.obj("type", "create:mixing", "ingredients", ings, "results", Json.arr(Json.result(j.get("result")))));
+            if (bottleRequired(j)) {
+                ings.add(Json.item("vinery:wine_bottle"));
+            }
+            add("mixing", id, j, Json.obj("type", "create:mixing", "ingredients", ings, "results",
+                    Json.arr(Json.result(j.get("result")))));
         });
 
-        for (Map.Entry<String, JsonObject> e : made.entrySet()) recipes.add(e.getKey(), e.getValue());
-        if (!failed.isEmpty()) PackTweaks.LOG.warn("[Pack Tweaks] Let's Do in Create skipped: {}", failed);
+        for (Map.Entry<String, JsonObject> e : made.entrySet()) {
+            recipes.add(e.getKey(), e.getValue());
+        }
+        if (!failed.isEmpty()) {
+            PackTweaks.LOG.warn("[Pack Tweaks] Let's Do in Create skipped: {}", failed);
+        }
         StringBuilder found = new StringBuilder();
-        if (made.isEmpty()) for (String t : TYPES) found.append(t).append(' ').append(byType.get(t).size()).append(", ");
-        return "added " + made.size() + " Create recipes for Let's Do workstations" + (made.isEmpty() ? " (found " + found + ")" : "");
+        if (made.isEmpty()) {
+            for (String t : TYPES) {
+                found.append(t).append(' ').append(byType.get(t).size()).append(", ");
+            }
+        }
+        return "added " + made.size() + " Create recipes for Let's Do workstations" + (made.isEmpty() ? " (found "
+                + found + ")" : "");
     }
 
-    private void each(Map<String, List<Map.Entry<String, JsonObject>>> byType, String type, BiConsumer<JsonObject, String> fn) {
+    private void each(Map<String, List<Map.Entry<String, JsonObject>>> byType, String type, BiConsumer<JsonObject,
+            String> fn) {
         for (Map.Entry<String, JsonObject> e : byType.get(type)) {
             try {
                 fn.accept(e.getValue(), e.getKey());
@@ -176,24 +226,32 @@ public final class LetsDoCreate implements RecipeModule {
         if (needContainer && j.has("container") && j.get("container").isJsonObject()) {
             JsonObject c = j.getAsJsonObject("container");
             String cid = Json.str(c, "id");
-            if (cid == null) cid = Json.str(c, "item");
-            if (cid != null) ings.add(Json.item(cid));
+            if (cid == null) {
+                cid = Json.str(c, "item");
+            }
+            if (cid != null) {
+                ings.add(Json.item(cid));
+            }
         }
         add("heated_mixing", id, j, heatedMixing(ings, Json.result(j.get("result"))));
     }
 
     private static JsonObject heatedMixing(JsonArray ings, JsonObject result) {
-        return Json.obj("type", "create:mixing", "ingredients", ings, "results", Json.arr(result), "heat_requirement", "heated");
+        return Json.obj("type", "create:mixing", "ingredients", ings, "results", Json.arr(result), "heat_requirement",
+                "heated");
     }
 
     private static JsonArray results(JsonElement r) {
         JsonArray out = new JsonArray();
-        for (JsonElement e : Json.list(r)) out.add(Json.result(e));
+        for (JsonElement e : Json.list(r)) {
+            out.add(Json.result(e));
+        }
         return out;
     }
 
     private static boolean bottleRequired(JsonObject j) {
         return j.has("wine_bottle") && j.get("wine_bottle").isJsonObject()
-                && j.getAsJsonObject("wine_bottle").has("required") && j.getAsJsonObject("wine_bottle").get("required").getAsBoolean();
+                && j.getAsJsonObject("wine_bottle").has("required") && j.getAsJsonObject("wine_bottle").get("required")
+                .getAsBoolean();
     }
 }

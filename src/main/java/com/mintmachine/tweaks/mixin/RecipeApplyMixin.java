@@ -28,7 +28,7 @@ abstract class RecipeApplyMixin {
     @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
             at = @At("TAIL"))
     private void mintmachine_tweaks$afterRead(Map<ResourceLocation, JsonElement> json, ResourceManager resources,
-                                              ProfilerFiller profiler, CallbackInfo ci) {
+            ProfilerFiller profiler, CallbackInfo ci) {
         RecipePass.afterRead((RecipeManager) (Object) this, registries);
     }
 }

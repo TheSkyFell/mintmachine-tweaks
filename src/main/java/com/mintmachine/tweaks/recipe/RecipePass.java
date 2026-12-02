@@ -39,25 +39,31 @@ public final class RecipePass {
 
     private static final Map<Object, RecipeEdits.Result> PENDING = Collections.synchronizedMap(new WeakHashMap<>());
 
-    public static void beforeRead(Object manager, Map<ResourceLocation, JsonElement> recipes, ResourceManager resources) {
+    public static void beforeRead(Object manager, Map<ResourceLocation, JsonElement> recipes,
+            ResourceManager resources) {
         long start = System.nanoTime();
         List<RecipeEdits.EditFile> files = loadEditFiles(resources);
         TagFiles tags = new TagFiles(resources);
         RecipeFilter.TAGS = tags::items;
-        RecipeEdits.Result result = RecipeEdits.apply(recipes, ResourceLocation::toString, files, RecipePass::modLoaded);
+        RecipeEdits.Result result = RecipeEdits.apply(recipes, ResourceLocation::toString, files,
+                RecipePass::modLoaded);
         result.pendingAdds.forEach((id, json) -> recipes.put(ResourceLocation.parse(id), json));
-        if (!result.swapsSkipped.isEmpty()) PackTweaks.LOG.info("[Pack Tweaks] swaps left alone (recipe not there): {}", result.swapsSkipped);
+        if (!result.swapsSkipped.isEmpty()) {
+            PackTweaks.LOG.info("[Pack Tweaks] swaps left alone (recipe not there): {}", result.swapsSkipped);
+        }
         PENDING.put(manager, result);
         int removed = result.removedByFile.values().stream().mapToInt(Integer::intValue).sum();
         int changed = result.changedByFile.values().stream().mapToInt(Integer::intValue).sum();
-        PackTweaks.LOG.info("[Pack Tweaks] {} recipe edit file(s): {} recipe(s) removed {}, {} changed {}", files.size(),
+        PackTweaks.LOG.info("[Pack Tweaks] {} recipe edit file(s): {} recipe(s) removed {}, {} changed {}",
+                files.size(),
                 removed, result.removedByFile, changed, result.changedByFile);
         GameRecipeSet set = new GameRecipeSet(recipes, tags);
         for (RecipeModule m : MODULES) {
             long t = System.nanoTime();
             try {
                 String line = m.run(set);
-                PackTweaks.LOG.info("[Pack Tweaks] {}: {} ({} ms)", m.name(), line, (System.nanoTime() - t) / 1_000_000);
+                PackTweaks.LOG.info("[Pack Tweaks] {}: {} ({} ms)", m.name(), line,
+                        (System.nanoTime() - t) / 1_000_000);
             } catch (Exception e) {
                 PackTweaks.LOG.error("[Pack Tweaks] {} failed; its recipe changes are skipped", m.name(), e);
             }
@@ -67,26 +73,37 @@ public final class RecipePass {
 
     public static void afterRead(RecipeManager manager, HolderLookup.Provider registries) {
         RecipeEdits.Result result = PENDING.remove(manager);
-        if (result == null || !result.hasRemovals()) return;
+        if (result == null || !result.hasRemovals()) {
+            return;
+        }
         List<RecipeHolder<?>> keep = new ArrayList<>();
         List<String> gone = new ArrayList<>();
         for (RecipeHolder<?> h : manager.getRecipes()) {
             String id = h.id().toString();
             ResourceLocation typeKey = BuiltInRegistries.RECIPE_TYPE.getKey(h.value().getType());
             String type = typeKey == null ? "" : typeKey.toString();
-            if (result.removeAfterReading(id, type, () -> inputs(h), () -> outputs(h, registries))) gone.add(id);
-            else keep.add(h);
+            if (result.removeAfterReading(id, type, () -> inputs(h), () -> outputs(h, registries))) {
+                gone.add(id);
+            } else {
+                keep.add(h);
+            }
         }
-        if (gone.isEmpty()) return;
+        if (gone.isEmpty()) {
+            return;
+        }
         manager.replaceRecipes(keep);
-        PackTweaks.LOG.info("[Pack Tweaks] removed {} more recipe(s) once loaded (added in code, or results the JSON pass couldn't read): {}", gone.size(), gone);
+        PackTweaks.LOG.info(
+                "[Pack Tweaks] removed {} more recipe(s) once loaded (added in code, or results the JSON pass "
+                + "couldn't read): {}", gone.size(), gone);
     }
 
     private static Set<String> inputs(RecipeHolder<?> h) {
         Set<String> out = new LinkedHashSet<>();
         try {
             for (Ingredient i : h.value().getIngredients()) {
-                for (ItemStack s : i.getItems()) out.add(BuiltInRegistries.ITEM.getKey(s.getItem()).toString());
+                for (ItemStack s : i.getItems()) {
+                    out.add(BuiltInRegistries.ITEM.getKey(s.getItem()).toString());
+                }
             }
         } catch (RuntimeException ignored) {
             // a recipe that can't list its ingredients yet: no input filter matches it
@@ -97,7 +114,9 @@ public final class RecipePass {
     private static Set<String> outputs(RecipeHolder<?> h, HolderLookup.Provider registries) {
         try {
             ItemStack s = h.value().getResultItem(registries);
-            if (s != null && !s.isEmpty()) return Set.of(BuiltInRegistries.ITEM.getKey(s.getItem()).toString());
+            if (s != null && !s.isEmpty()) {
+                return Set.of(BuiltInRegistries.ITEM.getKey(s.getItem()).toString());
+            }
         } catch (RuntimeException ignored) {
             // a recipe whose result depends on its inputs
         }
@@ -114,10 +133,12 @@ public final class RecipePass {
     }
 
     private static List<RecipeEdits.EditFile> loadEditFiles(ResourceManager resources) {
-        Map<ResourceLocation, Resource> found = new TreeMap<>(resources.listResources(RecipeEdits.FOLDER, rl -> rl.getPath().endsWith(".json")));
+        Map<ResourceLocation, Resource> found = new TreeMap<>(resources.listResources(RecipeEdits.FOLDER,
+                rl -> rl.getPath().endsWith(".json")));
         List<RecipeEdits.EditFile> files = new ArrayList<>();
         for (Map.Entry<ResourceLocation, Resource> e : found.entrySet()) {
-            String name = e.getKey().getNamespace() + ":" + e.getKey().getPath().substring(RecipeEdits.FOLDER.length() + 1).replace(".json", "");
+            String name = e.getKey().getNamespace() + ":" + e.getKey().getPath().substring(RecipeEdits.FOLDER.length()
+                    + 1).replace(".json", "");
             try (Reader reader = e.getValue().openAsReader()) {
                 files.add(RecipeEdits.parse(name, JsonParser.parseReader(reader).getAsJsonObject()));
             } catch (Exception ex) {
@@ -144,7 +165,9 @@ public final class RecipePass {
         public Iterable<Map.Entry<String, JsonObject>> all() {
             List<Map.Entry<String, JsonObject>> list = new ArrayList<>(map.size());
             for (Map.Entry<ResourceLocation, JsonElement> e : map.entrySet()) {
-                if (e.getValue().isJsonObject()) list.add(Map.entry(e.getKey().toString(), e.getValue().getAsJsonObject()));
+                if (e.getValue().isJsonObject()) {
+                    list.add(Map.entry(e.getKey().toString(), e.getValue().getAsJsonObject()));
+                }
             }
             return list;
         }

@@ -35,10 +35,15 @@ public final class JeiKeepPlugin implements IModPlugin {
         List<ItemStack> stacks = new ArrayList<>();
         for (String id : KEEP_IN_JEI) {
             ResourceLocation rl = ResourceLocation.tryParse(id);
-            if (rl != null && BuiltInRegistries.ITEM.containsKey(rl)) stacks.add(new ItemStack(BuiltInRegistries.ITEM.get(rl)));
+            if (rl != null && BuiltInRegistries.ITEM.containsKey(rl)) {
+                stacks.add(new ItemStack(BuiltInRegistries.ITEM.get(rl)));
+            }
         }
-        if (stacks.isEmpty()) return;
+        if (stacks.isEmpty()) {
+            return;
+        }
         runtime.getIngredientManager().addIngredientsAtRuntime(VanillaTypes.ITEM_STACK, stacks);
-        PackTweaks.LOG.info("[Pack Tweaks] {} workbenches and chisels from hidden creative tabs added back to JEI", stacks.size());
+        PackTweaks.LOG.info("[Pack Tweaks] {} workbenches and chisels from hidden creative tabs added back to JEI",
+                stacks.size());
     }
 }

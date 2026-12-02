@@ -44,7 +44,8 @@ public final class RecipeEdits {
     public record Swap(String old, Map<String, JsonObject> recipes) {}
 
     public record EditFile(String name, List<String> requiredMods, RecipeFilter remove, List<Replace> replaceInput,
-                           List<Replace> replaceOutput, List<Replace> replaceFluid, List<Patch> patch, List<Swap> swap) {}
+            List<Replace> replaceOutput, List<Replace> replaceFluid, List<Patch> patch,
+            List<Swap> swap) {}
 
     /** What the JSON pass did, and what it leaves for the pass after the recipes are read. */
     public static final class Result {
@@ -62,12 +63,21 @@ public final class RecipeEdits {
          * After reading: whether a recipe should go too. Only recipes the JSON pass never saw (added in code) are
          * checked, and recipes whose results it couldn't read when a removal looks at results.
          */
-        public boolean removeAfterReading(String id, String type, Supplier<Set<String>> inputs, Supplier<Set<String>> outputs) {
-            if (removals.isEmpty()) return false;
+        public boolean removeAfterReading(String id, String type, Supplier<Set<String>> inputs,
+                Supplier<Set<String>> outputs) {
+            if (removals.isEmpty()) {
+                return false;
+            }
             boolean unseen = !seen.contains(id);
-            if (!unseen && !(removalsUseOutputs && unknownOutputs.contains(id))) return false;
+            if (!unseen && !(removalsUseOutputs && unknownOutputs.contains(id))) {
+                return false;
+            }
             RecipeFilter.Recipe r = RecipeFilter.of(id, type, inputs, outputs);
-            for (RecipeFilter f : removals) if (f.test(r)) return true;
+            for (RecipeFilter f : removals) {
+                if (f.test(r)) {
+                    return true;
+                }
+            }
             return false;
         }
 
@@ -78,24 +88,38 @@ public final class RecipeEdits {
 
     public static EditFile parse(String name, JsonObject o) {
         List<String> mods = new ArrayList<>();
-        if (o.has("required_mods")) for (JsonElement m : o.getAsJsonArray("required_mods")) mods.add(m.getAsString());
+        if (o.has("required_mods")) {
+            for (JsonElement m : o.getAsJsonArray("required_mods")) {
+                mods.add(m.getAsString());
+            }
+        }
         RecipeFilter remove = null;
         if (o.has("remove")) {
             JsonElement r = o.get("remove");
             remove = RecipeFilter.parse(r.isJsonArray() ? r : wrap(r));
         }
         List<Patch> patches = new ArrayList<>();
-        if (o.has("patch")) for (JsonElement x : o.getAsJsonArray("patch")) {
+        if (o.has("patch")) {
+            for (JsonElement x : o.getAsJsonArray("patch")) {
             JsonObject p = x.getAsJsonObject();
             patches.add(new Patch(RecipeFilter.parse(p.get("filter")), p.getAsJsonObject("set")));
         }
+        }
         List<Swap> swaps = new ArrayList<>();
-        if (o.has("swap")) for (JsonElement x : o.getAsJsonArray("swap")) {
+        if (o.has("swap")) {
+            for (JsonElement x : o.getAsJsonArray("swap")) {
             JsonObject w = x.getAsJsonObject();
             Map<String, JsonObject> in = new LinkedHashMap<>();
-            if (w.has("recipes")) for (Map.Entry<String, JsonElement> r : w.getAsJsonObject("recipes").entrySet()) in.put(r.getKey(), r.getValue().getAsJsonObject());
-            if (w.has("id")) in.put(w.get("id").getAsString(), w.getAsJsonObject("recipe"));
+            if (w.has("recipes")) {
+                for (Map.Entry<String, JsonElement> r : w.getAsJsonObject("recipes").entrySet()) {
+                    in.put(r.getKey(), r.getValue().getAsJsonObject());
+                }
+            }
+            if (w.has("id")) {
+                in.put(w.get("id").getAsString(), w.getAsJsonObject("recipe"));
+            }
             swaps.add(new Swap(w.get("old").getAsString(), in));
+        }
         }
         return new EditFile(name, mods, remove, replaces(o.get("replace_input")), replaces(o.get("replace_output")),
                 replaces(o.get("replace_fluid")), patches, swaps);
@@ -109,7 +133,9 @@ public final class RecipeEdits {
 
     private static List<Replace> replaces(JsonElement e) {
         List<Replace> out = new ArrayList<>();
-        if (e == null) return out;
+        if (e == null) {
+            return out;
+        }
         for (JsonElement x : e.getAsJsonArray()) {
             JsonObject o = x.getAsJsonObject();
             RecipeFilter f = o.has("filter") ? RecipeFilter.parse(o.get("filter")) : null;
@@ -124,19 +150,29 @@ public final class RecipeEdits {
      * entries that aren't JSON objects are left alone.
      */
     public static <K> Result apply(Map<K, JsonElement> recipes, Function<K, String> idOf, List<EditFile> files,
-                                   Predicate<String> modLoaded) {
+            Predicate<String> modLoaded) {
         Result result = new Result();
         List<EditFile> active = new ArrayList<>();
         for (EditFile f : files) {
-            if (f.requiredMods().stream().allMatch(modLoaded)) active.add(f);
+            if (f.requiredMods().stream().allMatch(modLoaded)) {
+                active.add(f);
+            }
         }
-        for (EditFile f : active) if (f.remove() != null) result.removals.add(f.remove());
+        for (EditFile f : active) {
+            if (f.remove() != null) {
+                result.removals.add(f.remove());
+            }
+        }
         result.removalsUseOutputs = result.removals.stream().anyMatch(RecipeFilter::usesOutputs);
 
         for (EditFile f : active) {
-            if (f.swap().isEmpty()) continue;
+            if (f.swap().isEmpty()) {
+                continue;
+            }
             Map<String, K> keys = new java.util.HashMap<>();
-            for (K k : recipes.keySet()) keys.put(idOf.apply(k), k);
+            for (K k : recipes.keySet()) {
+                keys.put(idOf.apply(k), k);
+            }
             for (Swap w : f.swap()) {
                 K oldKey = keys.get(w.old());
                 JsonElement old = oldKey == null ? null : recipes.get(oldKey);
@@ -150,10 +186,14 @@ public final class RecipeEdits {
                     if (conds != null && conds.isJsonArray()) {
                         com.google.gson.JsonArray all = conds.getAsJsonArray().deepCopy();
                         JsonElement own = fresh.remove(Conditions.KEY);
-                        if (own != null && own.isJsonArray()) all.addAll(own.getAsJsonArray());
+                        if (own != null && own.isJsonArray()) {
+                            all.addAll(own.getAsJsonArray());
+                        }
                         JsonObject ordered = new JsonObject();
                         ordered.add(Conditions.KEY, all);
-                        for (Map.Entry<String, JsonElement> e : fresh.entrySet()) ordered.add(e.getKey(), e.getValue());
+                        for (Map.Entry<String, JsonElement> e : fresh.entrySet()) {
+                            ordered.add(e.getKey(), e.getValue());
+                        }
                         fresh = ordered;
                     }
                     result.pendingAdds.put(in.getKey(), fresh);
@@ -167,7 +207,9 @@ public final class RecipeEdits {
             Map.Entry<K, JsonElement> e = it.next();
             String id = idOf.apply(e.getKey());
             result.seen.add(id);
-            if (!e.getValue().isJsonObject()) continue;
+            if (!e.getValue().isJsonObject()) {
+                continue;
+            }
             JsonObject json = e.getValue().getAsJsonObject();
             RecipeFilter.Recipe r = RecipeFilter.of(id, json);
             String removedBy = null;
@@ -182,7 +224,9 @@ public final class RecipeEdits {
                 result.removedByFile.merge(removedBy, 1, Integer::sum);
                 continue;
             }
-            if (result.removalsUseOutputs && r.outputs().isEmpty()) result.unknownOutputs.add(id);
+            if (result.removalsUseOutputs && r.outputs().isEmpty()) {
+                result.unknownOutputs.add(id);
+            }
             for (EditFile f : active) {
                 int changed = 0;
                 for (Replace rep : f.replaceInput()) {
@@ -197,17 +241,23 @@ public final class RecipeEdits {
                 }
                 for (Patch p : f.patch()) {
                     if (p.filter().test(r)) {
-                        for (Map.Entry<String, JsonElement> e2 : p.set().entrySet()) json.add(e2.getKey(), e2.getValue().deepCopy());
+                        for (Map.Entry<String, JsonElement> e2 : p.set().entrySet()) {
+                            json.add(e2.getKey(), e2.getValue().deepCopy());
+                        }
                         changed++;
                     }
                 }
                 for (Replace rep : f.replaceOutput()) {
-                    if (rep.from().startsWith("#")) continue;
+                    if (rep.from().startsWith("#")) {
+                        continue;
+                    }
                     if (r.outputs().contains(rep.from()) && (rep.filter() == null || rep.filter().test(r))) {
                         changed += RecipeJson.replaceOutput(json, rep.from(), rep.to().getAsString());
                     }
                 }
-                if (changed > 0) result.changedByFile.merge(f.name(), 1, Integer::sum);
+                if (changed > 0) {
+                    result.changedByFile.merge(f.name(), 1, Integer::sum);
+                }
             }
         }
         return result;

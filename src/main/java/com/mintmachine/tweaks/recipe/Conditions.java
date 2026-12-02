@@ -18,16 +18,26 @@ public final class Conditions {
 
     public static boolean met(JsonObject json, Predicate<String> modLoaded, Predicate<String> itemExists) {
         JsonElement c = json.get(KEY);
-        if (c == null || !c.isJsonArray()) return true;
-        for (JsonElement e : c.getAsJsonArray()) if (!test(e, modLoaded, itemExists)) return false;
+        if (c == null || !c.isJsonArray()) {
+            return true;
+        }
+        for (JsonElement e : c.getAsJsonArray()) {
+            if (!test(e, modLoaded, itemExists)) {
+                return false;
+            }
+        }
         return true;
     }
 
     static boolean test(JsonElement e, Predicate<String> modLoaded, Predicate<String> itemExists) {
-        if (!e.isJsonObject()) return true;
+        if (!e.isJsonObject()) {
+            return true;
+        }
         JsonObject o = e.getAsJsonObject();
         String type = RecipeJson.string(o, "type");
-        if (type == null) return true;
+        if (type == null) {
+            return true;
+        }
         switch (type) {
             case "neoforge:true": return true;
             case "neoforge:false": return false;
@@ -36,13 +46,25 @@ public final class Conditions {
             case "neoforge:not": return o.has("value") && !test(o.get("value"), modLoaded, itemExists);
             case "neoforge:and": {
                 JsonArray a = o.getAsJsonArray("values");
-                if (a != null) for (JsonElement x : a) if (!test(x, modLoaded, itemExists)) return false;
+                if (a != null) {
+                    for (JsonElement x : a) {
+                        if (!test(x, modLoaded, itemExists)) {
+                            return false;
+                        }
+                    }
+                }
                 return true;
             }
             case "neoforge:or": {
                 JsonArray a = o.getAsJsonArray("values");
-                if (a == null) return true;
-                for (JsonElement x : a) if (test(x, modLoaded, itemExists)) return true;
+                if (a == null) {
+                    return true;
+                }
+                for (JsonElement x : a) {
+                    if (test(x, modLoaded, itemExists)) {
+                        return true;
+                    }
+                }
                 return false;
             }
             default: return true;

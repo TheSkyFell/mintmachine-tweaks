@@ -55,10 +55,14 @@ public abstract class RecipeFilter {
     public static RecipeFilter parse(JsonElement e) {
         if (e.isJsonArray()) {
             List<RecipeFilter> any = new ArrayList<>();
-            for (JsonElement x : e.getAsJsonArray()) any.add(parse(x));
+            for (JsonElement x : e.getAsJsonArray()) {
+                any.add(parse(x));
+            }
             return new Any(any);
         }
-        if (!e.isJsonObject()) throw new IllegalArgumentException("a recipe filter is an object or a list: " + e);
+        if (!e.isJsonObject()) {
+            throw new IllegalArgumentException("a recipe filter is an object or a list: " + e);
+        }
         List<RecipeFilter> all = new ArrayList<>();
         for (Map.Entry<String, JsonElement> k : e.getAsJsonObject().entrySet()) {
             String v = k.getValue().isJsonPrimitive() ? k.getValue().getAsString() : null;
@@ -85,13 +89,21 @@ public abstract class RecipeFilter {
         return new Recipe() {
             Set<String> in, out;
 
-            public String id() { return id; }
+            public String id() {
+                return id;
+            }
 
-            public String type() { return RecipeJson.type(json); }
+            public String type() {
+                return RecipeJson.type(json);
+            }
 
-            public Set<String> inputs() { return in != null ? in : (in = RecipeJson.inputs(json)); }
+            public Set<String> inputs() {
+                return in != null ? in : (in = RecipeJson.inputs(json));
+            }
 
-            public Set<String> outputs() { return out != null ? out : (out = RecipeJson.outputs(json)); }
+            public Set<String> outputs() {
+                return out != null ? out : (out = RecipeJson.outputs(json));
+            }
         };
     }
 
@@ -100,13 +112,21 @@ public abstract class RecipeFilter {
         return new Recipe() {
             Set<String> in, out;
 
-            public String id() { return id; }
+            public String id() {
+                return id;
+            }
 
-            public String type() { return type; }
+            public String type() {
+                return type;
+            }
 
-            public Set<String> inputs() { return in != null ? in : (in = inputs.get()); }
+            public Set<String> inputs() {
+                return in != null ? in : (in = inputs.get());
+            }
 
-            public Set<String> outputs() { return out != null ? out : (out = outputs.get()); }
+            public Set<String> outputs() {
+                return out != null ? out : (out = outputs.get());
+            }
         };
     }
 
@@ -115,19 +135,29 @@ public abstract class RecipeFilter {
         final java.util.function.Function<Recipe, String> get;
 
         Key(String name, String value, java.util.function.Function<Recipe, String> get) {
-            if (value == null) throw new IllegalArgumentException("'" + name + "' needs a string");
+            if (value == null) {
+                throw new IllegalArgumentException("'" + name + "' needs a string");
+            }
             this.name = name;
             this.value = value;
             this.get = get;
         }
 
-        public boolean test(Recipe r) { return value.equals(get.apply(r)); }
+        public boolean test(Recipe r) {
+            return value.equals(get.apply(r));
+        }
 
-        public boolean usesOutputs() { return false; }
+        public boolean usesOutputs() {
+            return false;
+        }
 
-        public List<String> plainIds() { return name.equals("id") ? List.of(value) : null; }
+        public List<String> plainIds() {
+            return name.equals("id") ? List.of(value) : null;
+        }
 
-        public String toString() { return name + "=" + value; }
+        public String toString() {
+            return name + "=" + value;
+        }
     }
 
     private static final class Has extends RecipeFilter {
@@ -135,7 +165,9 @@ public abstract class RecipeFilter {
         final boolean output;
 
         Has(String name, String item, boolean output) {
-            if (item == null) throw new IllegalArgumentException("'" + name + "' needs an item id");
+            if (item == null) {
+                throw new IllegalArgumentException("'" + name + "' needs an item id");
+            }
             this.name = name;
             this.item = item;
             this.output = output;
@@ -144,70 +176,108 @@ public abstract class RecipeFilter {
         public boolean test(Recipe r) {
             if (output && item.startsWith("#")) {
                 Set<String> members = TAGS.apply(item.substring(1));
-                for (String o : r.outputs()) if (members.contains(o)) return true;
+                for (String o : r.outputs()) {
+                    if (members.contains(o)) {
+                        return true;
+                    }
+                }
                 return false;
             }
             return (output ? r.outputs() : r.inputs()).contains(item);
         }
 
-        public boolean usesOutputs() { return output; }
+        public boolean usesOutputs() {
+            return output;
+        }
 
-        public String toString() { return name + "=" + item; }
+        public String toString() {
+            return name + "=" + item;
+        }
     }
 
     private static final class Pattern extends RecipeFilter {
         final java.util.regex.Pattern p;
 
         Pattern(String regex) {
-            if (regex == null) throw new IllegalArgumentException("'id_pattern' needs a regular expression");
+            if (regex == null) {
+                throw new IllegalArgumentException("'id_pattern' needs a regular expression");
+            }
             p = java.util.regex.Pattern.compile(regex);
         }
 
-        public boolean test(Recipe r) { return p.matcher(r.id()).find(); }
+        public boolean test(Recipe r) {
+            return p.matcher(r.id()).find();
+        }
 
-        public boolean usesOutputs() { return false; }
+        public boolean usesOutputs() {
+            return false;
+        }
     }
 
     private static final class Not extends RecipeFilter {
         final RecipeFilter inner;
 
-        Not(RecipeFilter inner) { this.inner = inner; }
+        Not(RecipeFilter inner) {
+            this.inner = inner;
+        }
 
-        public boolean test(Recipe r) { return !inner.test(r); }
+        public boolean test(Recipe r) {
+            return !inner.test(r);
+        }
 
-        public boolean usesOutputs() { return inner.usesOutputs(); }
+        public boolean usesOutputs() {
+            return inner.usesOutputs();
+        }
     }
 
     private static final class All extends RecipeFilter {
         final List<RecipeFilter> parts;
 
-        All(List<RecipeFilter> parts) { this.parts = parts; }
+        All(List<RecipeFilter> parts) {
+            this.parts = parts;
+        }
 
         public boolean test(Recipe r) {
-            for (RecipeFilter f : parts) if (!f.test(r)) return false;
+            for (RecipeFilter f : parts) {
+                if (!f.test(r)) {
+                    return false;
+                }
+            }
             return true;
         }
 
-        public boolean usesOutputs() { return parts.stream().anyMatch(RecipeFilter::usesOutputs); }
+        public boolean usesOutputs() {
+            return parts.stream().anyMatch(RecipeFilter::usesOutputs);
+        }
     }
 
     private static final class Any extends RecipeFilter {
         final List<RecipeFilter> parts;
 
-        Any(List<RecipeFilter> parts) { this.parts = parts; }
+        Any(List<RecipeFilter> parts) {
+            this.parts = parts;
+        }
 
         public boolean test(Recipe r) {
-            for (RecipeFilter f : parts) if (f.test(r)) return true;
+            for (RecipeFilter f : parts) {
+                if (f.test(r)) {
+                    return true;
+                }
+            }
             return false;
         }
 
-        public boolean usesOutputs() { return parts.stream().anyMatch(RecipeFilter::usesOutputs); }
+        public boolean usesOutputs() {
+            return parts.stream().anyMatch(RecipeFilter::usesOutputs);
+        }
 
         public List<String> plainIds() {
             List<String> ids = new ArrayList<>();
             for (RecipeFilter f : parts) {
                 List<String> p = f.plainIds();
-                if (p == null) return null;
+                if (p == null) {
+                    return null;
+                }
                 ids.addAll(p);
             }
             return ids;
