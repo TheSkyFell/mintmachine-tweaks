@@ -32,7 +32,7 @@ import com.mintmachine.tweaks.recipe.RecipeSet;
  *   Brewery brew kettle         -> Mixer over a heated Basin, 1000 mB water and a mug (bottle for whiskey)
  *   Meadow cooking pot          -> Mixer over a heated Basin with water
  *   Meadow cheese form          -> Press over a Basin (gives the wooden bucket back)
- *   HerbalBrews tea kettle      -> Mixer over a heated Basin with 250 mB water
+ *   HerbalBrews tea kettle      -> Mixer over a heated Basin with 250 mB water (the tea gets the kettle's effect)
  *   Vinery apple mashing        -> Millstone; apple fermenting and wine -> Mixer, with juice and a wine bottle
  * </pre>
  * Almost Unified runs afterwards, so these recipes use the merged items too. Skipped where another installed mod
@@ -173,7 +173,7 @@ public final class LetsDoCreate implements RecipeModule {
         each(byType, "herbalbrews:kettle_brewing", (j, id) -> {
             JsonArray ings = Json.list(j.get("ingredients"));
             ings.add(Json.water(250));
-            add("heated_mixing", id, j, heatedMixing(ings, Json.result(j.get("result"))));
+            add("heated_mixing", id, j, heatedMixing(ings, withKettleEffect(j, Json.result(j.get("result")))));
         });
         each(byType, "beachparty:palm_bar_mixing", (j, id) -> add("mixing", id, j, Json.obj(
                 "type", "create:mixing",
@@ -265,6 +265,22 @@ public final class LetsDoCreate implements RecipeModule {
                 "ingredients", ings,
                 "results", Json.arr(result),
                 "heat_requirement", "heated");
+    }
+
+    /**
+     * The tea's effect. The kettle recipe names it ("effect", "effect_duration") and the tea kettle adds it to the
+     * drink when brewing; the result item carries none of its own. Written as the kettle writes it, a potion_contents
+     * custom effect, so Create-made and kettle-made teas are the same item and stack.
+     */
+    static JsonObject withKettleEffect(JsonObject recipe, JsonObject result) {
+        String effect = Json.str(recipe, "effect");
+        int duration = Json.num(recipe, "effect_duration", 0);
+        if (effect == null || duration <= 0) {
+            return result;
+        }
+        result.add("components", Json.obj("minecraft:potion_contents",
+                Json.obj("custom_effects", Json.arr(Json.obj("id", effect, "duration", duration)))));
+        return result;
     }
 
     private static JsonArray results(JsonElement r) {
