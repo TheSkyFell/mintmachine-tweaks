@@ -6,7 +6,8 @@
   "mixins": [
     "RecipePrepareMixin",
     "RecipeApplyMixin",
-    "TagLoaderMixin"
+    "TagLoaderMixin",
+    "TwilightForestGameRulesMixin"
   ],
   "injectors": {
     "defaultRequire": 1
