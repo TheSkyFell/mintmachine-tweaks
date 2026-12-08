@@ -6,6 +6,7 @@ import com.mojang.logging.LogUtils;
 
 import com.mintmachine.tweaks.client.ExtraTooltips;
 import com.mintmachine.tweaks.compat.CuriosSlotMerge;
+import com.mintmachine.tweaks.compat.TwilightForestGameRules;
 import com.mintmachine.tweaks.modules.BeltGrinderCopies;
 import com.mintmachine.tweaks.modules.CreateSaCleanup;
 import com.mintmachine.tweaks.modules.CreateSaHidden;
@@ -26,8 +27,9 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * pass over the recipes' JSON before the game reads them ({@link com.mintmachine.tweaks.recipe.RecipeEdits} and the
  * recipe modules in {@link com.mintmachine.tweaks.recipe.RecipePass}). Tag additions happen as the tags load
  * ({@link com.mintmachine.tweaks.tags.TagEdits} files and the modules in {@link TagPass}). Also: the JEI plugin
- * {@link com.mintmachine.tweaks.compat.JeiKeepPlugin}, the Curios ring fix {@link CuriosSlotMerge} and the extra
- * tooltip lines {@link ExtraTooltips}.
+ * {@link com.mintmachine.tweaks.compat.JeiKeepPlugin}, the Curios ring fix {@link CuriosSlotMerge}, the extra
+ * tooltip lines {@link ExtraTooltips} and Twilight Forest's game rules on the main thread
+ * ({@link TwilightForestGameRules}).
  */
 @Mod(PackTweaks.MOD_ID)
 public final class PackTweaks {
@@ -43,6 +45,9 @@ public final class PackTweaks {
         TagPass.MODULES.add(new CreateSaHidden());
         if (ModList.get().isLoaded("curios")) {
             CuriosSlotMerge.register();
+        }
+        if (ModList.get().isLoaded("twilightforest")) {
+            TwilightForestGameRules.register(modBus);
         }
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ExtraTooltips.register(modBus);

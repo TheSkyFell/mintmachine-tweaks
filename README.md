@@ -7,6 +7,7 @@ The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJ
 - Recipe edit files remove recipes and swap inputs or outputs before the game reads them; Java modules do the pack's recipe scans on the same pass.
 - Tag edit files add to any registry's tags as they load (`"@mod"` means every entry of a mod; `add_by_name` matches item names across listed mods; `min_members` drops small groups). Used for the food groups Almost Unified merges and the creative tabs JEI skips.
 - Puts Create Stuff 'N Additions' uncraftable items in `c:hidden_from_recipe_viewers`, adds the Chipped and Rechiseled workbenches back to JEI, gives Cataclysm's Ring of Grudged its bonus in the shared Curios ring slot, and adds gray tooltip lines from tooltip files (client).
+- Twilight Forest 4.8.3345 and older register their game rules on background threads at the same time, which now and then fails and crashes the game later when the rule is used. Pack Tweaks registers them on the main thread instead, as newer Twilight Forest versions do themselves (it does nothing with those).
 
 **Settings:** data files: `mintmachine_tweaks/recipe_edits/`, `mintmachine_tweaks/tag_edits/` (data), `mintmachine_tweaks/tooltips/` (assets)
 
