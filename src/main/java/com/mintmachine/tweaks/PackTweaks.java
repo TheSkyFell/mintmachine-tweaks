@@ -10,6 +10,7 @@ import com.mintmachine.tweaks.compat.TwilightForestGameRules;
 import com.mintmachine.tweaks.modules.BeltGrinderCopies;
 import com.mintmachine.tweaks.modules.CreateSaCleanup;
 import com.mintmachine.tweaks.modules.CreateSaHidden;
+import com.mintmachine.tweaks.modules.CuttingBoardSharing;
 import com.mintmachine.tweaks.modules.EveryCompatShapes;
 import com.mintmachine.tweaks.modules.LetsDoCreate;
 import com.mintmachine.tweaks.recipe.RecipePass;
@@ -39,6 +40,7 @@ public final class PackTweaks {
     public PackTweaks(IEventBus modBus) {
         // In the order the pack's KubeJS scripts ran (by file name), after the recipe edit files
         RecipePass.MODULES.add(new CreateSaCleanup());
+        RecipePass.MODULES.add(new CuttingBoardSharing()); // before LetsDoCreate, which reads what it shares
         RecipePass.MODULES.add(new LetsDoCreate());
         RecipePass.MODULES.add(new BeltGrinderCopies());
         RecipePass.MODULES.add(new EveryCompatShapes());
