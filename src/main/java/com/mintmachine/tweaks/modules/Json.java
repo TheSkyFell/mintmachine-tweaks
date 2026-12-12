@@ -73,6 +73,38 @@ final class Json {
         return obj("id", id, "count", num(o, "count", 1));
     }
 
+    /** The element as text with object keys sorted, so equal JSON written in a different key order compares equal. */
+    static String canonical(JsonElement e) {
+        if (e == null || e.isJsonNull()) {
+            return "null";
+        }
+        if (e.isJsonArray()) {
+            StringBuilder sb = new StringBuilder("[");
+            for (JsonElement x : e.getAsJsonArray()) {
+                if (sb.length() > 1) {
+                    sb.append(',');
+                }
+                sb.append(canonical(x));
+            }
+            return sb.append(']').toString();
+        }
+        if (e.isJsonObject()) {
+            java.util.TreeMap<String, JsonElement> sorted = new java.util.TreeMap<>();
+            for (Map.Entry<String, JsonElement> m : e.getAsJsonObject().entrySet()) {
+                sorted.put(m.getKey(), m.getValue());
+            }
+            StringBuilder sb = new StringBuilder("{");
+            for (Map.Entry<String, JsonElement> m : sorted.entrySet()) {
+                if (sb.length() > 1) {
+                    sb.append(',');
+                }
+                sb.append('"').append(m.getKey()).append("\":").append(canonical(m.getValue()));
+            }
+            return sb.append('}').toString();
+        }
+        return e.toString();
+    }
+
     static JsonObject item(String id) {
         return obj("item", id);
     }

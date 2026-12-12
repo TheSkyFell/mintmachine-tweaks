@@ -21,7 +21,8 @@ import com.mintmachine.tweaks.recipe.RecipeSet;
  * Lets Create machines make the Let's Do foods: every recipe of a Let's Do workstation gets a matching Create recipe,
  * so new or changed Let's Do recipes are covered automatically:
  * <pre>
- *   Farm &amp; Charm cutting board  -> Mechanical Saw (create:cutting)
+ *   Farm &amp; Charm cutting board  -> Mechanical Saw (create:cutting), unless Create: Central Kitchen already saws
+ *                               that input (see {@link CuttingBoardSharing})
  *   Farm &amp; Charm mincer         -> Millstone (create:milling)
  *   Farm &amp; Charm drying         -> smoking (Smoker, or an Encased Fan through fire)
  *   crafting bowl, palm bar     -> Mixer over a Basin
@@ -43,7 +44,7 @@ import com.mintmachine.tweaks.recipe.RecipeSet;
  */
 public final class LetsDoCreate implements RecipeModule {
     private static final List<String> TYPES = List.of(
-            "minecraft:smoking", "minecraft:smelting",
+            "minecraft:smoking", "minecraft:smelting", CuttingBoardSharing.FD,
             "farm_and_charm:cutting_board", "farm_and_charm:mincer", "farm_and_charm:drying",
             "farm_and_charm:crafting_bowl", "farm_and_charm:pot_cooking", "farm_and_charm:roaster",
             "farm_and_charm:stove", "farm_and_charm:cutting_board_assembly",
@@ -91,11 +92,27 @@ public final class LetsDoCreate implements RecipeModule {
         boolean compat = recipes.modLoaded("letsdocompat");
         boolean kitchen = recipes.modLoaded("create_central_kitchen");
 
-        each(byType, "farm_and_charm:cutting_board", (j, id) -> add("cutting", id, j, Json.obj(
-                "type", "create:cutting",
-                "ingredients", Json.arr(j.get("ingredient")),
-                "results", results(j.get("result")),
-                "processing_time", 50)));
+        // Inputs that Central Kitchen already puts on the Mechanical Saw: anything a Farmer's Delight knife recipe
+        // cuts, which includes Farm & Charm's board recipes once CuttingBoardSharing has shared them
+        Set<String> sawnByKitchen = new HashSet<>();
+        if (kitchen && CentralKitchen.SAWS_KNIFE_RECIPES.getAsBoolean()) {
+            for (Map.Entry<String, JsonObject> e : byType.get(CuttingBoardSharing.FD)) {
+                JsonElement in = CuttingBoardSharing.fdIngredient(e.getValue());
+                if (in != null && CuttingBoardSharing.usesKnife(e.getValue().get("tool"))) {
+                    sawnByKitchen.add(Json.canonical(in));
+                }
+            }
+        }
+        each(byType, "farm_and_charm:cutting_board", (j, id) -> {
+            if (sawnByKitchen.contains(Json.canonical(j.get("ingredient")))) {
+                return;
+            }
+            add("cutting", id, j, Json.obj(
+                    "type", "create:cutting",
+                    "ingredients", Json.arr(j.get("ingredient")),
+                    "results", results(j.get("result")),
+                    "processing_time", 50));
+        });
         each(byType, "farm_and_charm:mincer", (j, id) -> add("milling", id, j, Json.obj(
                 "type", "create:milling",
                 "ingredients", Json.arr(j.get("ingredient")),
