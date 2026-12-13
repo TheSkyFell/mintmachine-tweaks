@@ -7,6 +7,7 @@ import com.mojang.logging.LogUtils;
 import com.mintmachine.tweaks.client.ExtraTooltips;
 import com.mintmachine.tweaks.compat.CuriosSlotMerge;
 import com.mintmachine.tweaks.compat.TwilightForestGameRules;
+import com.mintmachine.tweaks.mobs.BossEdits;
 import com.mintmachine.tweaks.modules.BeltGrinderCopies;
 import com.mintmachine.tweaks.modules.CreateSaCleanup;
 import com.mintmachine.tweaks.modules.CreateSaHidden;
@@ -30,7 +31,8 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * ({@link com.mintmachine.tweaks.tags.TagEdits} files and the modules in {@link TagPass}). Also: the JEI plugin
  * {@link com.mintmachine.tweaks.compat.JeiKeepPlugin}, the Curios ring fix {@link CuriosSlotMerge}, the extra
  * tooltip lines {@link ExtraTooltips} and Twilight Forest's game rules on the main thread
- * ({@link TwilightForestGameRules}).
+ * ({@link TwilightForestGameRules}). Boss edit files ({@link BossEdits}) give a mob a boss bar, more health and its
+ * experience drop.
  */
 @Mod(PackTweaks.MOD_ID)
 public final class PackTweaks {
@@ -45,6 +47,7 @@ public final class PackTweaks {
         RecipePass.MODULES.add(new BeltGrinderCopies());
         RecipePass.MODULES.add(new EveryCompatShapes());
         TagPass.MODULES.add(new CreateSaHidden());
+        BossEdits.register();
         if (ModList.get().isLoaded("curios")) {
             CuriosSlotMerge.register();
         }
