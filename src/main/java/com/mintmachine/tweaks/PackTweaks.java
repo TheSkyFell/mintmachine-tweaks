@@ -14,6 +14,7 @@ import com.mintmachine.tweaks.modules.CreateSaHidden;
 import com.mintmachine.tweaks.modules.CuttingBoardSharing;
 import com.mintmachine.tweaks.modules.EveryCompatShapes;
 import com.mintmachine.tweaks.modules.LetsDoCreate;
+import com.mintmachine.tweaks.quests.QuestBookUpdate;
 import com.mintmachine.tweaks.recipe.RecipePass;
 import com.mintmachine.tweaks.tags.TagPass;
 
@@ -32,7 +33,8 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * {@link com.mintmachine.tweaks.compat.JeiKeepPlugin}, the Curios ring fix {@link CuriosSlotMerge}, the extra
  * tooltip lines {@link ExtraTooltips} and Twilight Forest's game rules on the main thread
  * ({@link TwilightForestGameRules}). Boss edit files ({@link BossEdits}) give a mob a boss bar, more health and its
- * experience drop.
+ * experience drop. {@link QuestBookUpdate} brings an existing world's BRNQuest book up to date when the pack's book
+ * changes.
  */
 @Mod(PackTweaks.MOD_ID)
 public final class PackTweaks {
@@ -48,6 +50,9 @@ public final class PackTweaks {
         RecipePass.MODULES.add(new EveryCompatShapes());
         TagPass.MODULES.add(new CreateSaHidden());
         BossEdits.register();
+        if (ModList.get().isLoaded("brnquest")) {
+            QuestBookUpdate.register();
+        }
         if (ModList.get().isLoaded("curios")) {
             CuriosSlotMerge.register();
         }
