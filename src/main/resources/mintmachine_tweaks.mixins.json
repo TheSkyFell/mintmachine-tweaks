@@ -4,8 +4,10 @@
   "package": "com.mintmachine.tweaks.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BlockStateDefinitionMixin",
     "RecipePrepareMixin",
     "RecipeApplyMixin",
+    "StateDefinitionBuilderAccessor",
     "TagLoaderMixin",
     "TwilightForestGameRulesMixin"
   ],
