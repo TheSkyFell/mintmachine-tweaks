@@ -9,6 +9,7 @@ The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJ
 - Farmer's Delight's and Farm & Charm's cutting boards cut each other's recipes: Farm & Charm's become Farmer's Delight knife recipes, and Farmer's Delight's knife recipes become Farm & Charm ones (byproducts and extra results carry over; extras that only come by chance don't). An input the other board already cuts keeps that board's recipe. With Create: Central Kitchen, the shared recipes also work on a Deployer and Mechanical Saw. (The cooking pots already share their recipes through [Let's Do Addon] Compat.)
 - Puts Create Stuff 'N Additions' uncraftable items in `c:hidden_from_recipe_viewers`, adds the Chipped and Rechiseled workbenches back to JEI, gives Cataclysm's Ring of Grudged its bonus in the shared Curios ring slot, and adds gray tooltip lines from tooltip files (client).
 - Boss edit files give a mob a boss bar like the Wither's, raise its max health and set the experience it drops. The bar's title is the mob's own name, so boss bar resource packs can restyle it. The pack uses it for Friends&Foes' Wildfire.
+- A loot modifier type, `mintmachine_tweaks:strip_items`, takes listed items out of all loot: chests, mob drops, fishing, archaeology, and items other mods' loot modifiers added. The pack uses it to take an item out of the game without changing the mod that adds it.
 - With BRNQuest, an existing world takes the pack's updated quest book when it starts. BRNQuest itself copies the pack's book (`config/brnquest/workspace`) only into a world that has none, so after a pack update a world kept the old book until someone ran `/brnquest author deploy --replace` and `/brnquest author reload`. Pack Tweaks runs those two commands when the world starts, but only when the pack's book changed since the world last took it, so quest edits made in game stay until the pack's own book changes. BRNQuest keeps the replaced copy in the world's `brnquest-backups` folder; player progress is kept. The world remembers which book it took in `data/mintmachine_tweaks_quest_book.txt`.
 - Twilight Forest 4.8.3345 and older register their game rules on background threads at the same time, which now and then fails and crashes the game later when the rule is used. Pack Tweaks registers them on the main thread instead, as newer Twilight Forest versions do themselves (it does nothing with those).
 
@@ -27,6 +28,18 @@ A boss edit file:
 ```
 
 `entities` takes a list instead of `entity`; every field but the mob is optional. A mob already in the world gets the new max health the next time it loads, keeping the same share of its health. The bar shows to players within `range` blocks.
+
+Taking an item out of loot needs two files in a datapack (or `kubejs/data`):
+
+```json
+// data/<namespace>/loot_modifiers/disabled_items.json
+{"type": "mintmachine_tweaks:strip_items", "conditions": [], "items": ["relics:astral_satchel"]}
+
+// data/neoforge/loot_modifiers/global_loot_modifiers.json
+{"replace": false, "entries": ["<namespace>:disabled_items"]}
+```
+
+NeoForge runs loot modifiers in the order of that list, and a datapack's entries come after the mods' own, so the item is removed after other mods add it. Ids of items that aren't registered are ignored. To take the item out of tags as well, NeoForge tag files take `"remove": [...]`.
 
 ## Reporting a problem
 
