@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
 import com.mintmachine.tweaks.client.ExtraTooltips;
+import com.mintmachine.tweaks.compat.GogglesSlot;
 import com.mintmachine.tweaks.compat.RingOfGrudgedBonus;
 import com.mintmachine.tweaks.compat.SplitTheAtomBrine;
 import com.mintmachine.tweaks.compat.TwilightForestGameRules;
@@ -60,6 +61,9 @@ public final class PackTweaks {
         }
         if (ModList.get().isLoaded("accessories")) {
             RingOfGrudgedBonus.register();
+            if (ModList.get().isLoaded("create")) {
+                GogglesSlot.register();
+            }
         }
         if (ModList.get().isLoaded("sta")) {
             SplitTheAtomBrine.register(modBus);
