@@ -5,7 +5,7 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
 import com.mintmachine.tweaks.client.ExtraTooltips;
-import com.mintmachine.tweaks.compat.CuriosSlotMerge;
+import com.mintmachine.tweaks.compat.RingOfGrudgedBonus;
 import com.mintmachine.tweaks.compat.SplitTheAtomBrine;
 import com.mintmachine.tweaks.compat.TwilightForestGameRules;
 import com.mintmachine.tweaks.loot.StripItemsModifier;
@@ -32,7 +32,7 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * pass over the recipes' JSON before the game reads them ({@link com.mintmachine.tweaks.recipe.RecipeEdits} and the
  * recipe modules in {@link com.mintmachine.tweaks.recipe.RecipePass}). Tag additions happen as the tags load
  * ({@link com.mintmachine.tweaks.tags.TagEdits} files and the modules in {@link TagPass}). Also: the JEI plugin
- * {@link com.mintmachine.tweaks.compat.JeiKeepPlugin}, the Curios ring fix {@link CuriosSlotMerge}, the extra
+ * {@link com.mintmachine.tweaks.compat.JeiKeepPlugin}, the ring fix {@link RingOfGrudgedBonus}, the extra
  * tooltip lines {@link ExtraTooltips} and Twilight Forest's game rules on the main thread
  * ({@link TwilightForestGameRules}). Boss edit files ({@link BossEdits}) give a mob a boss bar, more health and its
  * experience drop. Loot modifier files of type mintmachine_tweaks:strip_items ({@link StripItemsModifier}) take items
@@ -58,8 +58,8 @@ public final class PackTweaks {
         if (ModList.get().isLoaded("brnquest")) {
             QuestBookUpdate.register();
         }
-        if (ModList.get().isLoaded("curios")) {
-            CuriosSlotMerge.register();
+        if (ModList.get().isLoaded("accessories")) {
+            RingOfGrudgedBonus.register();
         }
         if (ModList.get().isLoaded("sta")) {
             SplitTheAtomBrine.register(modBus);

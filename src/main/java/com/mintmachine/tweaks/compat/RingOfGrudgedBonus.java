@@ -2,26 +2,26 @@ package com.mintmachine.tweaks.compat;
 
 import com.mintmachine.tweaks.PackTweaks;
 
+import io.wispforest.accessories.api.attributes.AccessoryAttributeBuilder;
+import io.wispforest.accessories.api.events.AdjustAttributeModifierCallback;
+import io.wispforest.accessories.api.slot.SlotReference;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.neoforge.common.NeoForge;
-import top.theillusivec4.curios.api.SlotContext;
-import top.theillusivec4.curios.api.event.CurioAttributeModifierEvent;
 
 /**
  * L_Ender's Cataclysm's own "rings" and "waist" Curios slots are folded into the shared "ring" and "belt" slots by data
- * files (kubejs/data/curios/tags/item/ and kubejs/data/mintmachine/curios/slots/). The Ring of Grudged's +10
- * Additional Critical Damage is given by Cataclysm only in a slot named "rings", so this adds the same bonus when it's
- * worn in "ring": Curios posts CurioAttributeModifierEvent whenever it works out a worn curio's modifiers (and for the
- * tooltip). Only loaded when Curios is installed. Was curios_slot_merge.js.
+ * files (kubejs/data/accessories/tags/item/, kubejs/data/curios/tags/item/ and the rings/waist slot files). The Ring of
+ * Grudged's +10 Additional Critical Damage is given by Cataclysm only in a slot named "rings", so this adds the same
+ * bonus when it's worn in "ring". Accessories asks {@link AdjustAttributeModifierCallback} whenever it works out a worn
+ * accessory's modifiers (and for the tooltip), Curios items included when the Accessories Compatibility Layer wraps
+ * them. Only loaded when Accessories is installed. Up to 1.4.1 this listened to Curios' CurioAttributeModifierEvent.
  */
-public final class CuriosSlotMerge {
-    private CuriosSlotMerge() {}
+public final class RingOfGrudgedBonus {
+    private RingOfGrudgedBonus() {}
 
     private static final ResourceLocation RING = ResourceLocation.parse("cataclysm:ring_of_grudged");
     private static final String SLOT = "ring";
@@ -34,28 +34,25 @@ public final class CuriosSlotMerge {
         static final Holder<Attribute> ATTRIBUTE = find();
 
         private static Holder<Attribute> find() {
-            Holder<Attribute> found = BuiltInRegistries.ATTRIBUTE.getHolder(CuriosSlotMerge.ATTRIBUTE)
+            Holder<Attribute> found = BuiltInRegistries.ATTRIBUTE.getHolder(RingOfGrudgedBonus.ATTRIBUTE)
                     .map(h -> (Holder<Attribute>) h)
                     .orElse(null);
             if (found == null) {
                 PackTweaks.LOG.error("[Pack Tweaks] {} is not registered; the Ring of Grudged gets no bonus in the "
-                        + "ring slot", CuriosSlotMerge.ATTRIBUTE);
+                        + "ring slot", RingOfGrudgedBonus.ATTRIBUTE);
             }
             return found;
         }
     }
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, CurioAttributeModifierEvent.class,
-                CuriosSlotMerge::onModifiers);
+        AdjustAttributeModifierCallback.EVENT.register(RingOfGrudgedBonus::onModifiers);
     }
 
-    private static void onModifiers(CurioAttributeModifierEvent event) {
-        SlotContext ctx = event.getSlotContext();
-        if (!SLOT.equals(ctx.identifier())) {
+    private static void onModifiers(ItemStack stack, SlotReference reference, AccessoryAttributeBuilder builder) {
+        if (!SLOT.equals(reference.slotName())) {
             return;
         }
-        ItemStack stack = event.getItemStack();
         if (stack.isEmpty() || !RING.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()))) {
             return;
         }
@@ -65,7 +62,7 @@ public final class CuriosSlotMerge {
         }
         // One id per ring slot, so two rings in two slots both count (as they did in Cataclysm's two slots)
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath("mintmachine", "ring_of_grudged_" + SLOT + "_"
-                + ctx.index());
-        event.addModifier(attribute, new AttributeModifier(id, BONUS, AttributeModifier.Operation.ADD_VALUE));
+                + reference.slot());
+        builder.addStackable(attribute, id, BONUS, AttributeModifier.Operation.ADD_VALUE);
     }
 }
