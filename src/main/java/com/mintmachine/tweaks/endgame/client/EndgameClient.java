@@ -19,7 +19,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
-/** Client side: the statue and trophy renderers, and a tooltip line on items a Sovereign's recipes make. */
+/** Client side: the statue renderers, and a tooltip line on items a Sovereign's recipes make. */
 public final class EndgameClient {
     private EndgameClient() {}
 
@@ -35,7 +35,6 @@ public final class EndgameClient {
 
     private static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(EndgameContent.SOVEREIGN_BE.get(), StatueRenderer::new);
-        event.registerBlockEntityRenderer(EndgameContent.BOSS_TROPHY_BE.get(), TrophyRenderer::new);
     }
 
     private static void onExtensions(RegisterClientExtensionsEvent event) {
@@ -50,17 +49,6 @@ public final class EndgameClient {
                 return renderer;
             }
         }, EndgameContent.SOVEREIGN_ITEM.get());
-        event.registerItem(new IClientItemExtensions() {
-            private TrophyItemRenderer renderer;
-
-            @Override
-            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                if (renderer == null) {
-                    renderer = new TrophyItemRenderer();
-                }
-                return renderer;
-            }
-        }, EndgameContent.BOSS_TROPHY_ITEM.get());
     }
 
     private static void onTooltip(ItemTooltipEvent event) {

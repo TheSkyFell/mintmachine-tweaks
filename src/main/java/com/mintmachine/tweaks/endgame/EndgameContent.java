@@ -10,7 +10,6 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -49,10 +48,6 @@ public final class EndgameContent {
             COMPONENTS.registerComponentType("engraving",
                     b -> b.persistent(Engraving.CODEC).networkSynchronized(Engraving.STREAM_CODEC));
 
-    /** Which boss a Boss Trophy shows (an entity type id). */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> TROPHY_OF =
-            COMPONENTS.registerComponentType("trophy_of",
-                    b -> b.persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC));
 
     /** The five Seals, one for each part of the pack, in the order the Master Mint takes them. */
     public static final List<String> SEAL_NAMES = List.of("machine", "stars", "arcane", "frontier", "hearth");
@@ -73,21 +68,11 @@ public final class EndgameContent {
             () -> new SovereignItem(SOVEREIGN.get(), new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)
                     .fireResistant()));
 
-    public static final DeferredBlock<BossTrophyBlock> BOSS_TROPHY = BLOCKS.register("boss_trophy",
-            () -> new BossTrophyBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(3.0f, 1200.0f)
-                    .sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion()));
-    public static final DeferredItem<BossTrophyItem> BOSS_TROPHY_ITEM = ITEMS.register("boss_trophy",
-            () -> new BossTrophyItem(BOSS_TROPHY.get(), new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)
-                    .fireResistant()));
 
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SovereignBlockEntity>> SOVEREIGN_BE =
             BLOCK_ENTITIES.register("sovereign",
                     () -> BlockEntityType.Builder.of(SovereignBlockEntity::new, SOVEREIGN.get()).build(null));
-    @SuppressWarnings("DataFlowIssue")
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BossTrophyBlockEntity>> BOSS_TROPHY_BE =
-            BLOCK_ENTITIES.register("boss_trophy",
-                    () -> BlockEntityType.Builder.of(BossTrophyBlockEntity::new, BOSS_TROPHY.get()).build(null));
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SovereignCraftingRecipe>>
             SOVEREIGN_CRAFTING = SERIALIZERS.register("sovereign_crafting", SovereignCraftingRecipe.Serializer::new);
@@ -103,9 +88,6 @@ public final class EndgameContent {
                     SEALS.forEach(s -> out.accept(s.get()));
                     out.accept(SOVEREIGN_BLANK.get());
                     out.accept(SOVEREIGN_ITEM.get());
-                    params.holders().lookup(Registries.ENTITY_TYPE)
-                            .flatMap(l -> l.get(BossTrophies.DROPS_TROPHY))
-                            .ifPresent(set -> set.forEach(h -> out.accept(BossTrophyItem.of(h.value()))));
                 })
                 .build());
     }

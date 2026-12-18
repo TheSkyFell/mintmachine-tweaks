@@ -8,7 +8,6 @@ The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJ
 - Tag edit files add to any registry's tags as they load (`"@mod"` means every entry of a mod; `add_by_name` matches item names across listed mods; `min_members` drops small groups). Used for the food groups Almost Unified merges and the creative tabs JEI skips.
 - Farmer's Delight's and Farm & Charm's cutting boards cut each other's recipes: Farm & Charm's become Farmer's Delight knife recipes, and Farmer's Delight's knife recipes become Farm & Charm ones (byproducts and extra results carry over; extras that only come by chance don't). An input the other board already cuts keeps that board's recipe. With Create: Central Kitchen, the shared recipes also work on a Deployer and Mechanical Saw. (The cooking pots already share their recipes through [Let's Do Addon] Compat.)
 - Puts Create Stuff 'N Additions' uncraftable items in `c:hidden_from_recipe_viewers`, adds the Chipped and Rechiseled workbenches back to JEI, gives Cataclysm's Ring of Grudged its bonus in the shared Ring slot (Accessories; Curios up to 1.4.1), and adds gray tooltip lines from tooltip files (client).
-- Boss edit files give a mob a boss bar like the Wither's, raise its max health and set the experience it drops. The bar's title is the mob's own name, so boss bar resource packs can restyle it. The pack uses it for Friends&Foes' Wildfire.
 - A loot modifier type, `mintmachine_tweaks:strip_items`, takes listed items out of all loot: chests, mob drops, fishing, archaeology, and items other mods' loot modifiers added. The pack uses it to take an item out of the game without changing the mod that adds it.
 - With BRNQuest, an existing world takes the pack's updated quest book when it starts. BRNQuest itself copies the pack's book (`config/brnquest/workspace`) only into a world that has none, so after a pack update a world kept the old book until someone ran `/brnquest author deploy --replace` and `/brnquest author reload`. Pack Tweaks runs those two commands when the world starts, but only when the pack's book changed since the world last took it, so quest edits made in game stay until the pack's own book changes. BRNQuest keeps the replaced copy in the world's `brnquest-backups` folder; player progress is kept. The world remembers which book it took in `data/mintmachine_tweaks_quest_book.txt`.
 - Dynamic Lantern 2.0.0 gives each player its Lantern slot once through Curios and once through Accessories. With the Accessories Compatibility Layer both land on the same slot, so players had two Lantern slots. Pack Tweaks skips the Curios one when the layer is installed (one slot, from Dynamic Lantern's Accessories side).
@@ -22,24 +21,10 @@ The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJ
   - Five Seals (`seal_of_the_machine|stars|arcane|frontier|hearth`), one for each group of the quest book, a Sovereign Blank and an Unfinished Sovereign. Their recipes, and the Master Mint (a Create sequenced assembly: the five Seals, molten gold, a press), are the pack's data (`kubejs/data/mintmachine/recipe/endgame/`).
   - **The Sovereign**: the first player to hold it strikes it. It becomes a half-size statue of that player in their own skin, on a gold plinth engraved with their name and the in-game day (plain gold before it's struck), and keeps that when broken and picked up. Striking one earns the "Mint & Machine" challenge, tells everyone on the server (`announce`) and puts the creative items' recipes in the player's recipe book.
   - **Creative recipes**: the type `mintmachine_tweaks:sovereign_crafting` is a shaped crafting recipe that works only for a player who has struck a Sovereign, at a crafting table or the inventory grid (vanilla's or FastWorkbench's, shift-click included). Machines and other grids never see it match. It works in single player only; on a dedicated server (where the condition `mintmachine_tweaks:creative_recipes` leaves the recipes out) and in a world opened to LAN it needs `creative_recipes_in_multiplayer`. Items those recipes make say so in their tooltip.
-  - **Boss Trophies**: bosses in `#mintmachine_tweaks:drops_trophy` drop a trophy when a player helped kill them: a small stand with a little model of the boss, drawn the way a mob spawner draws its mob. The Ender Dragon's goes to the nearest player when it fades out.
   - An advancement tab, The Master Mint. Settings: `config/mintmachine_tweaks/endgame.json`.
+- **(1.6.0)** Boss trophies and boss edit files (boss bars, health and experience for any mob) moved to their own mod, [Boss Trophies](https://github.com/TheSkyFell/boss-trophies) (`boss_trophies`); their data files now go in `boss_trophies/boss_edits/`. The Master Mint's Trophy Hunter advancement shows when Boss Trophies is installed.
 
-**Settings:** data files: `mintmachine_tweaks/recipe_edits/`, `mintmachine_tweaks/tag_edits/`, `mintmachine_tweaks/boss_edits/` (data), `mintmachine_tweaks/tooltips/` (assets)
-
-A boss edit file:
-
-```json
-{
-  "requires_mods": ["friendsandfoes"],
-  "entity": "friendsandfoes:wildfire",
-  "max_health": 250,
-  "experience": 500,
-  "boss_bar": {"color": "yellow", "overlay": "progress", "range": 64}
-}
-```
-
-`entities` takes a list instead of `entity`; every field but the mob is optional. A mob already in the world gets the new max health the next time it loads, keeping the same share of its health. The bar shows to players within `range` blocks.
+**Settings:** data files: `mintmachine_tweaks/recipe_edits/`, `mintmachine_tweaks/tag_edits/` (data), `mintmachine_tweaks/tooltips/` (assets)
 
 Taking an item out of loot needs two files in a datapack (or `kubejs/data`):
 

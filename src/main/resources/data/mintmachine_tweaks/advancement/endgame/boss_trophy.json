@@ -1,8 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "boss_trophies"
+    }
+  ],
   "parent": "mintmachine_tweaks:endgame/root",
   "display": {
     "icon": {
-      "id": "mintmachine_tweaks:boss_trophy"
+      "id": "boss_trophies:boss_trophy"
     },
     "title": {
       "translate": "advancements.mintmachine_tweaks.boss_trophy.title"
@@ -21,7 +27,7 @@
       "conditions": {
         "items": [
           {
-            "items": "mintmachine_tweaks:boss_trophy"
+            "items": "boss_trophies:boss_trophy"
           }
         ]
       }

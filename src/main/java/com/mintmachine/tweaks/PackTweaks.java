@@ -12,7 +12,6 @@ import com.mintmachine.tweaks.compat.RingOfGrudgedBonus;
 import com.mintmachine.tweaks.compat.SplitTheAtomBrine;
 import com.mintmachine.tweaks.compat.TwilightForestGameRules;
 import com.mintmachine.tweaks.loot.StripItemsModifier;
-import com.mintmachine.tweaks.mobs.BossEdits;
 import com.mintmachine.tweaks.modules.BeltGrinderCopies;
 import com.mintmachine.tweaks.modules.CreateSaCleanup;
 import com.mintmachine.tweaks.modules.CreateSaHidden;
@@ -37,11 +36,10 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * ({@link com.mintmachine.tweaks.tags.TagEdits} files and the modules in {@link TagPass}). Also: the JEI plugin
  * {@link com.mintmachine.tweaks.compat.JeiKeepPlugin}, the ring fix {@link RingOfGrudgedBonus}, the extra
  * tooltip lines {@link ExtraTooltips} and Twilight Forest's game rules on the main thread
- * ({@link TwilightForestGameRules}). Boss edit files ({@link BossEdits}) give a mob a boss bar, more health and its
- * experience drop. Loot modifier files of type mintmachine_tweaks:strip_items ({@link StripItemsModifier}) take items
+ * ({@link TwilightForestGameRules}). Loot modifier files of type mintmachine_tweaks:strip_items ({@link StripItemsModifier}) take items
  * out of all loot. {@link QuestBookUpdate} brings an existing world's BRNQuest book up to date when the pack's book
  * changes. {@link SplitTheAtomBrine} leaves Split the Atom's brinelogged block property out (about 840,000 fewer block
- * states). {@link Endgame}: the Seals, the Sovereign, the creative recipes it opens, and boss trophies.
+ * states). {@link Endgame}: the Seals, the Sovereign, and the creative recipes it opens.
  */
 @Mod(PackTweaks.MOD_ID)
 public final class PackTweaks {
@@ -56,7 +54,6 @@ public final class PackTweaks {
         RecipePass.MODULES.add(new BeltGrinderCopies());
         RecipePass.MODULES.add(new EveryCompatShapes());
         TagPass.MODULES.add(new CreateSaHidden());
-        BossEdits.register();
         StripItemsModifier.register(modBus);
         if (ModList.get().isLoaded("brnquest")) {
             QuestBookUpdate.register();
