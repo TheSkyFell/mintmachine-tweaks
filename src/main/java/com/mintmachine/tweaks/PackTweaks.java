@@ -21,6 +21,7 @@ import com.mintmachine.tweaks.modules.LetsDoCreate;
 import com.mintmachine.tweaks.quests.QuestBookUpdate;
 import com.mintmachine.tweaks.recipe.RecipePass;
 import com.mintmachine.tweaks.tags.TagPass;
+import com.mintmachine.tweaks.terrain.TerrainPacks;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -39,7 +40,8 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * ({@link TwilightForestGameRules}). Loot modifier files of type mintmachine_tweaks:strip_items ({@link StripItemsModifier}) take items
  * out of all loot. {@link QuestBookUpdate} brings an existing world's BRNQuest book up to date when the pack's book
  * changes. {@link SplitTheAtomBrine} leaves Split the Atom's brinelogged block property out (about 840,000 fewer block
- * states). {@link Endgame}: the Seals, the Sovereign, and the creative recipes it opens.
+ * states). {@link Endgame}: the Seals, the Sovereign, and the creative recipes it opens. {@link TerrainPacks}: the
+ * pack's Overworld terrain and Minecraft's springs follow the Tectonic and Streams Reflowing switches.
  */
 @Mod(PackTweaks.MOD_ID)
 public final class PackTweaks {
@@ -71,6 +73,7 @@ public final class PackTweaks {
             TwilightForestGameRules.register(modBus);
         }
         Endgame.register(modBus, FMLEnvironment.dist == Dist.CLIENT);
+        TerrainPacks.register(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ExtraTooltips.register(modBus);
         }

@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Streams Reflowing switched off: Minecraft's water and lava springs back, and its five biome modifiers turned into no-ops. Pack Tweaks loads it while Streams Reflowing is installed but switched off."
+  }
+}
