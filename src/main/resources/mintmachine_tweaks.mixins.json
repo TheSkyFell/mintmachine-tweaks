@@ -4,10 +4,11 @@
   "package": "com.mintmachine.tweaks.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AetherInvisibilityCloakMixin",
     "BlockStateDefinitionMixin",
     "DynamicLanternCuriosSlotMixin",
-    "RecipePrepareMixin",
     "RecipeApplyMixin",
+    "RecipePrepareMixin",
     "StateDefinitionBuilderAccessor",
     "TagLoaderMixin",
     "TwilightForestGameRulesMixin"
