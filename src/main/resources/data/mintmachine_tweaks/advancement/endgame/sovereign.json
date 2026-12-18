@@ -1,0 +1,26 @@
+{
+  "parent": "mintmachine_tweaks:endgame/root",
+  "display": {
+    "icon": {
+      "id": "mintmachine_tweaks:sovereign"
+    },
+    "title": {
+      "translate": "advancements.mintmachine_tweaks.sovereign.title"
+    },
+    "description": {
+      "translate": "advancements.mintmachine_tweaks.sovereign.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "struck": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 1000
+  }
+}

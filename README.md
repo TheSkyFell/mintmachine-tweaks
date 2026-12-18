@@ -2,7 +2,7 @@
 
 A NeoForge 1.21.1 mod, made for the Create: Mint & Machine modpack. Mod ID: `mintmachine_tweaks`.
 
-The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJS scripts.
+The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJS scripts, and the pack's own endgame.
 
 - Recipe edit files remove recipes and swap inputs or outputs before the game reads them; Java modules do the pack's recipe scans on the same pass.
 - Tag edit files add to any registry's tags as they load (`"@mod"` means every entry of a mod; `add_by_name` matches item names across listed mods; `min_members` drops small groups). Used for the food groups Almost Unified merges and the creative tabs JEI skips.
@@ -17,6 +17,13 @@ The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJ
 - (1.4.6) Botania's Invisibility Cloak gave Invisibility for Integer.MAX_VALUE ticks (shown as about 29,826 hours) and kept it after the cloak came off: Botania marks its effect with amplifier -42, which Minecraft 1.21 clamps to 0, so its removal check never matched. The effect is now infinite while the cloak is worn and is taken away when the cloak comes off or runs out of mana (a leftover 29,826-hour one too).
 - With Create and Accessories, anything in the pack's Goggles slot (Engineer's, Aviator's or Pressure Goggles) counts as Create goggles. Create and the Aeronautics Curios compat mod already count the first two in accessory slots; the Pressure Goggles counted only as a helmet.
 - Twilight Forest 4.8.3345 and older register their game rules on background threads at the same time, which now and then fails and crashes the game later when the rule is used. Pack Tweaks registers them on the main thread instead, as newer Twilight Forest versions do themselves (it does nothing with those).
+
+- **(1.5.0) The endgame**, for the pack's final quest chapter, The Master Mint:
+  - Five Seals (`seal_of_the_machine|stars|arcane|frontier|hearth`), one for each group of the quest book, a Sovereign Blank and an Unfinished Sovereign. Their recipes, and the Master Mint (a Create sequenced assembly: the five Seals, molten gold, a press), are the pack's data (`kubejs/data/mintmachine/recipe/endgame/`).
+  - **The Sovereign**: the first player to hold it strikes it. It becomes a half-size statue of that player in their own skin, on a gold plinth engraved with their name and the in-game day (plain gold before it's struck), and keeps that when broken and picked up. Striking one earns the "Mint & Machine" challenge, tells everyone on the server (`announce`) and puts the creative items' recipes in the player's recipe book.
+  - **Creative recipes**: the type `mintmachine_tweaks:sovereign_crafting` is a shaped crafting recipe that works only for a player who has struck a Sovereign, at a crafting table or the inventory grid (vanilla's or FastWorkbench's, shift-click included). Machines and other grids never see it match. It works in single player only; on a dedicated server (where the condition `mintmachine_tweaks:creative_recipes` leaves the recipes out) and in a world opened to LAN it needs `creative_recipes_in_multiplayer`. Items those recipes make say so in their tooltip.
+  - **Boss Trophies**: bosses in `#mintmachine_tweaks:drops_trophy` drop a trophy when a player helped kill them: a small stand with a little model of the boss, drawn the way a mob spawner draws its mob. The Ender Dragon's goes to the nearest player when it fades out.
+  - An advancement tab, The Master Mint. Settings: `config/mintmachine_tweaks/endgame.json`.
 
 **Settings:** data files: `mintmachine_tweaks/recipe_edits/`, `mintmachine_tweaks/tag_edits/`, `mintmachine_tweaks/boss_edits/` (data), `mintmachine_tweaks/tooltips/` (assets)
 

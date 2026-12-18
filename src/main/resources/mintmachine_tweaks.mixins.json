@@ -8,9 +8,13 @@
     "AetherToolDebuffMixin",
     "BlockStateDefinitionMixin",
     "BotaniaInvisibilityCloakMixin",
+    "CraftResultSlotExtMixin",
+    "CraftingMenuMixin",
     "DynamicLanternCuriosSlotMixin",
+    "FastBenchUtilMixin",
     "RecipeApplyMixin",
     "RecipePrepareMixin",
+    "ResultSlotAccessor",
     "StateDefinitionBuilderAccessor",
     "TagLoaderMixin",
     "TwilightForestGameRulesMixin"

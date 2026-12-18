@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "mintmachine_tweaks:sovereign_blank"
+    },
+    "title": {
+      "translate": "advancements.mintmachine_tweaks.root.title"
+    },
+    "description": {
+      "translate": "advancements.mintmachine_tweaks.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/gold_block.png"
+  },
+  "criteria": {
+    "any": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mintmachine_tweaks:seal_of_the_machine",
+              "mintmachine_tweaks:seal_of_the_stars",
+              "mintmachine_tweaks:seal_of_the_arcane",
+              "mintmachine_tweaks:seal_of_the_frontier",
+              "mintmachine_tweaks:seal_of_the_hearth",
+              "mintmachine_tweaks:sovereign_blank",
+              "mintmachine_tweaks:boss_trophy"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

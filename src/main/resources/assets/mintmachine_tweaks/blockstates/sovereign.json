@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mintmachine_tweaks:block/sovereign"
+    },
+    "facing=east": {
+      "model": "mintmachine_tweaks:block/sovereign",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mintmachine_tweaks:block/sovereign",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mintmachine_tweaks:block/sovereign",
+      "y": 270
+    }
+  }
+}

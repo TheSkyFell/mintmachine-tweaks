@@ -1,5 +1,7 @@
 package com.mintmachine.tweaks;
 
+import com.mintmachine.tweaks.endgame.Endgame;
+
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -39,7 +41,7 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * experience drop. Loot modifier files of type mintmachine_tweaks:strip_items ({@link StripItemsModifier}) take items
  * out of all loot. {@link QuestBookUpdate} brings an existing world's BRNQuest book up to date when the pack's book
  * changes. {@link SplitTheAtomBrine} leaves Split the Atom's brinelogged block property out (about 840,000 fewer block
- * states).
+ * states). {@link Endgame}: the Seals, the Sovereign, the creative recipes it opens, and boss trophies.
  */
 @Mod(PackTweaks.MOD_ID)
 public final class PackTweaks {
@@ -71,6 +73,7 @@ public final class PackTweaks {
         if (ModList.get().isLoaded("twilightforest")) {
             TwilightForestGameRules.register(modBus);
         }
+        Endgame.register(modBus, FMLEnvironment.dist == Dist.CLIENT);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ExtraTooltips.register(modBus);
         }

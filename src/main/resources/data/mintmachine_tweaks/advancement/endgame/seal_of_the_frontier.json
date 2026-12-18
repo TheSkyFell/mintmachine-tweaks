@@ -1,0 +1,30 @@
+{
+  "parent": "mintmachine_tweaks:endgame/root",
+  "display": {
+    "icon": {
+      "id": "mintmachine_tweaks:seal_of_the_frontier"
+    },
+    "title": {
+      "translate": "advancements.mintmachine_tweaks.seal_of_the_frontier.title"
+    },
+    "description": {
+      "translate": "advancements.mintmachine_tweaks.seal_of_the_frontier.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "seal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mintmachine_tweaks:seal_of_the_frontier"
+          }
+        ]
+      }
+    }
+  }
+}

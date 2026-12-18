@@ -1,0 +1,30 @@
+{
+  "values": [
+    "minecraft:wither",
+    "minecraft:ender_dragon",
+    "minecraft:elder_guardian",
+    "minecraft:warden",
+    {"id": "cataclysm:ignis", "required": false},
+    {"id": "cataclysm:netherite_monstrosity", "required": false},
+    {"id": "cataclysm:ender_guardian", "required": false},
+    {"id": "cataclysm:the_harbinger", "required": false},
+    {"id": "cataclysm:the_leviathan", "required": false},
+    {"id": "cataclysm:ancient_remnant", "required": false},
+    {"id": "cataclysm:maledictus", "required": false},
+    {"id": "cataclysm:scylla", "required": false},
+    {"id": "bosses_of_mass_destruction:lich", "required": false},
+    {"id": "bosses_of_mass_destruction:obsidilith", "required": false},
+    {"id": "bosses_of_mass_destruction:gauntlet", "required": false},
+    {"id": "bosses_of_mass_destruction:void_blossom", "required": false},
+    {"id": "ars_nouveau:wilden_boss", "required": false},
+    {"id": "botania:doppleganger", "required": false},
+    {"id": "undergarden:forgotten_guardian", "required": false},
+    {"id": "friendsandfoes:wildfire", "required": false},
+    {"id": "integrated_aether:keeper_of_tides", "required": false},
+    {"id": "integrated_aether:keeper_of_winds", "required": false},
+    {"id": "integrated_aether:keeper_of_suns", "required": false},
+    {"id": "integrated_aether:keeper_of_meridian", "required": false},
+    {"id": "thaumaturge:eldritch_warden", "required": false},
+    {"id": "thaumaturge:eldritch_golem", "required": false}
+  ]
+}
