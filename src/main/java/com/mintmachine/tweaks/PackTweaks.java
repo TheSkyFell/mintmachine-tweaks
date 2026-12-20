@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
 import com.mintmachine.tweaks.client.ExtraTooltips;
+import com.mintmachine.tweaks.compat.AbilityItems;
 import com.mintmachine.tweaks.compat.GogglesSlot;
 import com.mintmachine.tweaks.compat.RingOfGrudgedBonus;
 import com.mintmachine.tweaks.compat.SplitTheAtomBrine;
@@ -42,6 +43,7 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * changes. {@link SplitTheAtomBrine} leaves Split the Atom's brinelogged block property out (about 840,000 fewer block
  * states). {@link Endgame}: the Seals, the Sovereign, and the creative recipes it opens. {@link TerrainPacks}: the
  * pack's Overworld terrain and Minecraft's springs follow the Tectonic and Streams Reflowing switches.
+ * {@link AbilityItems}: Farmer's Delight's "any axe" cutting-board tool lists its items once, not once per recipe.
  */
 @Mod(PackTweaks.MOD_ID)
 public final class PackTweaks {
@@ -71,6 +73,9 @@ public final class PackTweaks {
         }
         if (ModList.get().isLoaded("twilightforest")) {
             TwilightForestGameRules.register(modBus);
+        }
+        if (ModList.get().isLoaded("farmersdelight")) {
+            AbilityItems.register();
         }
         Endgame.register(modBus, FMLEnvironment.dist == Dist.CLIENT);
         TerrainPacks.register(modBus);

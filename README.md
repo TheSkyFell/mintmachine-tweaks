@@ -27,6 +27,7 @@ The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJ
   - `classic_overworld`: the pack's own Overworld terrain (the `minecraft:overworld` noise settings, until now a KubeJS data file), loaded only while Tectonic is off or not installed. With Tectonic on it would replace Tectonic's terrain.
   - `streams_off`: loaded while Streams Reflowing is installed but off. It puts Minecraft's water and lava springs back (Streams Reflowing turns them off whatever its settings) and turns its five biome modifiers into no-ops.
   - Restart after switching. Only land generated afterwards changes, so decide before creating a world; switching in an existing world leaves seams where old and new land meet. Existing worlds take the `classic_overworld` pack by themselves.
+- **(1.7.1)** Farmer's Delight's cutting-board tools such as "any axe" (its item-ability ingredient) listed their items by checking every item in the game, once per recipe; JEI's cutting board page did that for each of this pack's ~380 such recipes, about 6.5 s of every world join. The list is now worked out once per ability and dropped when tags reload. Which tools a recipe accepts is unchanged.
 
 **Settings:** data files: `mintmachine_tweaks/recipe_edits/`, `mintmachine_tweaks/tag_edits/` (data), `mintmachine_tweaks/tooltips/` (assets)
 
