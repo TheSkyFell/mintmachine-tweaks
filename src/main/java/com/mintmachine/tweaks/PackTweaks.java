@@ -44,6 +44,8 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * states). {@link Endgame}: the Seals, the Sovereign, and the creative recipes it opens. {@link TerrainPacks}: the
  * pack's Overworld terrain and Minecraft's springs follow the Tectonic and Streams Reflowing switches.
  * {@link AbilityItems}: Farmer's Delight's "any axe" cutting-board tool lists its items once, not once per recipe.
+ * {@link com.mintmachine.tweaks.compat.TaczGunPackFolders}: TaCZ also loads gun packs from the shaderpacks and
+ * resourcepacks folders, where the CurseForge app installs gun packs that a modpack lists.
  */
 @Mod(PackTweaks.MOD_ID)
 public final class PackTweaks {
