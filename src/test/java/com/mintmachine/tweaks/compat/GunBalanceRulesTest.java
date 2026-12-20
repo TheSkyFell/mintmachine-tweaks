@@ -64,4 +64,33 @@ class GunBalanceRulesTest {
         assertEquals(8.4, gun.getAsJsonObject("bullet").get("damage").getAsDouble(), 1e-9);
         assertFalse(gun.getAsJsonObject("bullet").getAsJsonObject("extra_damage").has("damage_adjust"));
     }
+
+    @Test
+    void laterFilesOverrideFieldByField() {
+        java.util.Map<String, JsonObject> files = new java.util.LinkedHashMap<>();
+        files.put("zz:server/custom", json("{\"priority\":100,\"guns\":{\"a:gun\":{\"damage\":4}},"
+                + "\"boss_bullet_multiplier\":0.5}"));
+        files.put("mintmachine:pack/tacz", json("{\"guns\":{\"a:gun\":{\"damage\":2,\"armor_ignore\":0.2},"
+                + "\"b:gun\":{\"damage\":7}},\"boss_bullet_multiplier\":0.6,\"boss_tag\":\"c:bosses\"}"));
+        files.put("kubejs:early/one", json("{\"guns\":{\"b:gun\":{\"damage\":1,\"melee_damage\":3}}}"));
+        GunBalanceRules.Merged m = GunBalanceRules.merge(files);
+        // priority 100 comes last, whatever its id; same priority goes by id (kubejs before mintmachine)
+        assertEquals(4.0, m.guns().get("a:gun").get("damage").getAsDouble(), 1e-9);
+        assertEquals(0.2, m.guns().get("a:gun").get("armor_ignore").getAsDouble(), 1e-9);
+        assertEquals(7.0, m.guns().get("b:gun").get("damage").getAsDouble(), 1e-9);
+        assertEquals(3.0, m.guns().get("b:gun").get("melee_damage").getAsDouble(), 1e-9);
+        assertEquals(0.5, m.bossMultiplier(), 1e-9);
+        assertEquals("c:bosses", m.bossTag());
+        // the files themselves are not changed
+        assertEquals(2.0, files.get("mintmachine:pack/tacz").getAsJsonObject("guns").getAsJsonObject("a:gun")
+                .get("damage").getAsDouble(), 1e-9);
+    }
+
+    @Test
+    void noFilesMeansNoChanges() {
+        GunBalanceRules.Merged m = GunBalanceRules.merge(java.util.Map.of());
+        assertTrue(m.guns().isEmpty());
+        assertEquals(null, m.bossMultiplier());
+        assertEquals(null, m.bossTag());
+    }
 }

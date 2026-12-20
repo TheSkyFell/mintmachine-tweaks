@@ -1,9 +1,9 @@
 package com.mintmachine.tweaks.compat;
 
 import java.io.Reader;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -31,6 +31,10 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * {@code <namespace>:<path>_data}, as in TaCZ's packs. {@code TaczGunDataMixin} hands TaCZ's gun data to
  * {@link #applyTo} before TaCZ parses it and before it builds the copy it sends to players, so the server and every
  * client use the same numbers, and {@code /reload} re-reads them. The gun packs' own files are not changed or copied.
+ * <p>
+ * Files are combined by {@link GunBalanceRules#merge}: by {@code "priority"} (default 0), then id, a later file's fields
+ * override an earlier one's gun by gun, so a server's own file (for example one a KubeJS script writes with
+ * {@code ServerEvents.generateData}) needs only the numbers it changes.
  * <p>
  * The same files may set {@code "boss_bullet_multiplier"} (default 1) and {@code "boss_tag"} (default
  * {@code c:bosses}): TaCZ bullet damage (damage type tag {@code tacz:bullets}) to an entity in that tag is multiplied by
@@ -62,30 +66,18 @@ public final class TaczGunBalance {
 
     /** Applies the balance files in {@code resources} to TaCZ's gun data files (id to JSON), in place. */
     public static void applyTo(Map<ResourceLocation, JsonElement> guns, ResourceManager resources) {
-        Map<String, JsonObject> entries = new LinkedHashMap<>();
-        float multiplier = 1.0F;
-        String tag = "c:bosses";
+        Map<String, JsonObject> files = new TreeMap<>();
         for (Map.Entry<ResourceLocation, Resource> file : FILES.listMatchingResources(resources).entrySet()) {
             try (Reader reader = file.getValue().openAsReader()) {
-                JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
-                if (root.get("guns") instanceof JsonObject list) {
-                    for (Map.Entry<String, JsonElement> e : list.entrySet()) {
-                        if (e.getValue() instanceof JsonObject o) {
-                            entries.put(e.getKey(), o);
-                        }
-                    }
-                }
-                Double m = GunBalanceRules.number(root, "boss_bullet_multiplier");
-                if (m != null) {
-                    multiplier = m.floatValue();
-                }
-                if (root.has("boss_tag")) {
-                    tag = root.get("boss_tag").getAsString();
-                }
+                files.put(file.getKey().toString(), JsonParser.parseReader(reader).getAsJsonObject());
             } catch (Exception e) {
                 LOGGER.error("Pack Tweaks: couldn't read gun balance file {}: {}", file.getKey(), e.toString());
             }
         }
+        GunBalanceRules.Merged merged = GunBalanceRules.merge(files);
+        Map<String, JsonObject> entries = merged.guns();
+        float multiplier = merged.bossMultiplier() == null ? 1.0F : merged.bossMultiplier().floatValue();
+        String tag = merged.bossTag() == null ? "c:bosses" : merged.bossTag();
         bossMultiplier = multiplier;
         bossTag = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse(tag));
         int changed = 0;
@@ -101,6 +93,7 @@ public final class TaczGunBalance {
             LOGGER.debug("Pack Tweaks: {}: {}", e.getKey(), String.join(", ", changes));
             changed++;
         }
-        LOGGER.info("Pack Tweaks: balanced {} of {} TaCZ guns; bullets x{} on {}", changed, guns.size(), multiplier, tag);
+        LOGGER.info("Pack Tweaks: balanced {} of {} TaCZ guns from {} file(s); bullets x{} on {}", changed, guns.size(),
+                files.size(), multiplier, tag);
     }
 }

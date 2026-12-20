@@ -1,8 +1,11 @@
 package com.mintmachine.tweaks.compat;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -25,9 +28,53 @@ import com.google.gson.JsonPrimitive;
  * has an explosion.</li>
  * </ul>
  * Missing sections are created for the first three; a missing melee or explosion is left missing.
+ * <p>
+ * Several balance files are combined by {@link #merge}: in order of their {@code "priority"} (default 0), then their
+ * id, each file's fields override the earlier ones gun by gun, so a server's own file only needs the numbers it
+ * changes.
  */
 public final class GunBalanceRules {
     private GunBalanceRules() {
+    }
+
+    /** The balance files combined: gun id to the fields to set, and the boss settings (null where no file sets one). */
+    public record Merged(Map<String, JsonObject> guns, Double bossMultiplier, String bossTag) {}
+
+    /**
+     * Combines balance files (id to the file's JSON) in order of {@code "priority"} (a number, default 0), then id.
+     * For each gun, a later file's fields replace the same fields of an earlier one and keep the rest; a later
+     * {@code "boss_bullet_multiplier"} or {@code "boss_tag"} replaces an earlier one.
+     */
+    public static Merged merge(Map<String, JsonObject> files) {
+        List<Map.Entry<String, JsonObject>> order = new ArrayList<>(files.entrySet());
+        order.sort(Comparator.<Map.Entry<String, JsonObject>>comparingDouble(e -> {
+            Double p = number(e.getValue(), "priority");
+            return p == null ? 0.0 : p;
+        }).thenComparing(Map.Entry::getKey));
+        Map<String, JsonObject> guns = new LinkedHashMap<>();
+        Double multiplier = null;
+        String tag = null;
+        for (Map.Entry<String, JsonObject> file : order) {
+            JsonObject root = file.getValue();
+            if (root.get("guns") instanceof JsonObject list) {
+                for (Map.Entry<String, JsonElement> e : list.entrySet()) {
+                    if (e.getValue() instanceof JsonObject fields) {
+                        JsonObject merged = guns.computeIfAbsent(e.getKey(), k -> new JsonObject());
+                        for (Map.Entry<String, JsonElement> f : fields.entrySet()) {
+                            merged.add(f.getKey(), f.getValue().deepCopy());
+                        }
+                    }
+                }
+            }
+            Double m = number(root, "boss_bullet_multiplier");
+            if (m != null) {
+                multiplier = m;
+            }
+            if (root.get("boss_tag") instanceof JsonPrimitive t && t.isString()) {
+                tag = t.getAsString();
+            }
+        }
+        return new Merged(guns, multiplier, tag);
     }
 
     /** Applies {@code entry} to {@code gun} in place and returns a short description of each change made. */
