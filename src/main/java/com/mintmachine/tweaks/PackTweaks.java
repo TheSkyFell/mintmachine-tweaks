@@ -46,6 +46,9 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * {@link AbilityItems}: Farmer's Delight's "any axe" cutting-board tool lists its items once, not once per recipe.
  * {@link com.mintmachine.tweaks.compat.TaczGunPackFolders}: TaCZ also loads gun packs from the shaderpacks and
  * resourcepacks folders, where the CurseForge app installs gun packs that a modpack lists.
+ * {@link com.mintmachine.tweaks.compat.Firearms}: the {@code /firearms} command for operators (TaCZ block breaking,
+ * burning, the Blasting Protocol refit) and the {@code firearms_setting} recipe condition.
+ * <p>
  * {@link com.mintmachine.tweaks.compat.TaczGunBalance}: the pack's numbers for TaCZ guns, set as TaCZ loads its gun
  * data, and less bullet damage to bosses.
  */
@@ -81,6 +84,7 @@ public final class PackTweaks {
         if (ModList.get().isLoaded("farmersdelight")) {
             AbilityItems.register();
         }
+        com.mintmachine.tweaks.compat.Firearms.register(modBus);
         if (ModList.get().isLoaded("tacz")) {
             com.mintmachine.tweaks.compat.TaczGunBalance.register();
         }
