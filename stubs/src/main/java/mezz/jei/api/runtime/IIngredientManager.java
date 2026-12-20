@@ -7,4 +7,8 @@ import mezz.jei.api.ingredients.IIngredientType;
 /** Stub of JEI 19.76.1.484 (only the methods the mods use). */
 public interface IIngredientManager {
     <V> void addIngredientsAtRuntime(IIngredientType<V> ingredientType, Collection<V> ingredients);
+
+    <V> Collection<V> getAllIngredients(IIngredientType<V> ingredientType);
+
+    <V> void removeIngredientsAtRuntime(IIngredientType<V> ingredientType, Collection<V> ingredients);
 }

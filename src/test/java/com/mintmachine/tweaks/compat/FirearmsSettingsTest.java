@@ -32,4 +32,15 @@ class FirearmsSettingsTest {
         assertFalse(FirearmsSettings.isOn("no_such_switch"));
         assertThrows(IllegalArgumentException.class, () -> FirearmsSettings.set("no_such_switch", true));
     }
+
+    @Test
+    void jeiSwitchDefaultsOnAndOldFilesAreSeenAsIncomplete() {
+        JsonObject old = JsonParser.parseString("{\"blasting_protocol\": true}").getAsJsonObject();
+        FirearmsSettings.read(old);
+        assertTrue(FirearmsSettings.isOn("jei_hide_uncraftable"));
+        assertTrue(FirearmsSettings.isOn("blasting_protocol"));
+        assertFalse(FirearmsSettings.hasAll(old));
+        assertTrue(FirearmsSettings.hasAll(FirearmsSettings.write()));
+        FirearmsSettings.read(null);
+    }
 }

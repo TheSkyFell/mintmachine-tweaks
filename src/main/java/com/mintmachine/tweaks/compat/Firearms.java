@@ -110,7 +110,7 @@ public final class Firearms {
             }
         }
         FirearmsSettings.read(json);
-        if (json == null && !Files.exists(file)) {
+        if ((json == null && !Files.exists(file)) || (json != null && !FirearmsSettings.hasAll(json))) {
             save();
         }
     }

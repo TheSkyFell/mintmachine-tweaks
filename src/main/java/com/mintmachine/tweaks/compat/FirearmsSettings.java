@@ -1,5 +1,6 @@
 package com.mintmachine.tweaks.compat;
 
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -16,12 +17,22 @@ import com.google.gson.JsonPrimitive;
  * blocks) can be made. Recipes that should only exist while a switch is on carry the condition
  * {@code {"type": "mintmachine_tweaks:firearms_setting", "setting": "blasting_protocol"}}.
  * <p>
+ * {@code jei_hide_uncraftable}: whether JEI leaves out the TaCZ items that no recipe makes ({@link TaczJeiHide}); read
+ * by each player's own game.
+ * <p>
  * TaCZ's own block switches (explosions and bullets breaking blocks, rounds setting blocks alight) live in TaCZ's
  * {@code config/tacz-common.toml}; {@link Firearms} changes those directly.
  */
 public final class FirearmsSettings {
     /** Every switch and its default. */
-    public static final Map<String, Boolean> DEFAULTS = Map.of("blasting_protocol", false);
+    public static final Map<String, Boolean> DEFAULTS;
+
+    static {
+        Map<String, Boolean> d = new LinkedHashMap<>();
+        d.put("blasting_protocol", false);
+        d.put("jei_hide_uncraftable", true);
+        DEFAULTS = Collections.unmodifiableMap(d);
+    }
 
     private static final Map<String, Boolean> VALUES = new LinkedHashMap<>(DEFAULTS);
 
@@ -37,6 +48,11 @@ public final class FirearmsSettings {
             throw new IllegalArgumentException("Unknown firearms setting " + setting);
         }
         VALUES.put(setting, on);
+    }
+
+    /** Whether the file's JSON has every switch (an older file is written again with the new ones). */
+    public static boolean hasAll(JsonObject json) {
+        return json != null && DEFAULTS.keySet().stream().allMatch(json::has);
     }
 
     /** Reads the switches from the file's JSON; missing or broken values keep their defaults. */
@@ -59,7 +75,9 @@ public final class FirearmsSettings {
         JsonObject out = new JsonObject();
         out.addProperty("_about", "Create: Mint & Machine - Pack Tweaks, firearms. Change these with the /firearms command"
                 + " (operators): /firearms blastingprotocol on|off. blasting_protocol: whether the Salamander's Blasting"
-                + " Protocol refit can be made (it only does something while /firearms blockbreaking is on).");
+                + " Protocol refit can be made (it only does something while /firearms blockbreaking is on)."
+                + " jei_hide_uncraftable: whether JEI leaves out TaCZ guns, rounds and attachments that no recipe makes"
+                + " (each player's own file; change it here and restart).");
         VALUES.forEach(out::addProperty);
         return out;
     }
