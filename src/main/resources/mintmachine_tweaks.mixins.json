@@ -17,6 +17,7 @@
     "RecipePrepareMixin",
     "ResultSlotAccessor",
     "StateDefinitionBuilderAccessor",
+    "TaczGunDataMixin",
     "TaczGunPackLoaderMixin",
     "TagLoaderMixin",
     "TwilightForestGameRulesMixin"
