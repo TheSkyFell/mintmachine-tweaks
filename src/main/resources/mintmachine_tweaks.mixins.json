@@ -22,6 +22,9 @@
     "TagLoaderMixin",
     "TwilightForestGameRulesMixin"
   ],
+  "client": [
+    "PonderUIFocusMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
