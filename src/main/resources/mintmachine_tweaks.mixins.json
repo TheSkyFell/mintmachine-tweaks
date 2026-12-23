@@ -16,6 +16,7 @@
     "RecipeApplyMixin",
     "RecipePrepareMixin",
     "ResultSlotAccessor",
+    "SplitTheAtomScanMixin",
     "StateDefinitionBuilderAccessor",
     "TaczGunDataMixin",
     "TaczGunPackLoaderMixin",
