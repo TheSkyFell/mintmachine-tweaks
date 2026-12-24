@@ -4,6 +4,7 @@
   "package": "com.mintmachine.tweaks.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AccessoriesRightClickMixin",
     "AetherInvisibilityCloakMixin",
     "AetherToolDebuffMixin",
     "BlockCapabilityMixin",
@@ -11,6 +12,7 @@
     "BotaniaInvisibilityCloakMixin",
     "CraftResultSlotExtMixin",
     "CraftingMenuMixin",
+    "CuriosSlotCheckMixin",
     "DynamicLanternCuriosSlotMixin",
     "FarmersDelightAbilityIngredientMixin",
     "FastBenchUtilMixin",
@@ -23,10 +25,10 @@
     "TaczGunDataMixin",
     "TaczGunPackLoaderMixin",
     "TagLoaderMixin",
-    "TwilightForestGameRulesMixin"
+    "TwilightForestGameRulesMixin",
+    "WornBackpacksMixin"
   ],
   "client": [
-    "BackpackTabMixin",
     "PonderUIFocusMixin"
   ],
   "injectors": {
