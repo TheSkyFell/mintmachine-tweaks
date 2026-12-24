@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mintmachine_tweaks:item/netherite_to_noctite_tier_upgrade"
+  }
+}

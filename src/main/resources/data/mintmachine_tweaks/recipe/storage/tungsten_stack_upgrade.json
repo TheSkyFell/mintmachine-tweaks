@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedstorage"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedbackpacks"
+    },
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "northstar"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "createmetallurgy"
+        }
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ISI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/tungsten"
+    },
+    "S": {
+      "item": "mintmachine_tweaks:martian_steel_stack_upgrade"
+    }
+  },
+  "result": {
+    "id": "mintmachine_tweaks:tungsten_stack_upgrade",
+    "count": 1
+  }
+}

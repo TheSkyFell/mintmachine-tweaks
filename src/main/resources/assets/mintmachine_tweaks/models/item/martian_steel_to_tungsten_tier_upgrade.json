@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mintmachine_tweaks:item/martian_steel_to_tungsten_tier_upgrade"
+  }
+}

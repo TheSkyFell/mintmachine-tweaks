@@ -1,5 +1,37 @@
 {
   "values": [
-    "mintmachine_tweaks:sovereign"
+    "mintmachine_tweaks:sovereign",
+    {
+      "id": "mintmachine_tweaks:noctite_tank",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:martian_steel_tank",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:tungsten_tank",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:shadow_steel_tank",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:witherite_tank",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:cursium_tank",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:ignitium_tank",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:awakened_supremium_tank",
+      "required": false
+    }
   ]
 }

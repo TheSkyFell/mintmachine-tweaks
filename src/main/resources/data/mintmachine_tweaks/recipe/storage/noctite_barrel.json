@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedstorage"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedbackpacks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_riftborne"
+    }
+  ],
+  "type": "sophisticatedstorage:storage_tier_upgrade",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ISI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "create_riftborne:noctite_ingot"
+    },
+    "S": {
+      "item": "sophisticatedstorage:netherite_barrel"
+    }
+  },
+  "result": {
+    "id": "mintmachine_tweaks:noctite_barrel",
+    "count": 1
+  }
+}

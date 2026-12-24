@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "mintmachine_tweaks:noctite_stack_upgrade",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:martian_steel_stack_upgrade",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:tungsten_stack_upgrade",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:witherite_stack_upgrade",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:cursium_stack_upgrade",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:ignitium_stack_upgrade",
+      "required": false
+    }
+  ]
+}

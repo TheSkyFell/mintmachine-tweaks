@@ -1,0 +1,6 @@
+{
+  "parent": "sophisticatedbackpacks:block/backpack",
+  "textures": {
+    "clips": "mintmachine_tweaks:block/shadow_steel_clips"
+  }
+}

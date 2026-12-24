@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedstorage"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedbackpacks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ISI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "cataclysm:ignitium_ingot"
+    },
+    "S": {
+      "item": "mintmachine_tweaks:cursium_stack_upgrade"
+    }
+  },
+  "result": {
+    "id": "mintmachine_tweaks:ignitium_stack_upgrade",
+    "count": 1
+  }
+}

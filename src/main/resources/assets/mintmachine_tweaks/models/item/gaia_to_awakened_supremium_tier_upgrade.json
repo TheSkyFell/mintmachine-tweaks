@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mintmachine_tweaks:item/gaia_to_awakened_supremium_tier_upgrade"
+  }
+}

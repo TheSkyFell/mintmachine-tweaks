@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedstorage"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedbackpacks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mysticalagriculture"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "sophisticatedstorage:double_chest_tier_upgrade_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "botania:gaia_chest"
+    },
+    {
+      "item": "mintmachine_tweaks:gaia_to_awakened_supremium_tier_upgrade"
+    },
+    {
+      "item": "mintmachine_tweaks:gaia_to_awakened_supremium_tier_upgrade"
+    }
+  ],
+  "result": {
+    "id": "mintmachine_tweaks:awakened_supremium_chest",
+    "count": 1
+  }
+}

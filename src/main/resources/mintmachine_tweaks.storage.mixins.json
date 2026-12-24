@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.mintmachine.tweaks.storage.mixin",
+  "plugin": "com.mintmachine.tweaks.storage.mixin.OnlyWithSophisticated",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "TankTierMixin"
+  ],
+  "client": [
+    "ChestTierPictureMixin",
+    "JeiVariantsMixin",
+    "WideWindowMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

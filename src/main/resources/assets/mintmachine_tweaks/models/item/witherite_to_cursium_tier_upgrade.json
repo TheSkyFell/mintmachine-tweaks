@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mintmachine_tweaks:item/witherite_to_cursium_tier_upgrade"
+  }
+}

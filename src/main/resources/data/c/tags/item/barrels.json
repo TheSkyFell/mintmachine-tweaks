@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "mintmachine_tweaks:noctite_barrel",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:martian_steel_barrel",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:tungsten_barrel",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:shadow_steel_barrel",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:witherite_barrel",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:cursium_barrel",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:ignitium_barrel",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:awakened_supremium_barrel",
+      "required": false
+    }
+  ]
+}

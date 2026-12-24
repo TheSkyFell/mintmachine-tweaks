@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "mintmachine_tweaks:noctite_backpack",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:martian_steel_backpack",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:tungsten_backpack",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:shadow_steel_backpack",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:witherite_backpack",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:cursium_backpack",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:ignitium_backpack",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:awakened_supremium_backpack",
+      "required": false
+    }
+  ]
+}

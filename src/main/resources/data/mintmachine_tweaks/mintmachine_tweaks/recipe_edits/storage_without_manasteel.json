@@ -1,0 +1,33 @@
+{
+  "required_mods": [
+    "sophisticatedstorage",
+    "sophisticatedbackpacks",
+    "botania"
+  ],
+  "remove": [
+    {
+      "id": "botania:sophisticated/manasteel_chest"
+    },
+    {
+      "id": "botania:sophisticated/double_manasteel_chest"
+    },
+    {
+      "id": "botania:sophisticated/manasteel_barrel"
+    },
+    {
+      "id": "botania:sophisticated/manasteel_tank"
+    },
+    {
+      "id": "botania:sophisticated/manasteel_backpack"
+    },
+    {
+      "id": "botania:sophisticated/manasteel_stack_upgrade"
+    },
+    {
+      "id": "botania:sophisticated/netherite_to_manasteel_tier_upgrade"
+    },
+    {
+      "id": "botania:sophisticated/manasteel_to_elementium_tier_upgrade"
+    }
+  ]
+}

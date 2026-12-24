@@ -21,11 +21,14 @@ import com.mintmachine.tweaks.modules.EveryCompatShapes;
 import com.mintmachine.tweaks.modules.LetsDoCreate;
 import com.mintmachine.tweaks.quests.QuestBookUpdate;
 import com.mintmachine.tweaks.recipe.RecipePass;
+import com.mintmachine.tweaks.storage.SophisticatedMods;
+import com.mintmachine.tweaks.storage.StoragePaths;
 import com.mintmachine.tweaks.tags.TagPass;
 import com.mintmachine.tweaks.terrain.TerrainPacks;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -51,13 +54,14 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * <p>
  * {@link com.mintmachine.tweaks.compat.TaczGunBalance}: the pack's numbers for TaCZ guns, set as TaCZ loads its gun
  * data, and less bullet damage to bosses.
+ * {@link StoragePaths}: chests, barrels, tanks and backpacks after netherite.
  */
 @Mod(PackTweaks.MOD_ID)
 public final class PackTweaks {
     public static final String MOD_ID = "mintmachine_tweaks";
     public static final Logger LOG = LogUtils.getLogger();
 
-    public PackTweaks(IEventBus modBus) {
+    public PackTweaks(IEventBus modBus, ModContainer container) {
         // In the order the pack's KubeJS scripts ran (by file name), after the recipe edit files
         RecipePass.MODULES.add(new CreateSaCleanup());
         RecipePass.MODULES.add(new CuttingBoardSharing()); // before LetsDoCreate, which reads what it shares
@@ -90,6 +94,9 @@ public final class PackTweaks {
         }
         Endgame.register(modBus, FMLEnvironment.dist == Dist.CLIENT);
         TerrainPacks.register(modBus);
+        if (SophisticatedMods.areInstalled()) {
+            StoragePaths.register(modBus, container, FMLEnvironment.dist == Dist.CLIENT);
+        }
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ExtraTooltips.register(modBus);
         }

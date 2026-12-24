@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "mintmachine_tweaks:noctite_chest",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:martian_steel_chest",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:tungsten_chest",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:shadow_steel_chest",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:witherite_chest",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:cursium_chest",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:ignitium_chest",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:awakened_supremium_chest",
+      "required": false
+    }
+  ]
+}
