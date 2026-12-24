@@ -6,6 +6,7 @@
   "mixins": [
     "AetherInvisibilityCloakMixin",
     "AetherToolDebuffMixin",
+    "BlockCapabilityMixin",
     "BlockStateDefinitionMixin",
     "BotaniaInvisibilityCloakMixin",
     "CraftResultSlotExtMixin",
@@ -13,6 +14,7 @@
     "DynamicLanternCuriosSlotMixin",
     "FarmersDelightAbilityIngredientMixin",
     "FastBenchUtilMixin",
+    "LetsDoFilterOutputMixin",
     "RecipeApplyMixin",
     "RecipePrepareMixin",
     "ResultSlotAccessor",
