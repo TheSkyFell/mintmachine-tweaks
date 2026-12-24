@@ -54,7 +54,7 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * <p>
  * {@link com.mintmachine.tweaks.compat.TaczGunBalance}: the pack's numbers for TaCZ guns, set as TaCZ loads its gun
  * data, and less bullet damage to bosses.
- * {@link StoragePaths}: chests, barrels, tanks and backpacks after netherite.
+ * {@link StoragePaths}: chests, barrels, limited barrels, shulker boxes, tanks and backpacks after netherite.
  */
 @Mod(PackTweaks.MOD_ID)
 public final class PackTweaks {

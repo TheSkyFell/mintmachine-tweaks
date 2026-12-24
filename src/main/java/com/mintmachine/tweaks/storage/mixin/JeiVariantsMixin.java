@@ -3,6 +3,7 @@ package com.mintmachine.tweaks.storage.mixin;
 import com.mintmachine.tweaks.storage.StorageContent;
 import java.util.Map;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,6 +22,9 @@ abstract class JeiVariantsMixin {
         for (StorageContent.Storage storage : StorageContent.all()) {
             interpreters.put((BlockItem) storage.chestItem().get(), chest);
             interpreters.put((BlockItem) storage.barrelItem().get(), barrel);
+        }
+        for (Item item : StorageContent.limitedBarrelItems()) {
+            interpreters.put((BlockItem) item, barrel);
         }
     }
 }

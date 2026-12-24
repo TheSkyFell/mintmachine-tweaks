@@ -34,6 +34,9 @@ abstract class TankTierMixin {
     private static void mintmachine$addMetals(CallbackInfo ci) {
         List<TankTier> tiers = new ArrayList<>(Arrays.asList($VALUES));
         for (StorageMetal metal : StorageMetal.values()) {
+            if (metal.isBotanias()) {
+                continue; // Botania adds its own
+            }
             tiers.add(mintmachine$create(metal.name(), tiers.size(), StorageSettings.tank(metal)));
         }
         $VALUES = tiers.toArray(TankTier[]::new);

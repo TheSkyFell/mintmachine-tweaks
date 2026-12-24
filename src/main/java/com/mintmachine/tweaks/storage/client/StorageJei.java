@@ -11,6 +11,7 @@ import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.p3pp3rf1y.sophisticatedstorage.item.StorageBlockItem;
@@ -45,6 +46,13 @@ public class StorageJei implements IModPlugin {
         for (StorageContent.Storage storage : StorageContent.all()) {
             registration.registerSubtypeInterpreter(storage.chestItem().get(), WOOD_AND_COLOURS);
             registration.registerSubtypeInterpreter(storage.barrelItem().get(), WOOD_AND_COLOURS);
+        }
+        for (Item item : StorageContent.limitedBarrelItems()) {
+            registration.registerSubtypeInterpreter(item, WOOD_AND_COLOURS);
+        }
+        // Shulker boxes have no wood, only colours
+        for (Item item : StorageContent.shulkerBoxItems()) {
+            registration.registerSubtypeInterpreter(item, WOOD_AND_COLOURS);
         }
     }
 }

@@ -1,0 +1,15 @@
+{
+  "loader": "sophisticatedstorage:limited_barrel",
+  "parent": "sophisticatedstorage:block/limited_barrel_1",
+  "flat_top_model": "mintmachine_tweaks:block/flat/limited_gaia_barrel_1",
+  "model_parts": {
+    "tier": {
+      "textures": {
+        "top": "botania:block/gaia_barrel_top",
+        "side": "botania:block/gaia_barrel_side",
+        "bottom": "botania:block/gaia_barrel_bottom",
+        "top_trim": "botania:block/gaia_barrel_top"
+      }
+    }
+  }
+}

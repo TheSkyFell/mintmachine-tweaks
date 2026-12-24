@@ -63,6 +63,226 @@
     {
       "id": "mintmachine_tweaks:awakened_supremium_barrel",
       "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_noctite_barrel_1",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_noctite_barrel_2",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_noctite_barrel_3",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_noctite_barrel_4",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_martian_steel_barrel_1",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_martian_steel_barrel_2",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_martian_steel_barrel_3",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_martian_steel_barrel_4",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_tungsten_barrel_1",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_tungsten_barrel_2",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_tungsten_barrel_3",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_tungsten_barrel_4",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_shadow_steel_barrel_1",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_shadow_steel_barrel_2",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_shadow_steel_barrel_3",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_shadow_steel_barrel_4",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_witherite_barrel_1",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_witherite_barrel_2",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_witherite_barrel_3",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_witherite_barrel_4",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_cursium_barrel_1",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_cursium_barrel_2",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_cursium_barrel_3",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_cursium_barrel_4",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_ignitium_barrel_1",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_ignitium_barrel_2",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_ignitium_barrel_3",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_ignitium_barrel_4",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_awakened_supremium_barrel_1",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_awakened_supremium_barrel_2",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_awakened_supremium_barrel_3",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_awakened_supremium_barrel_4",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_elementium_barrel_1",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_elementium_barrel_2",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_elementium_barrel_3",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_elementium_barrel_4",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_terrasteel_barrel_1",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_terrasteel_barrel_2",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_terrasteel_barrel_3",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_terrasteel_barrel_4",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_gaia_barrel_1",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_gaia_barrel_2",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_gaia_barrel_3",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:limited_gaia_barrel_4",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:noctite_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:martian_steel_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:tungsten_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:shadow_steel_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:witherite_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:cursium_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:ignitium_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:awakened_supremium_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:elementium_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:terrasteel_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:gaia_shulker_box",
+      "required": false
     }
   ]
 }

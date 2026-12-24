@@ -34,7 +34,15 @@ SOURCES = {
     'gaia': dict(title='Gaia', mods=['botania'], block='botania:gaia_%s', backpack='botania:gaia_backpack', stack=None,
                  ramp=['#141414', '#4a4a50', '#8a8a92', '#c4c4cc', '#ffffff']),
 }
-ELEMENTIUM = dict(title='Elementium', mods=['botania'], ingot={'tag': 'botania:elementium_ingots'}, ramp=['#3f0766', '#7a1892', '#c543a8', '#e084a5', '#f5c7c4'])
+# Botania makes these metals' chests, barrels, tanks and backpacks; the limited barrels and shulker boxes are ours
+BOTANIAS = {
+    'elementium': dict(title='Elementium', path='magic', source='netherite', mods=['botania'], ingot={'tag': 'botania:elementium_ingots'},
+                       ramp=['#3f0766', '#7a1892', '#c543a8', '#e084a5', '#f5c7c4']),
+    'terrasteel': dict(title='Terrasteel', path='magic', source='elementium', mods=['botania'], ingot={'tag': 'botania:terrasteel_ingots'},
+                       ramp=['#001e11', '#0c7227', '#2bb93b', '#6ae862', '#ccffb5']),
+    'gaia': dict(title='Gaia', path='magic', source='terrasteel', mods=['botania'], ingot={'item': 'botania:gaia_ingot'}, ramp=SOURCES['gaia']['ramp']),
+}
+LIMITED = {1: 'I', 2: 'II', 3: 'III', 4: 'IV'}
 STEEL = ['#3a3a3e', '#58585e', '#77777f', '#96969e', '#b9b9c1']
 
 
@@ -104,6 +112,18 @@ def chest(metal, ramp, shapes):
                 'right_': ['.32.', '13.4', '12.3', '12.3', '01.2']}[name]
         paint(img, lock, ramp)
         save(img, f'entity/chest/{name}{metal}_tier')
+
+
+def shulker_box(metal, ramp, shapes):
+    """The vanilla shulker layout: a lid 12 high at the top, a base 8 high from row 28."""
+    img = Image.new('RGBA', (64, 64))
+    every, large = ('tl', 'tr', 'bl', 'br'), shapes[0]
+    corners(img, 16, 0, 16, 16, every, ramp, large)
+    corners(img, 32, 28, 16, 16, every, ramp, large)
+    for x in (0, 16, 32, 48):
+        corners(img, x, 16, 16, 12, ('tl', 'tr'), ramp, large)
+        corners(img, x, 44, 16, 8, ('bl', 'br'), ramp, large)
+    save(img, f'entity/shulker_box/{metal}_tier')
 
 
 def clips(metal, ramp):
@@ -181,17 +201,42 @@ def models(metal):
         f'facing={f}': {'model': f'{ID}:block/{metal}_backpack', **({'y': y} if y else {})} for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
 
 
+def box_models(metal, trims):
+    """Limited barrels and the shulker box. trims names the mod whose barrel pictures the limited barrels wear."""
+    tex = lambda face: f'{trims}:block/{metal}_barrel_{face}'
+    trim = {'tier': {'textures': {'top': tex('top'), 'side': tex('side'), 'bottom': tex('bottom'), 'top_trim': tex('top')}}}
+    tilt = {'no': {'x': 90}, 'down': {'x': 180}, 'up': {}}
+    turn = {'east': {'y': 90}, 'north': {}, 'south': {'y': 180}, 'west': {'y': 270}}
+    for kinds in LIMITED:
+        name = f'limited_{metal}_barrel_{kinds}'
+        write(A / f'models/block/{name}.json', {'loader': 'sophisticatedstorage:limited_barrel', 'parent': f'sophisticatedstorage:block/limited_barrel_{kinds}',
+                                                'flat_top_model': f'{ID}:block/flat/{name}', 'model_parts': trim})
+        write(A / f'models/block/flat/{name}.json', {'loader': 'sophisticatedstorage:limited_barrel',
+                                                     'parent': f'sophisticatedstorage:block/flat/limited_barrel_{kinds}', 'model_parts': trim})
+        write(A / f'blockstates/{name}.json', {'variants': {
+            f'facing={facing},flat_top={str(flat).lower()},vertical_facing={vertical}': {'model': f'{ID}:block/{"flat/" if flat else ""}{name}', **x, **y}
+            for flat in (False, True) for vertical, x in tilt.items() for facing, y in turn.items()}})
+        write(A / f'models/item/{name}.json', {'parent': f'{ID}:block/{name}'})
+    write(A / f'blockstates/{metal}_shulker_box.json', {'variants': {'': {'model': 'sophisticatedstorage:block/shulker_box'}}})
+    write(A / f'models/item/{metal}_shulker_box.json', {'parent': 'sophisticatedstorage:item/shulker_box'})
+
+
 def flat_item(name):
     write(A / f'models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{ID}:item/{name}'}})
 
 
+def drop(name, functions):
+    write(D / f'loot_table/blocks/{name}.json', {'neoforge:conditions': SOPHISTICATED, 'type': 'minecraft:block', 'pools': [
+        {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{ID}:{name}'}], 'functions': functions}]})
+
+
+KEEP_STORAGE = [{'function': 'minecraft:copy_name', 'source': 'block_entity'}, {'function': 'sophisticatedstorage:copy_storage_data'}]
+
+
 def loot(metal):
-    for kind in ('chest', 'barrel', 'backpack'):
-        name = f'{ID}:{metal}_{kind}'
-        functions = [{'function': 'sophisticatedbackpacks:copy_backpack_data'}] if kind == 'backpack' else [
-            {'function': 'minecraft:copy_name', 'source': 'block_entity'}, {'function': 'sophisticatedstorage:copy_storage_data'}]
-        write(D / f'loot_table/blocks/{metal}_{kind}.json', {'neoforge:conditions': SOPHISTICATED, 'type': 'minecraft:block', 'pools': [
-            {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': name}], 'functions': functions}]})
+    drop(f'{metal}_chest', KEEP_STORAGE)
+    drop(f'{metal}_barrel', KEEP_STORAGE)
+    drop(f'{metal}_backpack', [{'function': 'sophisticatedbackpacks:copy_backpack_data'}])
     # A tank drops itself by code, contents and all
     write(D / f'loot_table/blocks/{metal}_tank.json', {'neoforge:conditions': SOPHISTICATED, 'type': 'minecraft:block'})
 
@@ -225,6 +270,23 @@ def recipes(source, metal, m, result, upgrade):
         around(f'{metal}_stack_upgrade', 'minecraft:crafting_shaped', ring, src['stack'], result % 'stack_upgrade')
 
 
+def boxes(metal):
+    return [f'limited_{metal}_barrel_{kinds}' for kinds in LIMITED] + [f'{metal}_shulker_box']
+
+
+def box_recipes(metal, m):
+    """Limited barrels and shulker boxes from the step before, and a shulker box from a chest and two shells."""
+    owner = 'sophisticatedstorage' if m['source'] == 'netherite' else ID
+    for name, old in zip(boxes(metal), boxes(m['source'])):
+        write(D / f'recipe/storage/{name}.json', {
+            'neoforge:conditions': craftable(m['mods']), 'type': 'sophisticatedstorage:storage_tier_upgrade', 'category': 'misc', 'pattern': ['III', 'ISI', 'III'],
+            'key': {'I': m['ingot'], 'S': {'item': f'{owner}:{old}'}}, 'result': {'id': f'{ID}:{name}', 'count': 1}})
+    chest = f'{"botania" if metal in BOTANIAS else ID}:{metal}_chest'
+    write(D / f'recipe/storage/{metal}_shulker_box_from_chest.json', {
+        'neoforge:conditions': craftable(m['mods']), 'type': 'sophisticatedstorage:shulker_box_from_chest', 'category': 'misc', 'pattern': ['S', 'C', 'S'],
+        'key': {'C': {'item': chest}, 'S': {'item': 'minecraft:shulker_shell'}}, 'result': {'id': f'{ID}:{metal}_shulker_box', 'count': 1}})
+
+
 def shadow_steel():
     """Create only has Shadow Steel in creative; the pack makes it from the other metals of its path."""
     write(D / 'recipe/storage/shadow_steel.json', {
@@ -244,7 +306,7 @@ def tag(path, values):
 
 def ours(entry):
     name = entry['id'] if isinstance(entry, dict) else entry
-    return any(name.startswith(f'{ID}:{metal}_') for metal in METALS)
+    return any(name.startswith((f'{ID}:{metal}_', f'{ID}:limited_{metal}_')) for metal in {**METALS, **BOTANIAS})
 
 
 def add_names(names):
@@ -257,12 +319,12 @@ def add_names(names):
 def main():
     message, metal_name = f'message.{ID}.storage.', f'{ID}.storage.metal.'
     names = {f'itemGroup.{ID}.storage': 'Mint & Machine Storage',
-             f'item.{ID}.storage_tier_upgrade.tooltip': 'Use on a placed %s chest, barrel or tank to make it %s. A double chest takes two',
-             message + 'wrong_step': 'This only works on %s chests, barrels and tanks',
+             f'item.{ID}.storage_tier_upgrade.tooltip': 'Use on placed %s storage to make it %s. A double chest takes two',
+             message + 'wrong_step': 'This only works on %s storage',
              message + 'needs_two': 'A double chest takes two of these',
              message + 'busy': 'Close or unpack it first',
              message + 'linked': 'Linked storage is upgraded at its main block',
-             metal_name + 'elementium': 'Elementium'}
+             metal_name + 'elementium': 'Elementium', metal_name + 'terrasteel': 'Terrasteel'}
     for name, s in SOURCES.items():
         names[metal_name + name] = s['title']
 
@@ -287,7 +349,17 @@ def main():
             names[f'item.{ID}.{metal}_stack_upgrade'] = f'{t} Stack Upgrade'
             names[f'item.{ID}.{metal}_stack_upgrade.tooltip'] = f'Multiplies the number of stacks that can fit in a slot by {m["multiplier"]}'
     # Botania's Elementium straight from netherite
-    recipes('netherite', 'elementium', ELEMENTIUM, 'botania:elementium_%s', upgrade_item('netherite', 'elementium', ELEMENTIUM))
+    elementium = BOTANIAS['elementium']
+    recipes('netherite', 'elementium', elementium, 'botania:elementium_%s', upgrade_item('netherite', 'elementium', elementium))
+    for metal, m in {**METALS, **BOTANIAS}.items():
+        t = m['title']
+        shulker_box(metal, m['ramp'], CORNERS[m['path']])
+        box_models(metal, 'botania' if metal in BOTANIAS else ID)
+        box_recipes(metal, m)
+        for name in boxes(metal):
+            drop(name, KEEP_STORAGE)
+        names.update({f'block.{ID}.limited_{metal}_barrel_{kinds}': f'Limited %s%s{t} Barrel {roman}' for kinds, roman in LIMITED.items()})
+        names.update({f'{sort}.{ID}.{metal}_shulker_box': f'{t} Shulker Box' for sort in ('block', 'item')})
     # Manasteel is easier to get than netherite, so it is no step: nothing makes its storage any more. What players
     # have stays, and still goes on to Elementium
     write(D / 'mintmachine_tweaks/recipe_edits/storage_without_manasteel.json', {
@@ -300,12 +372,14 @@ def main():
 
     every = lambda *kinds: [{'id': f'{ID}:{metal}_{kind}', 'required': False} for metal in METALS for kind in kinds
                             if kind != 'stack_upgrade' or METALS[metal]['multiplier']]
+    barrels = [{'id': f'{ID}:{name}', 'required': False} for metal in {**METALS, **BOTANIAS} for name in boxes(metal) if name.startswith('limited')]
+    shulkers = [{'id': f'{ID}:{metal}_shulker_box', 'required': False} for metal in {**METALS, **BOTANIAS}]
     for reg in ('block', 'item'):
         tag(f'c/tags/{reg}/chests.json', every('chest')); tag(f'c/tags/{reg}/barrels.json', every('barrel'))
-    tag('minecraft/tags/block/mineable/axe.json', every('chest', 'barrel'))
-    tag('minecraft/tags/block/mineable/pickaxe.json', every('tank'))
-    tag('minecraft/tags/block/guarded_by_piglins.json', every('chest', 'barrel'))
-    tag('sophisticatedstorage/tags/item/all_storage.json', every('chest', 'barrel', 'tank'))
+    tag('minecraft/tags/block/mineable/axe.json', every('chest', 'barrel') + barrels)
+    tag('minecraft/tags/block/mineable/pickaxe.json', every('tank') + shulkers)
+    tag('minecraft/tags/block/guarded_by_piglins.json', every('chest', 'barrel') + barrels + shulkers)
+    tag('sophisticatedstorage/tags/item/all_storage.json', every('chest', 'barrel', 'tank') + barrels + shulkers)
     tag('carryon/tags/block/block_blacklist.json', every('backpack'))
     for mod in ('sophisticatedstorage', 'sophisticatedbackpacks'):
         tag(f'{mod}/tags/item/upgrade.json', every('stack_upgrade'))

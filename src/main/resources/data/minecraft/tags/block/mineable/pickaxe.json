@@ -32,6 +32,50 @@
     {
       "id": "mintmachine_tweaks:awakened_supremium_tank",
       "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:noctite_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:martian_steel_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:tungsten_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:shadow_steel_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:witherite_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:cursium_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:ignitium_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:awakened_supremium_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:elementium_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:terrasteel_shulker_box",
+      "required": false
+    },
+    {
+      "id": "mintmachine_tweaks:gaia_shulker_box",
+      "required": false
     }
   ]
 }

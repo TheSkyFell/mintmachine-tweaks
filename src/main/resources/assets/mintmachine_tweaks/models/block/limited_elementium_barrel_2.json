@@ -1,0 +1,15 @@
+{
+  "loader": "sophisticatedstorage:limited_barrel",
+  "parent": "sophisticatedstorage:block/limited_barrel_2",
+  "flat_top_model": "mintmachine_tweaks:block/flat/limited_elementium_barrel_2",
+  "model_parts": {
+    "tier": {
+      "textures": {
+        "top": "botania:block/elementium_barrel_top",
+        "side": "botania:block/elementium_barrel_side",
+        "bottom": "botania:block/elementium_barrel_bottom",
+        "top_trim": "botania:block/elementium_barrel_top"
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedstorage"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedbackpacks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mysticalagriculture"
+    }
+  ],
+  "type": "sophisticatedstorage:storage_tier_upgrade",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ISI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/awakened_supremium"
+    },
+    "S": {
+      "item": "mintmachine_tweaks:limited_gaia_barrel_3"
+    }
+  },
+  "result": {
+    "id": "mintmachine_tweaks:limited_awakened_supremium_barrel_3",
+    "count": 1
+  }
+}

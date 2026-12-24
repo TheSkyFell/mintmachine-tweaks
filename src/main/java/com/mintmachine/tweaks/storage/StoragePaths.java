@@ -2,11 +2,13 @@ package com.mintmachine.tweaks.storage;
 
 import com.mintmachine.tweaks.storage.client.StorageClient;
 import net.minecraft.core.cauldron.CauldronInteraction;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
@@ -18,7 +20,7 @@ import net.p3pp3rf1y.sophisticatedstorage.block.TankItemStorageWrapper;
 import net.p3pp3rf1y.sophisticatedstorage.init.ModBlocks;
 
 /**
- * Chests, barrels, tanks and backpacks after netherite, made with Sophisticated Storage's and Backpacks' own block kinds:
+ * Chests, barrels, limited barrels, shulker boxes, tanks and backpacks after netherite, made with Sophisticated Storage's and Backpacks' own block kinds:
  * the pack's Tech and Boss paths and the last step of its Magic path ({@link StorageMetal}). Only with both mods.
  */
 public final class StoragePaths {
@@ -29,7 +31,8 @@ public final class StoragePaths {
         StorageContent.register(modBus);
         modBus.addListener(StoragePaths::joinBlockEntities);
         modBus.addListener(StoragePaths::capabilities);
-        modBus.addListener(StoragePaths::commonSetup);
+        modBus.addListener(StoragePaths::afterSetup);
+        NeoForge.EVENT_BUS.addListener(BotaniaUpgradeItems::use);
         if (client) {
             StorageClient.init(modBus);
         }
@@ -39,6 +42,8 @@ public final class StoragePaths {
     private static void joinBlockEntities(BlockEntityTypeAddBlocksEvent event) {
         event.modify(ModBlocks.CHEST_BLOCK_ENTITY_TYPE.get(), StorageContent.blocks(StorageContent.Storage::chest));
         event.modify(ModBlocks.BARREL_BLOCK_ENTITY_TYPE.get(), StorageContent.blocks(StorageContent.Storage::barrel));
+        event.modify(ModBlocks.LIMITED_BARREL_BLOCK_ENTITY_TYPE.get(), StorageContent.limitedBarrels());
+        event.modify(ModBlocks.SHULKER_BOX_BLOCK_ENTITY_TYPE.get(), StorageContent.shulkerBoxes());
         event.modify(ModBlocks.TANK_BLOCK_ENTITY_TYPE.get(), StorageContent.blocks(StorageContent.Storage::tank));
         event.modify(net.p3pp3rf1y.sophisticatedbackpacks.init.ModBlocks.BACKPACK_TILE_TYPE.get(), StorageContent.blocks(StorageContent.Storage::backpack));
     }
@@ -62,20 +67,31 @@ public final class StoragePaths {
         return BackpackLinkedStorageResolver.resolveServerCanonicalHost(stack).orElseGet(() -> BackpackWrapper.fromStack(stack));
     }
 
-    /** Dispensers place our backpacks and cauldrons wash them, as they do Sophisticated's own: the same behaviour objects. */
-    private static void commonSetup(FMLCommonSetupEvent event) {
+    /**
+     * Dispensers place our backpacks and shulker boxes, and cauldrons wash dyed storage, as they do Sophisticated's own.
+     * After every mod's setup, because Sophisticated sets these up in its own.
+     */
+    private static void afterSetup(FMLLoadCompleteEvent event) {
         event.enqueueWork(() -> {
-            var model = net.p3pp3rf1y.sophisticatedbackpacks.init.ModItems.NETHERITE_BACKPACK.get();
-            var dispense = DispenserBlock.DISPENSER_REGISTRY.get(model);
-            CauldronInteraction wash = CauldronInteraction.WATER.map().get(model);
-            for (var backpack : StorageContent.items(StorageContent.Storage::backpackItem)) {
-                if (dispense != null) {
-                    DispenserBlock.registerBehavior(backpack, dispense);
-                }
-                if (wash != null) {
-                    CauldronInteraction.WATER.map().put(backpack, wash);
-                }
-            }
+            behaveLike(net.p3pp3rf1y.sophisticatedbackpacks.init.ModItems.NETHERITE_BACKPACK.get(), StorageContent.items(StorageContent.Storage::backpackItem));
+            behaveLike(ModBlocks.NETHERITE_CHEST.get().asItem(), StorageContent.items(StorageContent.Storage::chestItem));
+            behaveLike(ModBlocks.NETHERITE_BARREL.get().asItem(), StorageContent.items(StorageContent.Storage::barrelItem));
+            behaveLike(ModBlocks.LIMITED_NETHERITE_BARREL_1.get().asItem(), StorageContent.limitedBarrelItems());
+            behaveLike(ModBlocks.NETHERITE_SHULKER_BOX.get().asItem(), StorageContent.shulkerBoxItems());
         });
+    }
+
+    /** Gives items the very same behaviour objects as the example's. */
+    private static void behaveLike(Item example, Item[] ours) {
+        var dispense = DispenserBlock.DISPENSER_REGISTRY.get(example);
+        CauldronInteraction wash = CauldronInteraction.WATER.map().get(example);
+        for (Item item : ours) {
+            if (dispense != null) {
+                DispenserBlock.registerBehavior(item, dispense);
+            }
+            if (wash != null) {
+                CauldronInteraction.WATER.map().put(item, wash);
+            }
+        }
     }
 }

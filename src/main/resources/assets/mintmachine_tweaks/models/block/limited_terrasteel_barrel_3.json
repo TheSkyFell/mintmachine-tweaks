@@ -1,0 +1,15 @@
+{
+  "loader": "sophisticatedstorage:limited_barrel",
+  "parent": "sophisticatedstorage:block/limited_barrel_3",
+  "flat_top_model": "mintmachine_tweaks:block/flat/limited_terrasteel_barrel_3",
+  "model_parts": {
+    "tier": {
+      "textures": {
+        "top": "botania:block/terrasteel_barrel_top",
+        "side": "botania:block/terrasteel_barrel_side",
+        "bottom": "botania:block/terrasteel_barrel_bottom",
+        "top_trim": "botania:block/terrasteel_barrel_top"
+      }
+    }
+  }
+}

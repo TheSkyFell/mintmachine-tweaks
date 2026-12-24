@@ -28,8 +28,10 @@ import net.p3pp3rf1y.sophisticatedbackpacks.backpack.BackpackItem;
 import net.p3pp3rf1y.sophisticatedbackpacks.client.render.BackpackItemStackRenderer;
 import net.p3pp3rf1y.sophisticatedcore.common.gui.StorageContainerMenuBase;
 import net.p3pp3rf1y.sophisticatedstorage.block.BarrelBlockClientExtensions;
+import net.p3pp3rf1y.sophisticatedstorage.block.LimitedBarrelBlock;
 import net.p3pp3rf1y.sophisticatedstorage.client.GenericWoodStorageTintCache;
 import net.p3pp3rf1y.sophisticatedstorage.client.render.ChestItemRenderer;
+import net.p3pp3rf1y.sophisticatedstorage.client.render.ShulkerBoxItemRenderer;
 import net.p3pp3rf1y.sophisticatedstorage.client.render.TankItemRenderer;
 import net.p3pp3rf1y.sophisticatedstorage.init.ModBlocks;
 import net.p3pp3rf1y.sophisticatedstorage.item.StorageBlockItem;
@@ -63,6 +65,12 @@ public final class StorageClient {
         return new Material(Sheets.CHEST_SHEET, ResourceLocation.fromNamespaceAndPath(PackTweaks.MOD_ID, "entity/chest/" + side + metal + "_tier"));
     }
 
+    /** The trim of one of our shulker boxes, or null for any other block. */
+    public static Material shulkerBoxTrim(Block block) {
+        String metal = StorageContent.metalOf(block, "shulker_box");
+        return metal == null ? null : new Material(Sheets.SHULKER_SHEET, ResourceLocation.fromNamespaceAndPath(PackTweaks.MOD_ID, "entity/shulker_box/" + metal + "_tier"));
+    }
+
     public static boolean isOurs(StorageContainerMenuBase<?> menu) {
         var level = Minecraft.getInstance().level;
         if (level != null && menu.getBlockPosition().filter(pos ->
@@ -80,6 +88,10 @@ public final class StorageClient {
             event.registerItem(TankItemRenderer.getItemRenderProperties(), storage.tankItem().get());
             event.registerItem(new BackpackPicture(), storage.backpackItem().get());
         }
+        for (LimitedBarrelBlock barrel : StorageContent.limitedBarrels()) {
+            event.registerBlock(new BarrelBlockClientExtensions(barrel), barrel);
+        }
+        event.registerItem(ShulkerBoxItemRenderer.getItemRenderProperties(), StorageContent.shulkerBoxItems());
     }
 
     private static final class BackpackPicture implements IClientItemExtensions {
@@ -99,6 +111,8 @@ public final class StorageClient {
     private static void blockColors(RegisterColorHandlersEvent.Block event) {
         paintAs(event, ModBlocks.NETHERITE_CHEST.get(), StorageContent.blocks(Storage::chest));
         paintAs(event, ModBlocks.NETHERITE_BARREL.get(), StorageContent.blocks(Storage::barrel));
+        paintAs(event, ModBlocks.LIMITED_NETHERITE_BARREL_1.get(), StorageContent.limitedBarrels());
+        paintAs(event, ModBlocks.NETHERITE_SHULKER_BOX.get(), StorageContent.shulkerBoxes());
         paintAs(event, net.p3pp3rf1y.sophisticatedbackpacks.init.ModBlocks.NETHERITE_BACKPACK.get(), StorageContent.blocks(Storage::backpack));
     }
 
@@ -110,6 +124,7 @@ public final class StorageClient {
 
     private static void itemColors(RegisterColorHandlersEvent.Item event) {
         event.register(StorageClient::barrelColor, StorageContent.items(Storage::barrelItem));
+        event.register(StorageClient::barrelColor, StorageContent.limitedBarrelItems());
         event.register((stack, tint) -> tint == 0 ? BackpackItem.getMainColor(stack) : tint == 1 ? BackpackItem.getAccentColor(stack) : -1,
                 StorageContent.items(Storage::backpackItem));
     }

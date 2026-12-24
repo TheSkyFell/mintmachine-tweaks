@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedstorage"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedbackpacks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "sophisticatedstorage:storage_tier_upgrade",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ISI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/shadow_steel"
+    },
+    "S": {
+      "item": "mintmachine_tweaks:limited_tungsten_barrel_3"
+    }
+  },
+  "result": {
+    "id": "mintmachine_tweaks:limited_shadow_steel_barrel_3",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "loader": "sophisticatedstorage:limited_barrel",
+  "parent": "sophisticatedstorage:block/flat/limited_barrel_4",
+  "model_parts": {
+    "tier": {
+      "textures": {
+        "top": "botania:block/terrasteel_barrel_top",
+        "side": "botania:block/terrasteel_barrel_side",
+        "bottom": "botania:block/terrasteel_barrel_bottom",
+        "top_trim": "botania:block/terrasteel_barrel_top"
+      }
+    }
+  }
+}

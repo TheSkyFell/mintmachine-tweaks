@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedstorage"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedbackpacks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "sophisticatedstorage:storage_tier_upgrade",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ISI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "tag": "botania:terrasteel_ingots"
+    },
+    "S": {
+      "item": "mintmachine_tweaks:limited_elementium_barrel_4"
+    }
+  },
+  "result": {
+    "id": "mintmachine_tweaks:limited_terrasteel_barrel_4",
+    "count": 1
+  }
+}

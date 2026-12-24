@@ -1,0 +1,14 @@
+{
+  "loader": "sophisticatedstorage:limited_barrel",
+  "parent": "sophisticatedstorage:block/flat/limited_barrel_1",
+  "model_parts": {
+    "tier": {
+      "textures": {
+        "top": "mintmachine_tweaks:block/martian_steel_barrel_top",
+        "side": "mintmachine_tweaks:block/martian_steel_barrel_side",
+        "bottom": "mintmachine_tweaks:block/martian_steel_barrel_bottom",
+        "top_trim": "mintmachine_tweaks:block/martian_steel_barrel_top"
+      }
+    }
+  }
+}

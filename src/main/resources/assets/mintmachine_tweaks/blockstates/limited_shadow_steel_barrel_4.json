@@ -1,0 +1,110 @@
+{
+  "variants": {
+    "facing=east,flat_top=false,vertical_facing=no": {
+      "model": "mintmachine_tweaks:block/limited_shadow_steel_barrel_4",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,flat_top=false,vertical_facing=no": {
+      "model": "mintmachine_tweaks:block/limited_shadow_steel_barrel_4",
+      "x": 90
+    },
+    "facing=south,flat_top=false,vertical_facing=no": {
+      "model": "mintmachine_tweaks:block/limited_shadow_steel_barrel_4",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,flat_top=false,vertical_facing=no": {
+      "model": "mintmachine_tweaks:block/limited_shadow_steel_barrel_4",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,flat_top=false,vertical_facing=down": {
+      "model": "mintmachine_tweaks:block/limited_shadow_steel_barrel_4",
+      "x": 180,
+      "y": 90
+    },
+    "facing=north,flat_top=false,vertical_facing=down": {
+      "model": "mintmachine_tweaks:block/limited_shadow_steel_barrel_4",
+      "x": 180
+    },
+    "facing=south,flat_top=false,vertical_facing=down": {
+      "model": "mintmachine_tweaks:block/limited_shadow_steel_barrel_4",
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,flat_top=false,vertical_facing=down": {
+      "model": "mintmachine_tweaks:block/limited_shadow_steel_barrel_4",
+      "x": 180,
+      "y": 270
+    },
+    "facing=east,flat_top=false,vertical_facing=up": {
+      "model": "mintmachine_tweaks:block/limited_shadow_steel_barrel_4",
+      "y": 90
+    },
+    "facing=north,flat_top=false,vertical_facing=up": {
+      "model": "mintmachine_tweaks:block/limited_shadow_steel_barrel_4"
+    },
+    "facing=south,flat_top=false,vertical_facing=up": {
+      "model": "mintmachine_tweaks:block/limited_shadow_steel_barrel_4",
+      "y": 180
+    },
+    "facing=west,flat_top=false,vertical_facing=up": {
+      "model": "mintmachine_tweaks:block/limited_shadow_steel_barrel_4",
+      "y": 270
+    },
+    "facing=east,flat_top=true,vertical_facing=no": {
+      "model": "mintmachine_tweaks:block/flat/limited_shadow_steel_barrel_4",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,flat_top=true,vertical_facing=no": {
+      "model": "mintmachine_tweaks:block/flat/limited_shadow_steel_barrel_4",
+      "x": 90
+    },
+    "facing=south,flat_top=true,vertical_facing=no": {
+      "model": "mintmachine_tweaks:block/flat/limited_shadow_steel_barrel_4",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,flat_top=true,vertical_facing=no": {
+      "model": "mintmachine_tweaks:block/flat/limited_shadow_steel_barrel_4",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,flat_top=true,vertical_facing=down": {
+      "model": "mintmachine_tweaks:block/flat/limited_shadow_steel_barrel_4",
+      "x": 180,
+      "y": 90
+    },
+    "facing=north,flat_top=true,vertical_facing=down": {
+      "model": "mintmachine_tweaks:block/flat/limited_shadow_steel_barrel_4",
+      "x": 180
+    },
+    "facing=south,flat_top=true,vertical_facing=down": {
+      "model": "mintmachine_tweaks:block/flat/limited_shadow_steel_barrel_4",
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,flat_top=true,vertical_facing=down": {
+      "model": "mintmachine_tweaks:block/flat/limited_shadow_steel_barrel_4",
+      "x": 180,
+      "y": 270
+    },
+    "facing=east,flat_top=true,vertical_facing=up": {
+      "model": "mintmachine_tweaks:block/flat/limited_shadow_steel_barrel_4",
+      "y": 90
+    },
+    "facing=north,flat_top=true,vertical_facing=up": {
+      "model": "mintmachine_tweaks:block/flat/limited_shadow_steel_barrel_4"
+    },
+    "facing=south,flat_top=true,vertical_facing=up": {
+      "model": "mintmachine_tweaks:block/flat/limited_shadow_steel_barrel_4",
+      "y": 180
+    },
+    "facing=west,flat_top=true,vertical_facing=up": {
+      "model": "mintmachine_tweaks:block/flat/limited_shadow_steel_barrel_4",
+      "y": 270
+    }
+  }
+}

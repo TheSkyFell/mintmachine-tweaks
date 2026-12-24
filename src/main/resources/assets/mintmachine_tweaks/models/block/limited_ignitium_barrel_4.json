@@ -1,0 +1,15 @@
+{
+  "loader": "sophisticatedstorage:limited_barrel",
+  "parent": "sophisticatedstorage:block/limited_barrel_4",
+  "flat_top_model": "mintmachine_tweaks:block/flat/limited_ignitium_barrel_4",
+  "model_parts": {
+    "tier": {
+      "textures": {
+        "top": "mintmachine_tweaks:block/ignitium_barrel_top",
+        "side": "mintmachine_tweaks:block/ignitium_barrel_side",
+        "bottom": "mintmachine_tweaks:block/ignitium_barrel_bottom",
+        "top_trim": "mintmachine_tweaks:block/ignitium_barrel_top"
+      }
+    }
+  }
+}

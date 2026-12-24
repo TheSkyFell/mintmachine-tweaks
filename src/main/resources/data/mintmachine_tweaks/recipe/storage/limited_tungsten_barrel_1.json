@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedstorage"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedbackpacks"
+    },
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "northstar"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "createmetallurgy"
+        }
+      ]
+    }
+  ],
+  "type": "sophisticatedstorage:storage_tier_upgrade",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ISI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/tungsten"
+    },
+    "S": {
+      "item": "mintmachine_tweaks:limited_martian_steel_barrel_1"
+    }
+  },
+  "result": {
+    "id": "mintmachine_tweaks:limited_tungsten_barrel_1",
+    "count": 1
+  }
+}

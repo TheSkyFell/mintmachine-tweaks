@@ -5,11 +5,13 @@
   "plugin": "com.mintmachine.tweaks.storage.mixin.OnlyWithSophisticated",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ShulkerBoxFromChestMixin",
     "TankTierMixin"
   ],
   "client": [
     "ChestTierPictureMixin",
     "JeiVariantsMixin",
+    "ShulkerBoxTierPictureMixin",
     "WideWindowMixin"
   ],
   "injectors": {

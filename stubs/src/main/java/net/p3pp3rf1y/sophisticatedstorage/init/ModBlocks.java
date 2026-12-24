@@ -11,6 +11,10 @@ import net.p3pp3rf1y.sophisticatedstorage.block.TankBlockEntity;
 public class ModBlocks {
     public static final Supplier<BarrelBlock> NETHERITE_BARREL = null;
     public static final Supplier<ChestBlock> NETHERITE_CHEST = null;
+    public static final Supplier<BarrelBlock> LIMITED_NETHERITE_BARREL_1 = null;
+    public static final Supplier<net.p3pp3rf1y.sophisticatedstorage.block.ShulkerBoxBlock> NETHERITE_SHULKER_BOX = null;
+    public static final Supplier<BlockEntityType<net.p3pp3rf1y.sophisticatedstorage.block.LimitedBarrelBlockEntity>> LIMITED_BARREL_BLOCK_ENTITY_TYPE = null;
+    public static final Supplier<BlockEntityType<net.p3pp3rf1y.sophisticatedstorage.block.ShulkerBoxBlockEntity>> SHULKER_BOX_BLOCK_ENTITY_TYPE = null;
     public static final Supplier<BlockEntityType<net.p3pp3rf1y.sophisticatedstorage.block.BarrelBlockEntity>> BARREL_BLOCK_ENTITY_TYPE = null;
     public static final Supplier<BlockEntityType<ChestBlockEntity>> CHEST_BLOCK_ENTITY_TYPE = null;
     public static final Supplier<BlockEntityType<TankBlockEntity>> TANK_BLOCK_ENTITY_TYPE = null;

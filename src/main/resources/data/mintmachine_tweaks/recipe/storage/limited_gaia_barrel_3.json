@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedstorage"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sophisticatedbackpacks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "sophisticatedstorage:storage_tier_upgrade",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ISI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "botania:gaia_ingot"
+    },
+    "S": {
+      "item": "mintmachine_tweaks:limited_terrasteel_barrel_3"
+    }
+  },
+  "result": {
+    "id": "mintmachine_tweaks:limited_gaia_barrel_3",
+    "count": 1
+  }
+}
