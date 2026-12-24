@@ -26,6 +26,7 @@
     "TwilightForestGameRulesMixin"
   ],
   "client": [
+    "BackpackTabMixin",
     "PonderUIFocusMixin"
   ],
   "injectors": {
