@@ -1,0 +1,18 @@
+{
+  "required_mods": [
+    "sophisticatedstorage",
+    "sophisticatedbackpacks",
+    "botania"
+  ],
+  "remove": [
+    {
+      "id": "botania:sophisticated/double_elementium_chest"
+    },
+    {
+      "id": "botania:sophisticated/double_terrasteel_chest"
+    },
+    {
+      "id": "botania:sophisticated/double_gaia_chest"
+    }
+  ]
+}

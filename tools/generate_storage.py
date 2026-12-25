@@ -367,6 +367,16 @@ def main():
         'remove': [{'id': f'botania:sophisticated/{name}'} for name in (
             'manasteel_chest', 'double_manasteel_chest', 'manasteel_barrel', 'manasteel_tank', 'manasteel_backpack', 'manasteel_stack_upgrade',
             'netherite_to_manasteel_tier_upgrade', 'manasteel_to_elementium_tier_upgrade')]})
+    # Botania's own recipes take a packed double chest a step up for 2 ingots; a single chest costs 8. Two upgrade items, as for ours
+    write(D / 'mintmachine_tweaks/recipe_edits/storage_double_chests.json', {
+        'required_mods': ['sophisticatedstorage', 'sophisticatedbackpacks', 'botania'],
+        'remove': [{'id': f'botania:sophisticated/double_{metal}_chest'} for metal in BOTANIAS]})
+    for old, metal, item, name in (('manasteel', 'elementium', f'{ID}:netherite_to_elementium_tier_upgrade', 'double_elementium_chest_from_manasteel'),
+                                   ('elementium', 'terrasteel', 'botania:elementium_to_terrasteel_tier_upgrade', 'double_terrasteel_chest'),
+                                   ('terrasteel', 'gaia', 'botania:terrasteel_to_gaia_tier_upgrade', 'double_gaia_chest')):
+        write(D / f'recipe/storage/{name}.json', {
+            'neoforge:conditions': craftable(['botania']), 'type': 'sophisticatedstorage:double_chest_tier_upgrade_shapeless', 'category': 'misc',
+            'ingredients': [{'item': f'botania:{old}_chest'}, {'item': item}, {'item': item}], 'result': {'id': f'botania:{metal}_chest', 'count': 1}})
     shadow_steel()
     add_names(names)
 

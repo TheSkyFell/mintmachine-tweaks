@@ -6,6 +6,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -69,7 +70,7 @@ public final class StoragePaths {
 
     /**
      * Dispensers place our backpacks and shulker boxes, and cauldrons wash dyed storage, as they do Sophisticated's own.
-     * After every mod's setup, because Sophisticated sets these up in its own.
+     * After every mod's setup, because Sophisticated and its Create add-on set these up in theirs.
      */
     private static void afterSetup(FMLLoadCompleteEvent event) {
         event.enqueueWork(() -> {
@@ -78,6 +79,9 @@ public final class StoragePaths {
             behaveLike(ModBlocks.NETHERITE_BARREL.get().asItem(), StorageContent.items(StorageContent.Storage::barrelItem));
             behaveLike(ModBlocks.LIMITED_NETHERITE_BARREL_1.get().asItem(), StorageContent.limitedBarrelItems());
             behaveLike(ModBlocks.NETHERITE_SHULKER_BOX.get().asItem(), StorageContent.shulkerBoxItems());
+            if (ModList.get().isLoaded("create")) {
+                MovingChests.register();
+            }
         });
     }
 
