@@ -44,10 +44,11 @@ public final class ArenaRules {
      * @param nbt        entity data set on the boss when it returns, as SNBT, or empty
      * @param attributes base values set on the boss when it first appears in its arena, for a mod whose own config
      *                   doesn't reach a boss its arena calls (the Kraken)
+     * @param loot       with ENTITY, the loot table its treasure chest rolls again, or empty for the same items
      * @param clear      a block to clear in a column above the remembered blocks before they return, or empty
      */
     public record Rule(Kind kind, List<String> structures, List<String> blocks, String offering, Double hours,
-            String nbt, String clear, List<String> leftover, Map<String, Double> attributes) {
+            String nbt, String clear, List<String> leftover, Map<String, Double> attributes, String loot) {
     }
 
     public static Map<String, JsonObject> merge(Map<String, JsonObject> files) {
@@ -81,7 +82,7 @@ public final class ArenaRules {
         Double hours = json.has("hours") ? (Double) number(json, "hours", 24.0) : null;
         return new Rule(kind, structures, strings(json, "blocks"), string(json, "offering", ""), hours,
                 string(json, "nbt", ""), string(json, "clear", ""), strings(json, "leftover"),
-                numbers(json, "attributes"));
+                numbers(json, "attributes"), string(json, "loot", ""));
     }
 
     /** A config line {@code boss=hours}; null when it isn't one. */

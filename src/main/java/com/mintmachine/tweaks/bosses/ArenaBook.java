@@ -38,6 +38,8 @@ final class ArenaBook extends SavedData {
         final ResourceLocation dimension;
         final ResourceLocation structure;
         final long start;
+        /** Tells apart several bosses of one kind in one structure (the Undergarden's catacombs hold five). */
+        final String place;
         BlockPos home;
         float yaw;
         State state = State.OPEN;
@@ -50,16 +52,18 @@ final class ArenaBook extends SavedData {
         net.minecraft.world.entity.Display.TextDisplay text;
         String shown = "";
 
-        Arena(String boss, ResourceLocation dimension, ResourceLocation structure, long start, BlockPos home) {
+        Arena(String boss, ResourceLocation dimension, ResourceLocation structure, long start, String place,
+                BlockPos home) {
             this.boss = boss;
             this.dimension = dimension;
             this.structure = structure;
             this.start = start;
+            this.place = place;
             this.home = home;
         }
 
         String key() {
-            return ArenaBook.key(this.boss, this.dimension, this.structure, this.start);
+            return ArenaBook.key(this.boss, this.dimension, this.structure, this.start, this.place);
         }
 
         private CompoundTag save() {
@@ -68,6 +72,7 @@ final class ArenaBook extends SavedData {
             tag.putString("dimension", this.dimension.toString());
             tag.putString("structure", this.structure.toString());
             tag.putLong("start", this.start);
+            tag.putString("place", this.place);
             tag.putLong("home", this.home.asLong());
             tag.putFloat("yaw", this.yaw);
             tag.putString("state", this.state.name());
@@ -92,7 +97,7 @@ final class ArenaBook extends SavedData {
         private static Arena load(CompoundTag tag) {
             Arena arena = new Arena(tag.getString("boss"), ResourceLocation.parse(tag.getString("dimension")),
                     ResourceLocation.parse(tag.getString("structure")), tag.getLong("start"),
-                    BlockPos.of(tag.getLong("home")));
+                    tag.getString("place"), BlockPos.of(tag.getLong("home")));
             arena.yaw = tag.getFloat("yaw");
             arena.state = State.valueOf(tag.getString("state"));
             arena.due = tag.getLong("due");
@@ -106,8 +111,8 @@ final class ArenaBook extends SavedData {
         }
     }
 
-    static String key(String boss, ResourceLocation dimension, ResourceLocation structure, long start) {
-        return boss + "|" + dimension + "|" + structure + "|" + start;
+    static String key(String boss, ResourceLocation dimension, ResourceLocation structure, long start, String place) {
+        return boss + "|" + dimension + "|" + structure + "|" + start + "|" + place;
     }
 
     static ArenaBook get(MinecraftServer server) {

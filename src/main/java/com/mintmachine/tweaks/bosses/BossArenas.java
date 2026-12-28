@@ -97,6 +97,7 @@ public final class BossArenas {
             ResourceLocation.fromNamespaceAndPath(PackTweaks.MOD_ID, "retired_boss_items"));
     /** How far outside its structure a boss may first appear (the Night Lich does, by up to 30 blocks). */
     private static final int NEAR = 40;
+    private static final int ONE_ROOM = 5;
 
     private static volatile Map<String, Rule> rules = Map.of();
     private static volatile Set<ResourceLocation> structures = Set.of();
@@ -329,7 +330,7 @@ public final class BossArenas {
             if (found == null) {
                 return;
             }
-            arena = arena(book, level, id, found, home(boss));
+            arena = arena(book, level, id, found, home(boss), rule);
             boss.getPersistentData().putString(ARENA, arena.key());
             strengthen(boss, rule);
         }
@@ -373,11 +374,26 @@ public final class BossArenas {
         return boss.blockPosition();
     }
 
-    private static Arena arena(ArenaBook book, ServerLevel level, String boss, Found found, BlockPos home) {
+    /**
+     * The record for this boss in this structure. A boss that simply stands there has one of its own when it stands
+     * more than {@link #ONE_ROOM} blocks from any other of its kind.
+     */
+    private static Arena arena(ArenaBook book, ServerLevel level, String boss, Found found, BlockPos home, Rule rule) {
         ResourceLocation dimension = level.dimension().location();
         long start = found.start().getChunkPos().toLong();
-        return book.arenas.computeIfAbsent(ArenaBook.key(boss, dimension, found.structure(), start),
-                k -> new Arena(boss, dimension, found.structure(), start, home));
+        // A dungeon with a treasure chest has one boss, and the chest belongs to it
+        boolean several = rule.kind() == Kind.ENTITY && rule.blocks().isEmpty();
+        if (several) {
+            for (Arena arena : book.arenas.values()) {
+                if (arena.boss.equals(boss) && arena.start == start && arena.structure.equals(found.structure())
+                        && arena.dimension.equals(dimension) && arena.home.closerThan(home, ONE_ROOM)) {
+                    return arena;
+                }
+            }
+        }
+        String place = several ? home.toShortString() : "";
+        return book.arenas.computeIfAbsent(ArenaBook.key(boss, dimension, found.structure(), start, place),
+                k -> new Arena(boss, dimension, found.structure(), start, place, home));
     }
 
     /** A boss left the world for good: start the clock, unless others of its kind still fight there. */
@@ -448,7 +464,7 @@ public final class BossArenas {
             return;
         }
         int before = book.arenas.size();
-        Arena arena = arena(book, level, boss, found, pos);
+        Arena arena = arena(book, level, boss, found, pos, rule);
         if (rule.leftover().contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString())) {
             if (ArenaConfig.ENABLED.get()) {
                 level.removeBlock(pos, false);
@@ -591,7 +607,12 @@ public final class BossArenas {
             if (kept.entity() != null && level.getBlockState(kept.pos()).is(before.getBlock())
                     && level.getBlockEntity(kept.pos()) instanceof Container chest && empty(chest)) {
                 BlockEntity entity = level.getBlockEntity(kept.pos());
-                entity.loadWithComponents(kept.entity().copy(), level.registryAccess());
+                CompoundTag tag = kept.entity().copy();
+                if (!rule.loot().isEmpty()) {
+                    tag.remove("Items");
+                    tag.putString("LootTable", rule.loot());
+                }
+                entity.loadWithComponents(tag, level.registryAccess());
                 entity.setChanged();
                 level.sendBlockUpdated(kept.pos(), before, before, Block.UPDATE_ALL);
             }
