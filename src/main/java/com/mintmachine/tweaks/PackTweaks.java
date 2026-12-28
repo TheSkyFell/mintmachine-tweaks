@@ -9,6 +9,7 @@ import com.mojang.logging.LogUtils;
 import com.mintmachine.tweaks.client.BlockNotices;
 import com.mintmachine.tweaks.client.ExtraTooltips;
 import com.mintmachine.tweaks.compat.AbilityItems;
+import com.mintmachine.tweaks.compat.AccessoriesResend;
 import com.mintmachine.tweaks.compat.GogglesSlot;
 import com.mintmachine.tweaks.compat.RingOfGrudgedBonus;
 import com.mintmachine.tweaks.compat.SplitTheAtomBrine;
@@ -77,6 +78,7 @@ public final class PackTweaks {
         }
         if (ModList.get().isLoaded("accessories")) {
             RingOfGrudgedBonus.register();
+            AccessoriesResend.register();
             if (ModList.get().isLoaded("create")) {
                 GogglesSlot.register();
             }

@@ -4,6 +4,7 @@
   "package": "com.mintmachine.tweaks.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AccessoriesMenuSyncMixin",
     "AccessoriesRightClickMixin",
     "AetherInvisibilityCloakMixin",
     "AetherToolDebuffMixin",
@@ -29,6 +30,8 @@
     "WornBackpacksMixin"
   ],
   "client": [
+    "AccessoriesScreenAreasMixin",
+    "OwoHandledScreenAccessor",
     "PonderUIFocusMixin"
   ],
   "injectors": {
