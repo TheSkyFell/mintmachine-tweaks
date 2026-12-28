@@ -18,6 +18,7 @@
     "FarmersDelightAbilityIngredientMixin",
     "FastBenchUtilMixin",
     "LetsDoFilterOutputMixin",
+    "RandomizableContainerMixin",
     "RecipeApplyMixin",
     "RecipePrepareMixin",
     "ResultSlotAccessor",
