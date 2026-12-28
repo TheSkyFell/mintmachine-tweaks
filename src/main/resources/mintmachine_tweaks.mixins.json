@@ -28,6 +28,7 @@
     "TaczGunDataMixin",
     "TaczGunPackLoaderMixin",
     "TagLoaderMixin",
+    "TextDisplayInvoker",
     "TwilightForestGameRulesMixin",
     "WornBackpacksMixin"
   ],

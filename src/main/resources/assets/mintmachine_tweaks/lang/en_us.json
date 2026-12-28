@@ -184,5 +184,16 @@
   "block.mintmachine_tweaks.limited_gaia_barrel_3": "Limited %s%sGaia Barrel III",
   "block.mintmachine_tweaks.limited_gaia_barrel_4": "Limited %s%sGaia Barrel IV",
   "block.mintmachine_tweaks.gaia_shulker_box": "Gaia Shulker Box",
-  "item.mintmachine_tweaks.gaia_shulker_box": "Gaia Shulker Box"
+  "item.mintmachine_tweaks.gaia_shulker_box": "Gaia Shulker Box",
+  "message.mintmachine_tweaks.boss_arena.waiting": "%s returns in %s",
+  "message.mintmachine_tweaks.boss_arena.peaceful": "Bosses don't come on Peaceful",
+  "message.mintmachine_tweaks.boss_arena.none": "No boss is on its way back",
+  "message.mintmachine_tweaks.boss_arena.entry": "%s: %s left, %s at %s %s %s",
+  "message.mintmachine_tweaks.boss_arena.no_clock": "No boss timer within 256 blocks",
+  "message.mintmachine_tweaks.boss_arena.set": "%s returns in %s",
+  "message.mintmachine_tweaks.boss_arena.text.waiting": "returns in %s",
+  "message.mintmachine_tweaks.boss_arena.text.ready": "has returned",
+  "message.mintmachine_tweaks.boss_arena.text.altar": "Right-click the altar to begin",
+  "message.mintmachine_tweaks.boss_arena.text.step_back": "Leave the wreck to begin",
+  "message.mintmachine_tweaks.boss_arena.retired": "Bosses return to their arenas by themselves now"
 }

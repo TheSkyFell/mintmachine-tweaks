@@ -60,6 +60,7 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * data, and less bullet damage to bosses.
  * {@link com.mintmachine.tweaks.bosses.BossFights}: a limit on what one hit does to a boss, and Ash Of Sin's scaling by
  * nearby players put right ({@link com.mintmachine.tweaks.bosses.AshOfSinScaling}).
+ * {@link com.mintmachine.tweaks.bosses.BossArenas}: bosses with an arena return to it after a time, with a countdown.
  * {@link StoragePaths}: chests, barrels, limited barrels, shulker boxes, tanks and backpacks after netherite.
  */
 @Mod(PackTweaks.MOD_ID)
@@ -100,6 +101,7 @@ public final class PackTweaks {
             com.mintmachine.tweaks.compat.TaczGunBalance.register();
         }
         com.mintmachine.tweaks.bosses.BossFights.register(modBus);
+        com.mintmachine.tweaks.bosses.BossArenas.register(container);
         Endgame.register(modBus, FMLEnvironment.dist == Dist.CLIENT);
         TerrainPacks.register(modBus);
         if (SophisticatedMods.areInstalled()) {
