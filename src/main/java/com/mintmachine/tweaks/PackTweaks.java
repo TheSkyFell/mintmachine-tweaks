@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
 import com.mintmachine.tweaks.client.BlockNotices;
+import com.mintmachine.tweaks.client.ElytraKey;
 import com.mintmachine.tweaks.client.ExtraTooltips;
 import com.mintmachine.tweaks.compat.AbilityItems;
 import com.mintmachine.tweaks.compat.AccessoriesResend;
@@ -42,7 +43,7 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * recipe modules in {@link com.mintmachine.tweaks.recipe.RecipePass}). Tag additions happen as the tags load
  * ({@link com.mintmachine.tweaks.tags.TagEdits} files and the modules in {@link TagPass}). Also: the JEI plugin
  * {@link com.mintmachine.tweaks.compat.JeiKeepPlugin}, the ring fix {@link RingOfGrudgedBonus}, the extra
- * tooltip lines {@link ExtraTooltips}, the messages when a block is used {@link BlockNotices} and Twilight Forest's
+ * tooltip lines {@link ExtraTooltips}, the messages when a block is used {@link BlockNotices}, the key that turns the elytra off {@link ElytraKey} and Twilight Forest's
  * game rules on the main thread
  * ({@link TwilightForestGameRules}). Loot modifier files of type mintmachine_tweaks:strip_items ({@link StripItemsModifier}) take items
  * out of all loot. {@link QuestBookUpdate} brings an existing world's BRNQuest book up to date when the pack's book
@@ -104,6 +105,7 @@ public final class PackTweaks {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ExtraTooltips.register(modBus);
             BlockNotices.register(modBus);
+            ElytraKey.register(modBus, container);
         }
     }
 }

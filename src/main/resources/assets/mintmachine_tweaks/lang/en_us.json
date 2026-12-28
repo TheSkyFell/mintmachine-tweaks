@@ -1,4 +1,8 @@
 {
+  "key.mintmachine_tweaks.toggle_elytra": "Elytra On/Off",
+  "message.mintmachine_tweaks.elytra_on": "Elytra on",
+  "message.mintmachine_tweaks.elytra_off": "Elytra off (%s)",
+  "mintmachine_tweaks.configuration.elytraEnabled": "Space opens the elytra",
   "itemGroup.mintmachine_tweaks.endgame": "The Master Mint",
   "item.mintmachine_tweaks.seal_of_the_machine": "Seal of the Machine",
   "item.mintmachine_tweaks.seal_of_the_machine.desc": "Create, power, trains, ships, cannons and Applied Energistics",
