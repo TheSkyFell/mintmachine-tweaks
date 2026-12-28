@@ -58,6 +58,8 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * <p>
  * {@link com.mintmachine.tweaks.compat.TaczGunBalance}: the pack's numbers for TaCZ guns, set as TaCZ loads its gun
  * data, and less bullet damage to bosses.
+ * {@link com.mintmachine.tweaks.bosses.BossFights}: a limit on what one hit does to a boss, and Ash Of Sin's scaling by
+ * nearby players put right ({@link com.mintmachine.tweaks.bosses.AshOfSinScaling}).
  * {@link StoragePaths}: chests, barrels, limited barrels, shulker boxes, tanks and backpacks after netherite.
  */
 @Mod(PackTweaks.MOD_ID)
@@ -97,6 +99,7 @@ public final class PackTweaks {
         if (ModList.get().isLoaded("tacz")) {
             com.mintmachine.tweaks.compat.TaczGunBalance.register();
         }
+        com.mintmachine.tweaks.bosses.BossFights.register(modBus);
         Endgame.register(modBus, FMLEnvironment.dist == Dist.CLIENT);
         TerrainPacks.register(modBus);
         if (SophisticatedMods.areInstalled()) {

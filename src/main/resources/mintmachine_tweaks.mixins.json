@@ -8,6 +8,7 @@
     "AccessoriesRightClickMixin",
     "AetherInvisibilityCloakMixin",
     "AetherToolDebuffMixin",
+    "AshOfSinScalingMixin",
     "BlockCapabilityMixin",
     "BlockStateDefinitionMixin",
     "BotaniaInvisibilityCloakMixin",
