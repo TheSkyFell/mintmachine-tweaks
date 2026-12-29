@@ -59,7 +59,6 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * {@link com.mintmachine.tweaks.compat.TaczGunBalance}: the pack's numbers for TaCZ guns, set as TaCZ loads its gun
  * data, and less bullet damage to bosses.
  * {@link com.mintmachine.tweaks.compat.bows.BowBalance}: the pack's numbers for bows.
- * {@link com.mintmachine.tweaks.compat.bows.TrestleBows}: Fletcher's Trestle bows in Mechanical Crafters, and their tiers.
  * {@link com.mintmachine.tweaks.bosses.BossFights}: a limit on what one hit does to a boss, and Ash Of Sin's scaling by
  * nearby players put right ({@link com.mintmachine.tweaks.bosses.AshOfSinScaling}).
  * {@link com.mintmachine.tweaks.bosses.BossArenas}: bosses with an arena return to it after a time, with a countdown.
@@ -103,9 +102,6 @@ public final class PackTweaks {
             com.mintmachine.tweaks.compat.TaczGunBalance.register();
         }
         com.mintmachine.tweaks.compat.bows.BowBalance.register();
-        if (ModList.get().isLoaded("fletcherstrestle") && ModList.get().isLoaded("create")) {
-            com.mintmachine.tweaks.compat.bows.TrestleBows.register(modBus);
-        }
         com.mintmachine.tweaks.bosses.BossFights.register(modBus);
         com.mintmachine.tweaks.bosses.BossArenas.register(container);
         Endgame.register(modBus, FMLEnvironment.dist == Dist.CLIENT);
