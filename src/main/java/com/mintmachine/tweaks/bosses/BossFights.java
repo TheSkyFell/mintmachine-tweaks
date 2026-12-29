@@ -35,6 +35,10 @@ public final class BossFights {
             Registries.ENTITY_TYPE, Codec.floatRange(1.0F, 1000000.0F)).build();
     static final TagKey<EntityType<?>> IGNORES_CAP = TagKey.create(Registries.ENTITY_TYPE, id("ignores_boss_hit_cap"));
 
+    /** What the Grudge mod sets when a fight starts, by the strength of the players in it. */
+    private static final ResourceLocation GRUDGE_HEALTH = ResourceLocation.fromNamespaceAndPath("grudge",
+            "player_strength");
+
     private BossFights() {
     }
 
@@ -54,7 +58,7 @@ public final class BossFights {
             cap = null;
         }
         AttributeInstance health = boss.getAttribute(Attributes.MAX_HEALTH);
-        double hidden = health != null && health.hasModifier(AshOfSinScaling.HEALTH)
+        double hidden = health != null && (health.hasModifier(AshOfSinScaling.HEALTH) || health.hasModifier(GRUDGE_HEALTH))
                 ? BossMath.hiddenHealth(unlimited(health), health.getValue()) : 1.0;
         if (cap != null || hidden > 1.0) {
             event.setAmount(BossMath.hit(event.getAmount(), cap == null ? 0.0F : cap, hidden));
