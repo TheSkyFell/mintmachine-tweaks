@@ -30,10 +30,9 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * data/neoforge/loot_modifiers/global_loot_modifiers.json:
  *   {"replace": false, "entries": ["&lt;ns&gt;:disabled_items"]}
  * </pre>
- * NeoForge applies loot modifiers in the order of that list, so the pack's entry (loaded after the mods' data) runs
- * after the mods' own modifiers. Ids of items that aren't registered are ignored.
+ * Runs after the mods' own modifiers: see LootModifierOrderMixin. Ids of items that aren't registered are ignored.
  */
-public final class StripItemsModifier extends LootModifier {
+public final class StripItemsModifier extends LootModifier implements PackLootModifier {
     public static final MapCodec<StripItemsModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> codecStart(inst)
             .and(Codec.STRING.listOf().fieldOf("items").forGetter(m -> m.ids))
             .apply(inst, StripItemsModifier::new));
@@ -43,6 +42,7 @@ public final class StripItemsModifier extends LootModifier {
 
     static {
         SERIALIZERS.register("strip_items", () -> CODEC);
+        SERIALIZERS.register("build_gear", () -> BuiltGearModifier.CODEC);
     }
 
     public static void register(IEventBus modBus) {
