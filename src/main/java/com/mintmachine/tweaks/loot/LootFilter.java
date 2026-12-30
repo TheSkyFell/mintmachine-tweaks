@@ -5,7 +5,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 
-/** The plain work of {@link StripItemsModifier} and {@link BuiltGearModifier}, kept free of game classes so it can be tested on its own. */
+/**
+ * The plain work of {@link StripItemsModifier} and {@link BuiltGearModifier}, kept free of game classes so it can be
+ * tested on its own.
+ */
 public final class LootFilter {
     private LootFilter() {}
 

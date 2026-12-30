@@ -5,6 +5,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.mintmachine.tweaks.PackTweaks;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -13,6 +15,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.Display;
 import net.minecraft.world.level.saveddata.SavedData;
 
 /** Every arena seen so far, saved with the Overworld ({@code data/mintmachine_boss_arenas.dat}). Server thread only. */
@@ -49,7 +52,7 @@ final class ArenaBook extends SavedData {
         final List<Kept> kept = new ArrayList<>();
         // Not saved
         long warnUntil;
-        net.minecraft.world.entity.Display.TextDisplay text;
+        Display.TextDisplay text;
         String shown = "";
 
         Arena(String boss, ResourceLocation dimension, ResourceLocation structure, long start, String place,
@@ -116,7 +119,9 @@ final class ArenaBook extends SavedData {
     }
 
     static ArenaBook get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(new Factory<>(ArenaBook::new, ArenaBook::load), NAME);
+        return server.overworld()
+                .getDataStorage()
+                .computeIfAbsent(new Factory<>(ArenaBook::new, ArenaBook::load), NAME);
     }
 
     private static ArenaBook load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -126,7 +131,7 @@ final class ArenaBook extends SavedData {
                 Arena arena = Arena.load((CompoundTag) t);
                 book.arenas.put(arena.key(), arena);
             } catch (RuntimeException e) {
-                com.mintmachine.tweaks.PackTweaks.LOG.warn("Pack Tweaks: left out a broken boss arena record: {}", e.toString());
+                PackTweaks.LOG.warn("Pack Tweaks: left out a broken boss arena record: {}", e.toString());
             }
         }
         return book;

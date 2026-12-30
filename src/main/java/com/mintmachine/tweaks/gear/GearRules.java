@@ -1,8 +1,14 @@
 package com.mintmachine.tweaks.gear;
 
-/** The numbers of {@link GearPowers}, {@link GearScytheItem} and {@link KnifeCleaver}, free of game classes so they can be tested. */
+/**
+ * The numbers of {@link GearPowers}, {@link GearScytheItem} and {@link KnifeCleaver}, free of game classes so they can
+ * be tested.
+ */
 public final class GearRules {
-    /** Blocks a scythe reaches to each side, by tier (I to V): 5x5, 7x7, 11x11, 13x13, 17x17, as Mystical Agriculture's best of each tier. */
+    /**
+     * Blocks a scythe reaches to each side, by tier (I to V): 5x5, 7x7, 11x11, 13x13, 17x17, as Mystical Agriculture's
+     * best of each tier.
+     */
     private static final int[] REACH = {2, 3, 5, 6, 8};
 
     /** Forgotten metal against the Undergarden's creatures and blocks. */

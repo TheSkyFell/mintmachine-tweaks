@@ -17,7 +17,9 @@ abstract class LavaWalkerMixin {
     @Inject(method = "canStandOnFluid", at = @At("HEAD"), cancellable = true)
     private void mintmachine$walkOnLava(FluidState fluid, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity self = (LivingEntity) (Object) this;
-        if (fluid.is(FluidTags.LAVA) && !self.isShiftKeyDown() && GearTraits.wears(self, EquipmentSlot.FEET, GearTraits.LAVA_WALKER)) {
+        if (fluid.is(FluidTags.LAVA)
+                && !self.isShiftKeyDown()
+                && GearTraits.wears(self, EquipmentSlot.FEET, GearTraits.LAVA_WALKER)) {
             cir.setReturnValue(true);
         }
     }

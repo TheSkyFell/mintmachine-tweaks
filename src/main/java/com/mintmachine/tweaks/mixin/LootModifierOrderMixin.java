@@ -23,8 +23,12 @@ abstract class LootModifierOrderMixin {
     @Shadow
     private Map<ResourceLocation, IGlobalLootModifier> registeredLootModifiers;
 
-    @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("TAIL"))
-    private void mintmachine_tweaks$packModifiersLast(Map<?, ?> json, ResourceManager manager, ProfilerFiller profiler, CallbackInfo ci) {
+    @Inject(
+            method =
+                    "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
+            at = @At("TAIL"))
+    private void mintmachine_tweaks$packModifiersLast(
+            Map<?, ?> json, ResourceManager manager, ProfilerFiller profiler, CallbackInfo ci) {
         registeredLootModifiers = LootFilter.last(registeredLootModifiers, m -> m instanceof PackLootModifier);
     }
 }

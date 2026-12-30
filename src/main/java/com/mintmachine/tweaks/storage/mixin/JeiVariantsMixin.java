@@ -4,6 +4,8 @@ import com.mintmachine.tweaks.storage.StorageContent;
 import java.util.Map;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.p3pp3rf1y.sophisticatedstorage.compat.recipeviewers.common.subtypes.BarrelSubtypeInterpreter;
+import net.p3pp3rf1y.sophisticatedstorage.compat.recipeviewers.common.subtypes.ChestSubtypeInterpreter;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,8 +19,8 @@ abstract class JeiVariantsMixin {
     @SuppressWarnings({"rawtypes", "unchecked"})
     @Inject(method = "createCatalog", at = @At("HEAD"))
     private static void mintmachine$addVariants(Map interpreters, CallbackInfoReturnable<?> cir) {
-        Object chest = new net.p3pp3rf1y.sophisticatedstorage.compat.recipeviewers.common.subtypes.ChestSubtypeInterpreter();
-        Object barrel = new net.p3pp3rf1y.sophisticatedstorage.compat.recipeviewers.common.subtypes.BarrelSubtypeInterpreter();
+        Object chest = new ChestSubtypeInterpreter();
+        Object barrel = new BarrelSubtypeInterpreter();
         for (StorageContent.Storage storage : StorageContent.all()) {
             interpreters.put((BlockItem) storage.chestItem().get(), chest);
             interpreters.put((BlockItem) storage.barrelItem().get(), barrel);

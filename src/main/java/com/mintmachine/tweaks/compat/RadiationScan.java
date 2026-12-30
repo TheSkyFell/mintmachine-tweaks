@@ -32,7 +32,9 @@ public final class RadiationScan {
     private RadiationScan() {
     }
 
-    /** A read-only copy of the block's slots, or null (Split the Atom's "no inventory") if there is none or it fails. */
+    /**
+     * A read-only copy of the block's slots, or null (Split the Atom's "no inventory") if there is none or it fails.
+     */
     @Nullable
     public static IItemHandler read(Supplier<Object> lookup, ServerLevel level, BlockPos pos, BlockState state) {
         try {

@@ -26,7 +26,9 @@ public class SovereignItem extends BlockItem {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        if (level.isClientSide() || stack.has(EndgameContent.ENGRAVING.get()) || !(entity instanceof ServerPlayer player)) {
+        if (level.isClientSide()
+                || stack.has(EndgameContent.ENGRAVING.get())
+                || !(entity instanceof ServerPlayer player)) {
             return;
         }
         Engraving engraving = new Engraving(player.getGameProfile().getName(),
@@ -40,7 +42,8 @@ public class SovereignItem extends BlockItem {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         Engraving e = stack.get(EndgameContent.ENGRAVING.get());
         if (e == null) {
-            lines.add(Component.translatable("item.mintmachine_tweaks.sovereign.unstruck").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("item.mintmachine_tweaks.sovereign.unstruck")
+                    .withStyle(ChatFormatting.GRAY));
             return;
         }
         lines.add(Component.translatable("item.mintmachine_tweaks.sovereign.struck_by", e.name())

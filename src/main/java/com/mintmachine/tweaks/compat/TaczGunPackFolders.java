@@ -21,10 +21,11 @@ import org.slf4j.Logger;
  * as well as its own {@code tacz} folder.
  * <p>
  * A gun pack is a CurseForge "Customization" project, so a modpack can list it in its manifest like a mod, but the
- * CurseForge app installs such files into {@code shaderpacks}, where TaCZ never looks. With this, the pack can reference
- * a gun pack from CurseForge instead of copying it into its overrides. Only zip files with a {@code gunpack.meta.json}
- * at their root count, so shader packs and resource packs in those folders are left alone. A gun pack whose file name
- * or pack name is already loaded from {@code tacz} is skipped, so a pack in both places loads once.
+ * CurseForge app installs such files into {@code shaderpacks}, where TaCZ never looks. With this, the pack can
+ * reference a gun pack from CurseForge instead of copying it into its overrides. Only zip files with a {@code
+ * gunpack.meta.json} at their root count, so shader packs and resource packs in those folders are left alone. A gun
+ * pack whose file name or pack name is already loaded from {@code tacz} is skipped, so a pack in both places loads
+ * once.
  * <p>
  * {@code TaczGunPackLoaderMixin} calls {@link #extraPacks} after TaCZ has scanned its own folder. TaCZ's own loader
  * ({@code GunPackLoader.fromZipPath}) reads each extra zip, through reflection, so the packs load exactly as they would

@@ -46,7 +46,9 @@ public final class GearTraits {
     public static final String KNIGHTLY = "knightly";
     public static final String UNDERGARDEN_MIGHT = "undergarden_might";
 
-    static final EquipmentSlot[] ARMOR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+    static final EquipmentSlot[] ARMOR = {
+        EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
+    };
 
     private static final boolean LOADED = ModList.get().isLoaded("silentgear");
 
@@ -76,8 +78,15 @@ public final class GearTraits {
         private static final Map<String, DataResource<Trait>> TRAITS = new ConcurrentHashMap<>();
 
         static boolean has(ItemStack stack, String trait) {
-            return GearHelper.isGear(stack) && !GearHelper.isBroken(stack) && TraitHelper.getTraitLevel(stack,
-                    TRAITS.computeIfAbsent(trait, t -> DataResource.trait(ResourceLocation.fromNamespaceAndPath("mintmachine", t)))) > 0;
+            return GearHelper.isGear(stack)
+                    && !GearHelper.isBroken(stack)
+                    && TraitHelper.getTraitLevel(
+                                    stack,
+                                    TRAITS.computeIfAbsent(
+                                            trait,
+                                            t -> DataResource.trait(
+                                                    ResourceLocation.fromNamespaceAndPath("mintmachine", t))))
+                            > 0;
         }
     }
 }

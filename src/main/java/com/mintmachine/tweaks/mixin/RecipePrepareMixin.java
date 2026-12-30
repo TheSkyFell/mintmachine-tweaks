@@ -22,9 +22,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(SimpleJsonResourceReloadListener.class)
 abstract class RecipePrepareMixin {
-    @Inject(method = "prepare(Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)Ljava/util/Map;",
+    @Inject(
+            method =
+                    "prepare(Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)Ljava/util/Map;",
             at = @At("RETURN"))
-    private void mintmachine_tweaks$recipePass(ResourceManager resources, ProfilerFiller profiler,
+    private void mintmachine_tweaks$recipePass(
+            ResourceManager resources,
+            ProfilerFiller profiler,
             CallbackInfoReturnable<Map<ResourceLocation, JsonElement>> cir) {
         if ((Object) this instanceof RecipeManager) {
             RecipePass.beforeRead(this, cir.getReturnValue(), resources);

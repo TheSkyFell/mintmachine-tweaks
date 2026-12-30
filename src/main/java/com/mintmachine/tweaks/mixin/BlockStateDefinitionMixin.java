@@ -20,12 +20,20 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Mixin(Block.class)
 abstract class BlockStateDefinitionMixin {
-    @WrapOperation(method = "<init>", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/level/block/state/StateDefinition$Builder;create(Ljava/util/function/Function;Lnet/minecraft/world/level/block/state/StateDefinition$Factory;)Lnet/minecraft/world/level/block/state/StateDefinition;"))
+    @WrapOperation(
+            method = "<init>",
+            at =
+                    @At(
+                            value = "INVOKE",
+                            target =
+                                    "Lnet/minecraft/world/level/block/state/StateDefinition$Builder;create(Ljava/util/function/Function;Lnet/minecraft/world/level/block/state/StateDefinition$Factory;)Lnet/minecraft/world/level/block/state/StateDefinition;"))
     private StateDefinition<Block, BlockState> mintmachine_tweaks$beforeStatesAreMade(
-            StateDefinition.Builder<Block, BlockState> builder, Function<Block, BlockState> defaultState,
-            StateDefinition.Factory<Block, BlockState> factory, Operation<StateDefinition<Block, BlockState>> original) {
-        SplitTheAtomBrine.beforeStatesAreMade(((StateDefinitionBuilderAccessor) builder).mintmachine_tweaks$properties());
+            StateDefinition.Builder<Block, BlockState> builder,
+            Function<Block, BlockState> defaultState,
+            StateDefinition.Factory<Block, BlockState> factory,
+            Operation<StateDefinition<Block, BlockState>> original) {
+        SplitTheAtomBrine.beforeStatesAreMade(
+                ((StateDefinitionBuilderAccessor) builder).mintmachine_tweaks$properties());
         return original.call(builder, defaultState, factory);
     }
 }

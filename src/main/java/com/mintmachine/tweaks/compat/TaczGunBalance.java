@@ -32,13 +32,13 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * {@link #applyTo} before TaCZ parses it and before it builds the copy it sends to players, so the server and every
  * client use the same numbers, and {@code /reload} re-reads them. The gun packs' own files are not changed or copied.
  * <p>
- * Files are combined by {@link GunBalanceRules#merge}: by {@code "priority"} (default 0), then id, a later file's fields
- * override an earlier one's gun by gun, so a server's own file (for example one a KubeJS script writes with
+ * Files are combined by {@link GunBalanceRules#merge}: by {@code "priority"} (default 0), then id, a later file's
+ * fields override an earlier one's gun by gun, so a server's own file (for example one a KubeJS script writes with
  * {@code ServerEvents.generateData}) needs only the numbers it changes.
  * <p>
  * The same files may set {@code "boss_bullet_multiplier"} (default 1) and {@code "boss_tag"} (default
- * {@code c:bosses}): TaCZ bullet damage (damage type tag {@code tacz:bullets}) to an entity in that tag is multiplied by
- * it. Bullets skip the target's hit cooldown, so every shot lands; this keeps melee worth using on bosses.
+ * {@code c:bosses}): TaCZ bullet damage (damage type tag {@code tacz:bullets}) to an entity in that tag is multiplied
+ * by it. Bullets skip the target's hit cooldown, so every shot lands; this keeps melee worth using on bosses.
  */
 public final class TaczGunBalance {
     private static final Logger LOGGER = LogUtils.getLogger();

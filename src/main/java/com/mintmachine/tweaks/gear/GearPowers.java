@@ -1,9 +1,12 @@
 package com.mintmachine.tweaks.gear;
 
 
+import java.util.Optional;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -113,7 +116,10 @@ public final class GearPowers {
     // ------------------------------------------------------------------ tools
 
     private static void onBreak(BlockEvent.BreakEvent event) {
-        if (event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer player) || !(event.getLevel() instanceof ServerLevel level) || !botania) {
+        if (event.isCanceled()
+                || !(event.getPlayer() instanceof ServerPlayer player)
+                || !(event.getLevel() instanceof ServerLevel level)
+                || !botania) {
             return;
         }
         ItemStack tool = player.getMainHandItem();
@@ -124,7 +130,9 @@ public final class GearPowers {
             } else if (GearTraits.has(tool, GearTraits.GAIA_FELLING)) {
                 BotaniaPowers.fell(level, player, tool, event.getPos(), true);
             }
-        } else if (state.getBlock() instanceof FallingBlock && !columnFalling && GearTraits.has(tool, GearTraits.SANDFALL)
+        } else if (state.getBlock() instanceof FallingBlock
+                && !columnFalling
+                && GearTraits.has(tool, GearTraits.SANDFALL)
                 && tool.isCorrectToolForDrops(state)) {
             columnFalling = true;
             try {
@@ -135,26 +143,36 @@ public final class GearPowers {
         }
     }
 
-    /** Manasteel: a pickaxe places a torch and an axe a sapling from the inventory, where the block itself did nothing. */
+    /**
+     * Manasteel: a pickaxe places a torch and an axe a sapling from the inventory, where the block itself did nothing.
+     */
     private static void onUseOnBlock(UseItemOnBlockEvent event) {
         Player player = event.getPlayer();
-        if (event.getUsePhase() != UseItemOnBlockEvent.UsePhase.ITEM_AFTER_BLOCK || player == null || event.getHand() != InteractionHand.MAIN_HAND) {
+        if (event.getUsePhase() != UseItemOnBlockEvent.UsePhase.ITEM_AFTER_BLOCK
+                || player == null
+                || event.getHand() != InteractionHand.MAIN_HAND) {
             return;
         }
         ItemStack tool = event.getItemStack();
         boolean torch = GearTraits.has(tool, GearTraits.TORCH_BEARER);
-        if (!torch && !GearTraits.has(tool, GearTraits.SAPLING_BEARER) || player.getOffhandItem().getItem() instanceof BlockItem) {
+        if (!torch && !GearTraits.has(tool, GearTraits.SAPLING_BEARER)
+                || player.getOffhandItem().getItem() instanceof BlockItem) {
             return;
         }
         UseOnContext context = event.getUseOnContext();
-        BlockHitResult hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), context.getClickedPos(), context.isInside());
+        BlockHitResult hit = new BlockHitResult(
+                context.getClickLocation(), context.getClickedFace(), context.getClickedPos(), context.isInside());
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack carried = player.getInventory().getItem(i);
-            if (carried.isEmpty() || !(torch ? isTorch(carried) : carried.is(ItemTags.SAPLINGS) && carried.getItem() instanceof BlockItem)) {
+            if (carried.isEmpty()
+                    || !(torch
+                            ? isTorch(carried)
+                            : carried.is(ItemTags.SAPLINGS) && carried.getItem() instanceof BlockItem)) {
                 continue;
             }
             int count = carried.getCount();
-            InteractionResult placed = carried.useOn(new UseOnContext(event.getLevel(), player, event.getHand(), carried, hit));
+            InteractionResult placed =
+                    carried.useOn(new UseOnContext(event.getLevel(), player, event.getHand(), carried, hit));
             if (placed.consumesAction()) {
                 if (player.hasInfiniteMaterials()) {
                     carried.setCount(count);
@@ -166,12 +184,16 @@ public final class GearPowers {
     }
 
     private static boolean isTorch(ItemStack stack) {
-        return stack.getItem() instanceof BlockItem item && item.getBlock() instanceof BaseTorchBlock && !(item.getBlock() instanceof RedstoneTorchBlock);
+        return stack.getItem() instanceof BlockItem item
+                && item.getBlock() instanceof BaseTorchBlock
+                && !(item.getBlock() instanceof RedstoneTorchBlock);
     }
 
     /** Elementium: farmland from its hoe is wet from the start. */
     private static void onTill(BlockEvent.BlockToolModificationEvent event) {
-        if (event.isSimulated() || event.getItemAbility() != ItemAbilities.HOE_TILL || !(event.getLevel() instanceof ServerLevel level)
+        if (event.isSimulated()
+                || event.getItemAbility() != ItemAbilities.HOE_TILL
+                || !(event.getLevel() instanceof ServerLevel level)
                 || !GearTraits.has(event.getHeldItemStack(), GearTraits.WATERING)) {
             return;
         }
@@ -184,9 +206,14 @@ public final class GearPowers {
         }));
     }
 
-    /** Elementium: an axe takes heads at Botania's chances. Its table asks for its own axe in hand, so it gets one while it rolls. */
+    /**
+     * Elementium: an axe takes heads at Botania's chances. Its table asks for its own axe in hand, so it gets one while
+     * it rolls.
+     */
     private static void onDrops(LivingDropsEvent event) {
-        if (!botania || !(event.getSource().getEntity() instanceof ServerPlayer player) || !(event.getEntity().level() instanceof ServerLevel level)) {
+        if (!botania
+                || !(event.getSource().getEntity() instanceof ServerPlayer player)
+                || !(event.getEntity().level() instanceof ServerLevel level)) {
             return;
         }
         ItemStack axe = player.getMainHandItem();
@@ -197,11 +224,16 @@ public final class GearPowers {
         ItemStack stand = new ItemStack(own);
         stand.set(DataComponents.ENCHANTMENTS, axe.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY));
         LivingEntity dead = event.getEntity();
-        LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.THIS_ENTITY, dead)
-                .withParameter(LootContextParams.ORIGIN, dead.position()).withParameter(LootContextParams.DAMAGE_SOURCE, event.getSource())
+        LootParams params = new LootParams.Builder(level)
+                .withParameter(LootContextParams.THIS_ENTITY, dead)
+                .withParameter(LootContextParams.ORIGIN, dead.position())
+                .withParameter(LootContextParams.DAMAGE_SOURCE, event.getSource())
                 .withOptionalParameter(LootContextParams.ATTACKING_ENTITY, player)
-                .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, event.getSource().getDirectEntity())
-                .withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player).create(LootContextParamSets.ENTITY);
+                .withOptionalParameter(
+                        LootContextParams.DIRECT_ATTACKING_ENTITY,
+                        event.getSource().getDirectEntity())
+                .withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player)
+                .create(LootContextParamSets.ENTITY);
         int slot = player.getInventory().selected;
         player.getInventory().items.set(slot, stand);
         try {
@@ -223,10 +255,13 @@ public final class GearPowers {
 
     private static void onDamaged(LivingDamageEvent.Post event) {
         LivingEntity wearer = event.getEntity();
-        if (wearer.level().isClientSide || !(event.getSource().getEntity() instanceof LivingEntity attacker) || attacker == wearer) {
+        if (wearer.level().isClientSide
+                || !(event.getSource().getEntity() instanceof LivingEntity attacker)
+                || attacker == wearer) {
             return;
         }
-        if (GearTraits.wears(wearer, EquipmentSlot.LEGS, GearTraits.FLAME_REFLEX) && wearer.getRandom().nextFloat() < 0.5F) {
+        if (GearTraits.wears(wearer, EquipmentSlot.LEGS, GearTraits.FLAME_REFLEX)
+                && wearer.getRandom().nextFloat() < 0.5F) {
             effect("cataclysm", "blazing_brand", 100, 0).ifPresent(attacker::addEffect);
             if (!attacker.isOnFire()) {
                 attacker.igniteForSeconds(5.0F);
@@ -248,7 +283,9 @@ public final class GearPowers {
 
     private static void onDeath(LivingDeathEvent event) {
         LivingEntity wearer = event.getEntity();
-        if (event.isCanceled() || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) || !(wearer.level() instanceof ServerLevel level)
+        if (event.isCanceled()
+                || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+                || !(wearer.level() instanceof ServerLevel level)
                 || !GearTraits.wears(wearer, EquipmentSlot.CHEST, GearTraits.UNDEAD_REVIVE)) {
             return;
         }
@@ -261,9 +298,17 @@ public final class GearPowers {
         wearer.setHealth(5.0F);
         wearer.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200, 0));
         wearer.addEffect(new MobEffectInstance(ghost, 100, 0, false, true, true));
-        level.playSound(null, wearer.getX(), wearer.getY(), wearer.getZ(), SoundEvents.TOTEM_USE, wearer.getSoundSource(), 1.25F, 1.0F);
+        level.playSound(
+                null,
+                wearer.getX(),
+                wearer.getY(),
+                wearer.getZ(),
+                SoundEvents.TOTEM_USE,
+                wearer.getSoundSource(),
+                1.25F,
+                1.0F);
         if (BuiltInRegistries.PARTICLE_TYPE.get(ResourceLocation.fromNamespaceAndPath("cataclysm", "cursed_algiz"))
-                instanceof net.minecraft.core.particles.SimpleParticleType rune) {
+                instanceof SimpleParticleType rune) {
             level.sendParticles(rune, wearer.getX(), wearer.getY() + 3.0, wearer.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
         }
     }
@@ -277,7 +322,9 @@ public final class GearPowers {
     /** Ignitium: the monsters of the lava leave the wearer of its helmet alone until he hits them. */
     private static void onTarget(LivingChangeTargetEvent event) {
         LivingEntity target = event.getNewAboutToBeSetTarget();
-        if (target != null && event.getEntity().getType().is(LAVA_MONSTERS) && event.getEntity().getLastHurtByMob() != target
+        if (target != null
+                && event.getEntity().getType().is(LAVA_MONSTERS)
+                && event.getEntity().getLastHurtByMob() != target
                 && GearTraits.wears(target, EquipmentSlot.HEAD, GearTraits.GAZE_OF_HEAT)) {
             event.setCanceled(true);
         }
@@ -292,7 +339,9 @@ public final class GearPowers {
                 return;
             }
             boolean any = false;
-            for (LivingEntity foe : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(BRAND_REACH), e -> isFoe(player, e))) {
+            for (LivingEntity foe : player.level()
+                    .getEntitiesOfClass(
+                            LivingEntity.class, player.getBoundingBox().inflate(BRAND_REACH), e -> isFoe(player, e))) {
                 MobEffectInstance now = foe.getEffect(brand);
                 int level = now == null ? 0 : Math.min(2, now.getAmplifier() + 1);
                 if (now != null) {
@@ -302,7 +351,9 @@ public final class GearPowers {
             }
             if (any) {
                 player.getCooldowns().addCooldown(wait, BRAND_WAIT);
-                player.level().playSound(null, player.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.7F, 0.8F);
+                player.level()
+                        .playSound(
+                                null, player.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.7F, 0.8F);
             }
         } else if (GearTraits.wears(player, EquipmentSlot.HEAD, GearTraits.GHOST_VISION)) {
             Item wait = item("cataclysm", "cursium_helmet");
@@ -310,7 +361,11 @@ public final class GearPowers {
                 return;
             }
             boolean any = false;
-            for (LivingEntity living : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(VISION_REACH), e -> e != player && !e.isSpectator())) {
+            for (LivingEntity living : player.level()
+                    .getEntitiesOfClass(
+                            LivingEntity.class,
+                            player.getBoundingBox().inflate(VISION_REACH),
+                            e -> e != player && !e.isSpectator())) {
                 any |= living.addEffect(new MobEffectInstance(MobEffects.GLOWING, VISION_TICKS));
             }
             if (any) {
@@ -322,7 +377,9 @@ public final class GearPowers {
     /** The boots key of Cataclysm: a leap backwards. */
     static void bootsKey(ServerPlayer player) {
         Item wait = item("cataclysm", "cursium_boots");
-        if (!player.onGround() || player.getCooldowns().isOnCooldown(wait) || !GearTraits.wears(player, EquipmentSlot.FEET, GearTraits.GHOST_STEP)) {
+        if (!player.onGround()
+                || player.getCooldowns().isOnCooldown(wait)
+                || !GearTraits.wears(player, EquipmentSlot.FEET, GearTraits.GHOST_STEP)) {
             return;
         }
         Vec3 back = Vec3.directionFromRotation(0.0F, player.getYRot()).scale(-1.8);
@@ -333,7 +390,9 @@ public final class GearPowers {
 
     /** Monsters, and whoever is after the player. Not villagers, pets, livestock or other players. */
     private static boolean isFoe(Player player, LivingEntity living) {
-        return living != player && !(living instanceof Player) && (living instanceof Enemy || living instanceof Mob mob && mob.getTarget() == player);
+        return living != player
+                && !(living instanceof Player)
+                && (living instanceof Enemy || living instanceof Mob mob && mob.getTarget() == player);
     }
 
     // ------------------------------------------------------------------ lookups
@@ -346,7 +405,8 @@ public final class GearPowers {
         return BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.fromNamespaceAndPath(mod, name)).orElse(null);
     }
 
-    private static java.util.Optional<MobEffectInstance> effect(String mod, String name, int ticks, int level) {
-        return java.util.Optional.ofNullable(holder(mod, name)).map(h -> new MobEffectInstance(h, ticks, level, false, false, true));
+    private static Optional<MobEffectInstance> effect(String mod, String name, int ticks, int level) {
+        return Optional.ofNullable(holder(mod, name))
+                .map(h -> new MobEffectInstance(h, ticks, level, false, false, true));
     }
 }

@@ -49,7 +49,8 @@ public final class TerrainSwitches {
             Object state = holder.getClass().getMethod("getState").invoke(holder);
             return (Boolean) state.getClass().getMethod("enabled").invoke(state);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
-            PackTweaks.LOG.warn("Terrain: couldn't ask Tectonic whether it's on ({}); reading config/tectonic.json", e.toString());
+            PackTweaks.LOG.warn(
+                    "Terrain: couldn't ask Tectonic whether it's on ({}); reading config/tectonic.json", e.toString());
         }
         Path file = FMLPaths.CONFIGDIR.get().resolve("tectonic.json");
         try {

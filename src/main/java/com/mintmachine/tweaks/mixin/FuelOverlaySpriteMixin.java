@@ -27,13 +27,18 @@ abstract class FuelOverlaySpriteMixin {
     private static final int MINTMACHINE_TWEAKS$TANK_WIDTH = 15;
 
     @Shadow
-    private void renderSingleTankDisplay(GuiGraphics graphics, int scaledX, int scaledY, ItemStack tankItem, int itemZ) {
+    private void renderSingleTankDisplay(
+            GuiGraphics graphics, int scaledX, int scaledY, ItemStack tankItem, int itemZ) {
         throw new AssertionError();
     }
 
-    @Inject(method = "renderCompositeAt(Lnet/minecraft/client/gui/GuiGraphics;IILnet/minecraft/world/entity/player/Player;I)V",
-            at = @At("HEAD"), cancellable = true)
-    private void mintmachine_tweaks$drawAll(GuiGraphics graphics, int gx, int gy, Player player, int itemZ, CallbackInfo ci) {
+    @Inject(
+            method =
+                    "renderCompositeAt(Lnet/minecraft/client/gui/GuiGraphics;IILnet/minecraft/world/entity/player/Player;I)V",
+            at = @At("HEAD"),
+            cancellable = true)
+    private void mintmachine_tweaks$drawAll(
+            GuiGraphics graphics, int gx, int gy, Player player, int itemZ, CallbackInfo ci) {
         if (WornTanks.inSlots(player).isEmpty()) {
             return;
         }
@@ -51,8 +56,12 @@ abstract class FuelOverlaySpriteMixin {
                 RenderSystem.disableBlend();
             }
             RenderSystem.setShaderColor(1, 1, 1, CommonConfig.getOverlayOpacity() / 100F);
-            renderSingleTankDisplay(graphics, (int) (gx / scale) + i * MINTMACHINE_TWEAKS$TANK_WIDTH, (int) (gy / scale),
-                    items.get(i), itemZ);
+            renderSingleTankDisplay(
+                    graphics,
+                    (int) (gx / scale) + i * MINTMACHINE_TWEAKS$TANK_WIDTH,
+                    (int) (gy / scale),
+                    items.get(i),
+                    itemZ);
         }
         RenderSystem.setShaderColor(1, 1, 1, 1);
         graphics.pose().popPose();
@@ -63,6 +72,8 @@ abstract class FuelOverlaySpriteMixin {
         if (WornTanks.inSlots(player).isEmpty()) {
             return width;
         }
-        return (int) (WornTanks.all(player).size() * MINTMACHINE_TWEAKS$TANK_WIDTH * (float) CommonConfig.getSpriteScaleFactor());
+        return (int) (WornTanks.all(player).size()
+                * MINTMACHINE_TWEAKS$TANK_WIDTH
+                * (float) CommonConfig.getSpriteScaleFactor());
     }
 }

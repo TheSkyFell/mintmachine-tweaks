@@ -26,7 +26,9 @@ import velrondevs.botania.common.entity.ManaBurstEntity;
 import velrondevs.botania.common.item.equipment.tool.ToolCommons;
 import velrondevs.botania.common.item.equipment.tool.terrasteel.TerraBladeItem;
 
-/** The part of {@link GearPowers} that runs on Botania: mana, the terra blade's beam and the truncator's tree felling. */
+/**
+ * The part of {@link GearPowers} that runs on Botania: mana, the terra blade's beam and the truncator's tree felling.
+ */
 final class BotaniaPowers {
     private static final int MANA_PER_WEAR = 70;
     private static final int MENDING_TICKS = 10;
@@ -58,7 +60,8 @@ final class BotaniaPowers {
                 ItemStack gear = player.getInventory().getItem(i);
                 if (!gear.isEmpty() && gear.isDamaged() && GearTraits.has(gear, GearTraits.MANA_FED)) {
                     int mend = GearRules.mended(gear.getDamageValue(), MENDING_TICKS);
-                    if (ManaItemHandler.instance().requestManaExactForTool(gear, player, mend * MANA_PER_WEAR * 2, true)) {
+                    if (ManaItemHandler.instance()
+                            .requestManaExactForTool(gear, player, mend * MANA_PER_WEAR * 2, true)) {
                         gear.setDamageValue(gear.getDamageValue() - mend);
                     }
                 }
@@ -76,13 +79,15 @@ final class BotaniaPowers {
     static void fell(ServerLevel level, ServerPlayer player, ItemStack axe, BlockPos pos, boolean gaia) {
         if (!TerraTruncatorAccessor.mintmachine$isTicking()
                 && ManaItemHandler.instance().requestManaExactForTool(axe, player, FELLING_MANA, true)) {
-            TerraTruncatorAccessor.mintmachine$fell(level, player, axe, pos.immutable(), gaia ? 64 : 32, gaia ? 20 : 10);
+            TerraTruncatorAccessor.mintmachine$fell(
+                    level, player, axe, pos.immutable(), gaia ? 64 : 32, gaia ? 20 : 10);
         }
     }
 
     /** The whole column of the same sand or gravel, twelve up and down. */
     static void column(ServerLevel level, ServerPlayer player, ItemStack shovel, BlockPos pos, BlockState state) {
-        ToolCommons.removeBlocksInIteration(player, shovel, level, pos, new Vec3i(0, -12, 0), new Vec3i(1, 12, 1), s -> s.is(state.getBlock()));
+        ToolCommons.removeBlocksInIteration(
+                player, shovel, level, pos, new Vec3i(0, -12, 0), new Vec3i(1, 12, 1), s -> s.is(state.getBlock()));
     }
 
     static void beam(ServerPlayer player) {
@@ -100,9 +105,12 @@ final class BotaniaPowers {
         NEXT_BEAM.put(player, now + GearRules.beamCooldown(player.getCurrentItemAttackStrengthDelay()));
         ManaBurstEntity burst = TerraBladeItem.getBurst(player, new ItemStack(lens));
         player.level().addFreshEntity(burst);
-        SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.fromNamespaceAndPath("botania", "terrablade"));
+        SoundEvent sound =
+                BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.fromNamespaceAndPath("botania", "terrablade"));
         if (sound != null) {
-            player.level().playSound(null, player.getX(), player.getY(), player.getZ(), sound, SoundSource.PLAYERS, 1.0F, 1.0F);
+            player.level()
+                    .playSound(
+                            null, player.getX(), player.getY(), player.getZ(), sound, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
     }
 }

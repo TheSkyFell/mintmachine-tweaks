@@ -16,17 +16,19 @@ import net.silentchaos512.gear.setup.gear.GearTypes;
 import java.util.Set;
 
 /**
- * A shape Silent Gear lacks: the scythe, with its blade. What it does is in {@link GearScytheItem}; its numbers, recipes
- * and how it is cast are in the pack's data. Its pictures are where Silent Gear looks for them
+ * A shape Silent Gear lacks: the scythe, with its blade. What it does is in {@link GearScytheItem}; its numbers,
+ * recipes and how it is cast are in the pack's data. Its pictures are where Silent Gear looks for them
  * ({@code assets/silentgear/textures/item/scythe}). Only loaded with Silent Gear.
  */
 public final class GearContent {
-    private static final DeferredRegister<GearType> TYPES = DeferredRegister.create(SgRegistries.GEAR_TYPE_KEY, PackTweaks.MOD_ID);
+    private static final DeferredRegister<GearType> TYPES =
+            DeferredRegister.create(SgRegistries.GEAR_TYPE_KEY, PackTweaks.MOD_ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PackTweaks.MOD_ID);
 
     public static final DeferredHolder<GearType, GearType> SCYTHE_TYPE = TYPES.register("scythe",
             () -> GearType.Builder.of(GearTypes.MELEE_WEAPON).toolActions(Set.of(ItemAbilities.SWORD_SWEEP)).build());
-    public static final DeferredItem<GearScytheItem> SCYTHE = ITEMS.register("scythe", () -> new GearScytheItem(SCYTHE_TYPE::value));
+    public static final DeferredItem<GearScytheItem> SCYTHE =
+            ITEMS.register("scythe", () -> new GearScytheItem(SCYTHE_TYPE::value));
     public static final DeferredItem<MainPartItem> SCYTHE_BLADE = ITEMS.register("scythe_blade",
             () -> new MainPartItem(SCYTHE_TYPE::value, new Item.Properties().stacksTo(1).setNoRepair()));
 

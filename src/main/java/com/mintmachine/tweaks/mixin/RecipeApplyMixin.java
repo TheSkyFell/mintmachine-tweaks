@@ -25,10 +25,15 @@ abstract class RecipeApplyMixin {
     @Final
     private HolderLookup.Provider registries;
 
-    @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
+    @Inject(
+            method =
+                    "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
             at = @At("TAIL"))
-    private void mintmachine_tweaks$afterRead(Map<ResourceLocation, JsonElement> json, ResourceManager resources,
-            ProfilerFiller profiler, CallbackInfo ci) {
+    private void mintmachine_tweaks$afterRead(
+            Map<ResourceLocation, JsonElement> json,
+            ResourceManager resources,
+            ProfilerFiller profiler,
+            CallbackInfo ci) {
         RecipePass.afterRead((RecipeManager) (Object) this, registries);
     }
 }

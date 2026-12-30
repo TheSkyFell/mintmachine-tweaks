@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.TreeMap;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -14,9 +16,9 @@ import com.google.gson.JsonPrimitive;
 /**
  * The boss arena files ({@code data/<namespace>/mintmachine_tweaks/boss_arenas/*.json}), in plain Gson so they can be
  * unit tested. Each has {@code "arenas"}: boss id to its rule. Files are combined in order of {@code "priority"}
- * (default 0), then id; a later file's fields replace the same fields of an earlier one, boss by boss, so a server's own
- * file (or one a KubeJS script writes with {@code ServerEvents.generateData}) needs only what it changes, for example
- * {@code {"priority": 10, "arenas": {"cataclysm:ignis": {"hours": 48}}}}.
+ * (default 0), then id; a later file's fields replace the same fields of an earlier one, boss by boss, so a server's
+ * own file (or one a KubeJS script writes with {@code ServerEvents.generateData}) needs only what it changes, for
+ * example {@code {"priority": 10, "arenas": {"cataclysm:ignis": {"hours": 48}}}}.
  */
 public final class ArenaRules {
     private ArenaRules() {
@@ -36,8 +38,8 @@ public final class ArenaRules {
 
     /**
      * @param structures the structures that count as this boss's arena
-     * @param blocks     the blocks to remember (BLOCKS) or to right-click (ALTAR); with ENTITY, treasure chests that lock
-     *                   and fill again, if they are empty, when the boss returns
+     * @param blocks     the blocks to remember (BLOCKS) or to right-click (ALTAR); with ENTITY, treasure chests that
+     * lock and fill again, if they are empty, when the boss returns
      * @param leftover   blocks of the mod's own way back that turn into a running clock (Cataclysm's Boss Respawner)
      * @param offering   the item the mod itself wants on the altar, or empty when the altar needs none
      * @param hours      this boss's own time, or null for the config's
@@ -78,7 +80,7 @@ public final class ArenaRules {
         if (structures.isEmpty()) {
             return null;
         }
-        Kind kind = Kind.valueOf(string(json, "returns", "entity").toUpperCase(java.util.Locale.ROOT));
+        Kind kind = Kind.valueOf(string(json, "returns", "entity").toUpperCase(Locale.ROOT));
         Double hours = json.has("hours") ? (Double) number(json, "hours", 24.0) : null;
         return new Rule(kind, structures, strings(json, "blocks"), string(json, "offering", ""), hours,
                 string(json, "nbt", ""), string(json, "clear", ""), strings(json, "leftover"),
@@ -104,8 +106,8 @@ public final class ArenaRules {
         long seconds = Math.max(0L, (ticks + 19L) / 20L);
         long hours = seconds / 3600L;
         long minutes = seconds / 60L % 60L;
-        return hours > 0L ? String.format(java.util.Locale.ROOT, "%d:%02d:%02d", hours, minutes, seconds % 60L)
-                : String.format(java.util.Locale.ROOT, "%d:%02d", minutes, seconds % 60L);
+        return hours > 0L ? String.format(Locale.ROOT, "%d:%02d:%02d", hours, minutes, seconds % 60L)
+                : String.format(Locale.ROOT, "%d:%02d", minutes, seconds % 60L);
     }
 
     private static List<String> strings(JsonObject json, String name) {
@@ -119,7 +121,7 @@ public final class ArenaRules {
     }
 
     private static Map<String, Double> numbers(JsonObject json, String name) {
-        Map<String, Double> found = new java.util.TreeMap<>();
+        Map<String, Double> found = new TreeMap<>();
         if (json.get(name) instanceof JsonObject list) {
             list.entrySet().forEach(e -> found.put(e.getKey(), e.getValue().getAsDouble()));
         }

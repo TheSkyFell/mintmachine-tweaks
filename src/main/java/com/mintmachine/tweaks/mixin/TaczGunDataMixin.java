@@ -28,10 +28,16 @@ abstract class TaczGunDataMixin {
     @Shadow
     public abstract Marker getMarker();
 
-    @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
-            at = @At("HEAD"), require = 0)
-    private void mintmachine_tweaks$balance(Map<ResourceLocation, JsonElement> files, ResourceManager resources,
-            ProfilerFiller profiler, CallbackInfo ci) {
+    @Inject(
+            method =
+                    "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
+            at = @At("HEAD"),
+            require = 0)
+    private void mintmachine_tweaks$balance(
+            Map<ResourceLocation, JsonElement> files,
+            ResourceManager resources,
+            ProfilerFiller profiler,
+            CallbackInfo ci) {
         Marker marker = getMarker();
         if (marker != null && "GunDataLoader".equals(marker.getName())) {
             TaczGunBalance.applyTo(files, resources);

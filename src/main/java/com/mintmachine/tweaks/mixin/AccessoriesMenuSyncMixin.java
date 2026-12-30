@@ -12,7 +12,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** The client gets the current slots before the accessories menu that is built from them ({@link AccessoriesResend}). */
+/**
+ * The client gets the current slots before the accessories menu that is built from them ({@link AccessoriesResend}).
+ */
 @Pseudo
 @Mixin(targets = "io.wispforest.accessories.neoforge.AccessoriesInternalsImpl", remap = false)
 abstract class AccessoriesMenuSyncMixin {

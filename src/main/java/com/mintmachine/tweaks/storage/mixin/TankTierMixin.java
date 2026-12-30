@@ -17,7 +17,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Tanks take their size from an enum; this adds one constant for each of our metals, behind those of Sophisticated and any other mod. */
+/**
+ * Tanks take their size from an enum; this adds one constant for each of our metals, behind those of Sophisticated and
+ * any other mod.
+ */
 @Mixin(value = TankTier.class, remap = false)
 abstract class TankTierMixin {
     @Shadow

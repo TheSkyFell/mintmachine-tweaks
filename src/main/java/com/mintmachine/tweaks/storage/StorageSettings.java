@@ -14,20 +14,31 @@ public final class StorageSettings {
     private static final Map<StorageMetal, Slots> BACKPACKS = new EnumMap<>(StorageMetal.class);
     private static final Map<StorageMetal, Config.Server.TankConfig> TANKS = new EnumMap<>(StorageMetal.class);
     /** Upgrade slots first, then the stacks for 1, 2, 3 and 4 kinds of item. */
-    private static final Map<StorageMetal, ModConfigSpec.IntValue[]> LIMITED_BARRELS = new EnumMap<>(StorageMetal.class);
+    private static final Map<StorageMetal, ModConfigSpec.IntValue[]> LIMITED_BARRELS =
+            new EnumMap<>(StorageMetal.class);
+
     public static final ModConfigSpec SPEC;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
-        builder.comment("Slots of each metal's storage. Lowering slots of storage that is in use can leave items without a slot.");
+        builder.comment(
+                "Slots of each metal's storage. Lowering slots of storage that is in use can leave items without a"
+                        + " slot.");
         for (StorageMetal metal : StorageMetal.values()) {
             builder.push(metal.id());
             // Botania's own config has the slots of Botania's chests, barrels, tanks and backpacks
-            CHESTS.put(metal, slots(builder, metal.isBotanias() ? "shulker_box" : "chest_barrel_and_shulker_box", metal.step.slots, metal.step.chestUpgradeSlots));
+            CHESTS.put(
+                    metal,
+                    slots(
+                            builder,
+                            metal.isBotanias() ? "shulker_box" : "chest_barrel_and_shulker_box",
+                            metal.step.slots,
+                            metal.step.chestUpgradeSlots));
             builder.push("limited_barrel");
             ModConfigSpec.IntValue[] stacks = new ModConfigSpec.IntValue[metal.step.limitedStacks.length + 1];
             for (int kinds = 1; kinds < stacks.length; kinds++) {
-                stacks[kinds] = builder.defineInRange("stacks_per_slot_with_" + kinds, metal.step.limitedStacks[kinds - 1], 1, 8192);
+                stacks[kinds] = builder.defineInRange(
+                        "stacks_per_slot_with_" + kinds, metal.step.limitedStacks[kinds - 1], 1, 8192);
             }
             stacks[0] = builder.defineInRange("upgrade_slots", metal.step.chestUpgradeSlots, 0, 10);
             builder.pop();
@@ -37,7 +48,13 @@ public final class StorageSettings {
                 continue;
             }
             BACKPACKS.put(metal, slots(builder, "backpack", metal.step.slots, metal.step.backpackUpgradeSlots));
-            TANKS.put(metal, new Config.Server.TankConfig(builder, StorageMetal.title(metal.id()) + " Tank", metal.step.tankCapacity, metal.step.chestUpgradeSlots));
+            TANKS.put(
+                    metal,
+                    new Config.Server.TankConfig(
+                            builder,
+                            StorageMetal.title(metal.id()) + " Tank",
+                            metal.step.tankCapacity,
+                            metal.step.chestUpgradeSlots));
             builder.pop();
         }
         SPEC = builder.build();

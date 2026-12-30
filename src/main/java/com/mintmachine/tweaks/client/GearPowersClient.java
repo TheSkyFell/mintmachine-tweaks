@@ -83,7 +83,9 @@ public final class GearPowersClient {
             }
         }
         // the clicks are only taken while built armor uses them, so Cataclysm's own armor still gets them otherwise
-        if (helmet != null && (GearTraits.wears(player, EquipmentSlot.HEAD, GearTraits.GAZE_OF_HEAT) || GearTraits.wears(player, EquipmentSlot.HEAD, GearTraits.GHOST_VISION))) {
+        if (helmet != null
+                && (GearTraits.wears(player, EquipmentSlot.HEAD, GearTraits.GAZE_OF_HEAT)
+                        || GearTraits.wears(player, EquipmentSlot.HEAD, GearTraits.GHOST_VISION))) {
             while (helmet.consumeClick()) {
                 PacketDistributor.sendToServer(new GearNetwork.Act(GearNetwork.HELMET));
             }

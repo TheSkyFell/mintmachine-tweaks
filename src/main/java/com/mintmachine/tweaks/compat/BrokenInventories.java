@@ -30,7 +30,9 @@ public final class BrokenInventories {
     private BrokenInventories() {
     }
 
-    /** What the block's provider answers, or null (no such capability here) if that is a chest with nothing behind it. */
+    /**
+     * What the block's provider answers, or null (no such capability here) if that is a chest with nothing behind it.
+     */
     @Nullable
     public static Object check(Supplier<Object> provider, Level level, BlockPos pos, BlockState state) {
         Object handler;

@@ -17,10 +17,12 @@ import org.spongepowered.asm.mixin.Pseudo;
 @Pseudo
 @Mixin(targets = "com.aetherteam.aether.event.hooks.AbilityHooks$ToolHooks", remap = false)
 abstract class AetherToolDebuffMixin {
-    @WrapMethod(method = "reduceToolEffectiveness(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/item/ItemStack;F)F",
+    @WrapMethod(
+            method =
+                    "reduceToolEffectiveness(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/item/ItemStack;F)F",
             require = 0)
-    private static float mintmachine_tweaks$bareHandPace(Player player, BlockState state, ItemStack stack, float speed,
-            Operation<Float> original) {
+    private static float mintmachine_tweaks$bareHandPace(
+            Player player, BlockState state, ItemStack stack, float speed, Operation<Float> original) {
         return AetherToolDebuff.adjust(speed, original.call(player, state, stack, speed));
     }
 }

@@ -17,17 +17,22 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * A right-click in the air puts an accessory on. With Accessories' Curios layer, Botania's backpacks went on while they
- * opened, and Curios items that look at the player (Ars Elemental's focuses and bangles, among others) no longer went on
- * at all ({@link RightClickEquip}).
+ * opened, and Curios items that look at the player (Ars Elemental's focuses and bangles, among others) no longer went
+ * on at all ({@link RightClickEquip}).
  */
 @Pseudo
 @Mixin(targets = "io.wispforest.accessories.impl.AccessoriesEventHandler", remap = false)
 abstract class AccessoriesRightClickMixin {
-    @WrapOperation(method = "attemptEquipFromUse", at = @At(value = "INVOKE",
-            target = "Lio/wispforest/accessories/api/Accessory;canEquipFromUse(Lnet/minecraft/world/item/ItemStack;)Z"),
+    @WrapOperation(
+            method = "attemptEquipFromUse",
+            at =
+                    @At(
+                            value = "INVOKE",
+                            target =
+                                    "Lio/wispforest/accessories/api/Accessory;canEquipFromUse(Lnet/minecraft/world/item/ItemStack;)Z"),
             require = 0)
-    private static boolean mintmachine_tweaks$mayEquip(Accessory accessory, ItemStack stack, Operation<Boolean> original,
-                                                       @Local Pair<SlotReference, ?> target) {
+    private static boolean mintmachine_tweaks$mayEquip(
+            Accessory accessory, ItemStack stack, Operation<Boolean> original, @Local Pair<SlotReference, ?> target) {
         if (RightClickEquip.opensInstead(stack)) {
             return false;
         }

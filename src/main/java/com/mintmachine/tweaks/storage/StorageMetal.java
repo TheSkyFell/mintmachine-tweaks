@@ -26,8 +26,9 @@ public enum StorageMetal {
     AWAKENED_SUPREMIUM(Step.FOURTH, "mysticalagriculture");
 
     /**
-     * What the steps after netherite hold; the same on every path. The first three match Botania's Elementium, Terrasteel
-     * and Gaia. From the third stack upgrade on a slot holds as much as the game can count, so the fourth step has none.
+     * What the steps after netherite hold; the same on every path. The first three match Botania's Elementium,
+     * Terrasteel and Gaia. From the third stack upgrade on a slot holds as much as the game can count, so the fourth
+     * step has none.
      */
     enum Step {
         FIRST(380, 7, 9, 256_000, 2_000_000, 460, 230, 145, 115),
@@ -41,10 +42,19 @@ public enum StorageMetal {
         /** In mB, for one block of tank. */
         final int tankCapacity;
         final double stackMultiplier;
-        /** Stacks of one kind of item in a limited barrel for 1, 2, 3 and 4 kinds; grown from netherite as the chests are. */
+        /**
+         * Stacks of one kind of item in a limited barrel for 1, 2, 3 and 4 kinds; grown from netherite as the chests
+         * are.
+         */
         final int[] limitedStacks;
 
-        Step(int slots, int chestUpgradeSlots, int backpackUpgradeSlots, int tankCapacity, double stackMultiplier, int... limitedStacks) {
+        Step(
+                int slots,
+                int chestUpgradeSlots,
+                int backpackUpgradeSlots,
+                int tankCapacity,
+                double stackMultiplier,
+                int... limitedStacks) {
             this.slots = slots;
             this.chestUpgradeSlots = chestUpgradeSlots;
             this.backpackUpgradeSlots = backpackUpgradeSlots;
@@ -95,7 +105,9 @@ public enum StorageMetal {
     static String title(String id) {
         StringBuilder title = new StringBuilder();
         for (String word : id.split("_")) {
-            title.append(title.isEmpty() ? "" : " ").append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
+            title.append(title.isEmpty() ? "" : " ")
+                    .append(Character.toUpperCase(word.charAt(0)))
+                    .append(word.substring(1));
         }
         return title.toString();
     }

@@ -26,9 +26,9 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 /**
  * The pack's numbers for bows, from data files {@code mintmachine_tweaks/bow_balance/*.json} ({@link BowBalanceRules}).
  * <p>
- * A weaker bow's hits are scaled as they land, so that enchantments shrink with them. A stronger one's arrows get more base
- * damage as they're shot, so that enchantments add no more to it than to any other bow. Only arrows that remember the bow
- * they came from count.
+ * A weaker bow's hits are scaled as they land, so that enchantments shrink with them. A stronger one's arrows get more
+ * base damage as they're shot, so that enchantments add no more to it than to any other bow. Only arrows that remember
+ * the bow they came from count.
  */
 public final class BowBalance {
     private static final FileToIdConverter FILES = FileToIdConverter.json("mintmachine_tweaks/bow_balance");
@@ -73,7 +73,9 @@ public final class BowBalance {
     }
 
     private static void onArrowShot(EntityJoinLevelEvent event) {
-        if (!event.getLevel().isClientSide() && !event.loadedFromDisk() && event.getEntity() instanceof AbstractArrow arrow) {
+        if (!event.getLevel().isClientSide()
+                && !event.loadedFromDisk()
+                && event.getEntity() instanceof AbstractArrow arrow) {
             double factor = factor(arrow);
             if (factor > 1.0) {
                 arrow.setBaseDamage(arrow.getBaseDamage() * factor);

@@ -4,7 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -67,7 +69,7 @@ class GunBalanceRulesTest {
 
     @Test
     void laterFilesOverrideFieldByField() {
-        java.util.Map<String, JsonObject> files = new java.util.LinkedHashMap<>();
+        Map<String, JsonObject> files = new LinkedHashMap<>();
         files.put("zz:server/custom", json("{\"priority\":100,\"guns\":{\"a:gun\":{\"damage\":4}},"
                 + "\"boss_bullet_multiplier\":0.5}"));
         files.put("mintmachine:pack/tacz", json("{\"guns\":{\"a:gun\":{\"damage\":2,\"armor_ignore\":0.2},"
@@ -88,7 +90,7 @@ class GunBalanceRulesTest {
 
     @Test
     void noFilesMeansNoChanges() {
-        GunBalanceRules.Merged m = GunBalanceRules.merge(java.util.Map.of());
+        GunBalanceRules.Merged m = GunBalanceRules.merge(Map.of());
         assertTrue(m.guns().isEmpty());
         assertEquals(null, m.bossMultiplier());
         assertEquals(null, m.bossTag());

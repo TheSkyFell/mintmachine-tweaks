@@ -25,12 +25,18 @@ final class ArenaConfig {
         HOURS = b.comment("Hours of server time until a boss returns. The clock runs while the server runs,",
                 "whether or not anyone is near. Changing it doesn't change clocks already running.")
                 .defineInRange("hours", 24.0, 0.0, 10000.0);
-        BOSS_HOURS = b.comment("Other times for single bosses, as \"boss=hours\", for example",
-                "[\"cataclysm:ignis=48\", \"twilightforest:naga=6\"]. These win over the time in a boss arena data file.")
-                .defineListAllowEmpty("boss_hours", List.of(), () -> "minecraft:example=24",
+        BOSS_HOURS = b.comment(
+                        "Other times for single bosses, as \"boss=hours\", for example",
+                        "[\"cataclysm:ignis=48\", \"twilightforest:naga=6\"]. These win over the time in a boss arena"
+                                + " data file.")
+                .defineListAllowEmpty(
+                        "boss_hours",
+                        List.of(),
+                        () -> "minecraft:example=24",
                         o -> o instanceof String s && ArenaRules.hoursLine(s) != null);
         COUNTDOWN = b.comment("Show the countdown floating over the arena.").define("countdown", true);
-        COUNTDOWN_RANGE = b.comment("Blocks from which the countdown is shown.").defineInRange("countdown_range", 64, 8, 128);
+        COUNTDOWN_RANGE =
+                b.comment("Blocks from which the countdown is shown.").defineInRange("countdown_range", 64, 8, 128);
         WAKE_RANGE = b.comment("Once the time is up, the boss returns when a player is this close.")
                 .defineInRange("wake_range", 32, 4, 128);
         WARNING = b.comment("Seconds of warning before it does.").defineInRange("warning_seconds", 10, 0, 120);

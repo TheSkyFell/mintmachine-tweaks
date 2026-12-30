@@ -12,8 +12,8 @@ import net.p3pp3rf1y.sophisticatedstorage.block.ShulkerBoxBlock;
 import net.p3pp3rf1y.sophisticatedstorage.block.TankBlock;
 
 /**
- * All the storage of one step, of any mod: the ids share the metal's name. Botania's steps are half Botania's, half ours
- * ({@link StorageMetal#isBotanias()}).
+ * All the storage of one step, of any mod: the ids share the metal's name. Botania's steps are half Botania's, half
+ * ours ({@link StorageMetal#isBotanias()}).
  */
 public record StorageFamily(String namespace, String metal) {
     static final StorageFamily NETHERITE = new StorageFamily("sophisticatedstorage", "netherite");
@@ -45,7 +45,9 @@ public record StorageFamily(String namespace, String metal) {
 
     /** Air if the family has no such block. */
     Block block(String kind) {
-        String path = kind.startsWith(LIMITED_BARREL) ? "limited_" + metal + "_barrel_" + kind.substring(LIMITED_BARREL.length()) : metal + "_" + kind;
+        String path = kind.startsWith(LIMITED_BARREL)
+                ? "limited_" + metal + "_barrel_" + kind.substring(LIMITED_BARREL.length())
+                : metal + "_" + kind;
         String owner = namespace.equals("botania") && isMissingInBotania(kind) ? PackTweaks.MOD_ID : namespace;
         return BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(owner, path));
     }

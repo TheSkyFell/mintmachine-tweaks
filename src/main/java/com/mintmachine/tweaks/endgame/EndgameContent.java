@@ -42,7 +42,8 @@ public final class EndgameContent {
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, ID);
     private static final DeferredRegister<MapCodec<? extends ICondition>> CONDITIONS =
             DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, ID);
-    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
+    private static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Engraving>> ENGRAVING =
             COMPONENTS.registerComponentType("engraving",

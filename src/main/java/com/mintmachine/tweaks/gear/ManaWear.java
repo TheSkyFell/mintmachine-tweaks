@@ -13,7 +13,11 @@ public final class ManaWear {
     }
 
     public static int pay(ItemStack gear, int wear, LivingEntity holder) {
-        if (!BOTANIA || wear <= 0 || !(holder instanceof Player) || holder.level().isClientSide || !GearTraits.has(gear, GearTraits.MANA_FED)) {
+        if (!BOTANIA
+                || wear <= 0
+                || !(holder instanceof Player)
+                || holder.level().isClientSide
+                || !GearTraits.has(gear, GearTraits.MANA_FED)) {
             return wear;
         }
         return BotaniaPowers.payWear(gear, wear, holder);

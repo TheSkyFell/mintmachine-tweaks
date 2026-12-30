@@ -27,14 +27,20 @@ public abstract class MatchToolShearsMixin {
     @Final
     private Optional<ItemPredicate> predicate;
 
-    @Inject(method = "test(Lnet/minecraft/world/level/storage/loot/LootContext;)Z", at = @At("RETURN"), cancellable = true)
+    @Inject(
+            method = "test(Lnet/minecraft/world/level/storage/loot/LootContext;)Z",
+            at = @At("RETURN"),
+            cancellable = true)
     private void mintmachine$anyShears(LootContext context, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValueZ() || predicate.isEmpty()) {
             return;
         }
         ItemStack tool = context.getParamOrNull(LootContextParams.TOOL);
-        if (tool != null && tool.getItem() instanceof ShearsItem && !tool.is(Items.SHEARS)
-                && tool.canPerformAction(ItemAbilities.SHEARS_DIG) && predicate.get().test(tool.transmuteCopy(Items.SHEARS, 1))) {
+        if (tool != null
+                && tool.getItem() instanceof ShearsItem
+                && !tool.is(Items.SHEARS)
+                && tool.canPerformAction(ItemAbilities.SHEARS_DIG)
+                && predicate.get().test(tool.transmuteCopy(Items.SHEARS, 1))) {
             cir.setReturnValue(true);
         }
     }

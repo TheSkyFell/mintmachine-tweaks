@@ -21,13 +21,15 @@ class CuttingBoardSharingTest {
             + "'result':{'id':'farm_and_charm:chicken_parts','count':3},"
             + "'byproducts':[{'id':'minecraft:feather','count':1}],'experience':0.1}";
     /** Farmer's Delight 1.3.4's smoked ham, as shipped. */
-    static final String FD_HAM = "{'type':'farmersdelight:cutting','ingredients':[{'item':'farmersdelight:smoked_ham'}],"
-            + "'result':[{'item':{'count':2,'id':'minecraft:cooked_porkchop'}},{'item':{'count':1,'id':'minecraft:bone'}}],"
-            + "'tool':[{'type':'farmersdelight:item_ability','action':'knife_dig'},{'tag':'c:tools/knife'}]}";
+    static final String FD_HAM =
+            "{'type':'farmersdelight:cutting','ingredients':[{'item':'farmersdelight:smoked_ham'}],"
+                + "'result':[{'item':{'count':2,'id':'minecraft:cooked_porkchop'}},{'item':{'count':1,'id':'minecraft:bone'}}],"
+                + "'tool':[{'type':'farmersdelight:item_ability','action':'knife_dig'},{'tag':'c:tools/knife'}]}";
+
     static final String FD_STRIP = "{'type':'farmersdelight:cutting','ingredients':[{'item':'minecraft:oak_log'}],"
-            + "'result':[{'item':{'count':1,'id':'minecraft:stripped_oak_log'}},{'item':{'count':1,'id':'farmersdelight:tree_bark'}}],"
-            + "'sound':{'sound_id':'minecraft:item.axe.strip'},"
-            + "'tool':[{'type':'farmersdelight:item_ability','action':'axe_strip'},{'tag':'minecraft:axes'}]}";
+        + "'result':[{'item':{'count':1,'id':'minecraft:stripped_oak_log'}},{'item':{'count':1,'id':'farmersdelight:tree_bark'}}],"
+        + "'sound':{'sound_id':'minecraft:item.axe.strip'},"
+        + "'tool':[{'type':'farmersdelight:item_ability','action':'axe_strip'},{'tag':'minecraft:axes'}]}";
 
     private static JsonElement any(String s) {
         return JsonParser.parseString(s.replace('\'', '"'));

@@ -18,7 +18,8 @@ import net.neoforged.neoforge.common.CommonHooks;
 /**
  * The crafting table and the inventory grid work out their result here, for a known player, but the recipe never
  * hears who. NeoForge already names the crafting player while the result is taken; this names them while it is
- * worked out too, so {@code SovereignCraftingRecipe} can check them (FastWorkbench's own update: {@code FastBenchUtilMixin}). The previous value is put back afterwards.
+ * worked out too, so {@code SovereignCraftingRecipe} can check them (FastWorkbench's own update: {@code
+ * FastBenchUtilMixin}). The previous value is put back afterwards.
  */
 @Mixin(CraftingMenu.class)
 public abstract class CraftingMenuMixin {

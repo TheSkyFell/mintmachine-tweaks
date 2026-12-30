@@ -9,7 +9,9 @@ import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.stream.Stream;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -20,10 +22,13 @@ import com.mintmachine.tweaks.bosses.ArenaBook.State;
 import com.mintmachine.tweaks.bosses.ArenaRules.Kind;
 import com.mintmachine.tweaks.bosses.ArenaRules.Rule;
 import com.mintmachine.tweaks.mixin.TextDisplayInvoker;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.Registry;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -44,8 +49,11 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -56,6 +64,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -70,7 +79,9 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
@@ -81,7 +92,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
  * Bosses with an arena come back there some time after they die (24 hours of server time, {@link ArenaConfig}), with a
- * countdown floating over the arena. No item is needed. Which bosses, and how each returns, is data: {@link ArenaRules}.
+ * countdown floating over the arena. No item is needed. Which bosses, and how each returns, is data: {@link
+ * ArenaRules}.
  * <p>
  * An arena is a boss plus the structure it stands in, so a boss called anywhere else (spawn egg, command, ritual)
  * starts no clock. Events can come from other threads (Tessellate ticks regions on workers), so they only queue work;
@@ -160,7 +172,9 @@ public final class BossArenas {
         if (event.getLevel().isClientSide()) {
             return;
         }
-        if (entity instanceof Display.TextDisplay && event.loadedFromDisk() && entity.getTags().contains(COUNTDOWN_TAG)) {
+        if (entity instanceof Display.TextDisplay
+                && event.loadedFromDisk()
+                && entity.getTags().contains(COUNTDOWN_TAG)) {
             event.setCanceled(true);
             return;
         }
@@ -198,7 +212,9 @@ public final class BossArenas {
     /** An item that used to bring bosses back does nothing while the clocks do. */
     private static void onUseItem(PlayerInteractEvent.RightClickItem event) {
         if (event.getLevel() instanceof ServerLevel && ArenaConfig.ENABLED.get() && event.getItemStack().is(RETIRED)) {
-            event.getEntity().displayClientMessage(Component.translatable("message.mintmachine_tweaks.boss_arena.retired"), true);
+            event.getEntity()
+                    .displayClientMessage(
+                            Component.translatable("message.mintmachine_tweaks.boss_arena.retired"), true);
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.FAIL);
         }
@@ -237,12 +253,12 @@ public final class BossArenas {
         if (rule.offering().isEmpty()) {
             return; // the block itself calls the boss
         }
-        if (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND && !player.isSecondaryUseActive()) {
+        if (event.getHand() == InteractionHand.MAIN_HAND && !player.isSecondaryUseActive()) {
             if (level.getDifficulty() == Difficulty.PEACEFUL) {
                 refuse(event, Component.translatable("message.mintmachine_tweaks.boss_arena.peaceful"));
                 return;
             }
-            if (arena.state == State.READY && !(player instanceof net.neoforged.neoforge.common.util.FakePlayer)
+            if (arena.state == State.READY && !(player instanceof FakePlayer)
                     && offer(level, event.getPos(), rule)) {
                 arena.state = State.OPEN;
                 clearText(arena);
@@ -267,7 +283,7 @@ public final class BossArenas {
             return false;
         }
         CompoundTag tag = altar.saveWithoutMetadata(level.registryAccess());
-        net.minecraft.world.ContainerHelper.saveAllItems(tag, net.minecraft.core.NonNullList.of(ItemStack.EMPTY, offering),
+        ContainerHelper.saveAllItems(tag, NonNullList.of(ItemStack.EMPTY, offering),
                 level.registryAccess());
         altar.loadWithComponents(tag, level.registryAccess());
         altar.setChanged();
@@ -339,8 +355,17 @@ public final class BossArenas {
             arena.home = boss.blockPosition();
             arena.yaw = boss.getYRot();
             CompoundTag tag = boss.saveWithoutId(new CompoundTag());
-            for (String unwanted : List.of("UUID", "Motion", "active_effects", "HurtTime", "HurtByTimestamp", "Passengers",
-                    "leash", "FallDistance", "Fire", "Air")) {
+            for (String unwanted : List.of(
+                    "UUID",
+                    "Motion",
+                    "active_effects",
+                    "HurtTime",
+                    "HurtByTimestamp",
+                    "Passengers",
+                    "leash",
+                    "FallDistance",
+                    "Fire",
+                    "Air")) {
                 tag.remove(unwanted);
             }
             tag.getCompound("NeoForgeData").remove(ARENA);
@@ -365,7 +390,7 @@ public final class BossArenas {
     /** Where a Twilight Forest boss came from (its spawner); otherwise where the boss is. */
     private static BlockPos home(LivingEntity boss) {
         try {
-            if (boss.getClass().getMethod("getRestrictionPoint").invoke(boss) instanceof net.minecraft.core.GlobalPos point) {
+            if (boss.getClass().getMethod("getRestrictionPoint").invoke(boss) instanceof GlobalPos point) {
                 return point.pos();
             }
         } catch (ReflectiveOperationException e) {
@@ -440,7 +465,9 @@ public final class BossArenas {
                 continue;
             }
             Set<Block> wanted = new HashSet<>();
-            java.util.stream.Stream.concat(rule.blocks().stream(), rule.leftover().stream()).forEach(b -> BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(b)).ifPresent(wanted::add));
+            Stream.concat(rule.blocks().stream(), rule.leftover().stream()).forEach(b -> BuiltInRegistries.BLOCK
+                    .getOptional(ResourceLocation.parse(b))
+                    .ifPresent(wanted::add));
             for (int i = 0; i < chunk.getSectionsCount(); i++) {
                 LevelChunkSection section = chunk.getSection(i);
                 if (section.hasOnlyAir() || !section.maybeHas(s -> wanted.contains(s.getBlock()))) {
@@ -458,7 +485,8 @@ public final class BossArenas {
         }
     }
 
-    private static void keep(ServerLevel level, ArenaBook book, String boss, Rule rule, BlockPos pos, BlockState state) {
+    private static void keep(
+            ServerLevel level, ArenaBook book, String boss, Rule rule, BlockPos pos, BlockState state) {
         Found found = find(level, pos, rule, 0);
         if (found == null) {
             return;
@@ -541,7 +569,9 @@ public final class BossArenas {
                 return;
             }
             AABB box = AABB.of(start.getBoundingBox()).inflate(2.0);
-            if (!level.getEntitiesOfClass(ServerPlayer.class, box, p -> !p.isSpectator()).isEmpty() || !loaded(level, start)) {
+            if (!level.getEntitiesOfClass(ServerPlayer.class, box, p -> !p.isSpectator())
+                            .isEmpty()
+                    || !loaded(level, start)) {
                 return; // nobody may be inside the walls
             }
             long began = System.nanoTime();
@@ -561,7 +591,9 @@ public final class BossArenas {
 
     private static ServerPlayer player(ServerLevel level, BlockPos pos, double range) {
         for (ServerPlayer player : level.players()) {
-            if (player.isAlive() && !player.isSpectator() && player.distanceToSqr(Vec3.atCenterOf(pos)) <= range * range) {
+            if (player.isAlive()
+                    && !player.isSpectator()
+                    && player.distanceToSqr(Vec3.atCenterOf(pos)) <= range * range) {
                 return player;
             }
         }
@@ -579,16 +611,16 @@ public final class BossArenas {
             if (!rule.nbt().isEmpty()) {
                 try {
                     tag.merge(TagParser.parseTag(rule.nbt()));
-                } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+                } catch (CommandSyntaxException e) {
                     throw new IllegalStateException("nbt for " + arena.boss, e);
                 }
             }
             boss.load(tag);
-            boss.setUUID(java.util.UUID.randomUUID());
+            boss.setUUID(UUID.randomUUID());
         }
         boss.moveTo(arena.home.getX() + 0.5, arena.home.getY(), arena.home.getZ() + 0.5, arena.yaw, 0.0F);
         if (boss instanceof Mob mob && arena.snapshot == null) {
-            net.neoforged.neoforge.event.EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(arena.home),
+            EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(arena.home),
                     MobSpawnType.STRUCTURE, null);
         }
         if (boss instanceof Mob mob) {
@@ -622,7 +654,7 @@ public final class BossArenas {
 
     /** Opened and emptied; asking a chest nobody opened would roll its loot. */
     private static boolean empty(Container chest) {
-        return !(chest instanceof net.minecraft.world.RandomizableContainer full && full.getLootTable() != null)
+        return !(chest instanceof RandomizableContainer full && full.getLootTable() != null)
                 && chest.isEmpty();
     }
 
@@ -654,19 +686,35 @@ public final class BossArenas {
 
     private static boolean loaded(ServerLevel level, StructureStart start) {
         BoundingBox box = start.getBoundingBox();
-        return ChunkPos.rangeClosed(new ChunkPos(SectionPos.blockToSectionCoord(box.minX()), SectionPos.blockToSectionCoord(box.minZ())),
-                new ChunkPos(SectionPos.blockToSectionCoord(box.maxX()), SectionPos.blockToSectionCoord(box.maxZ())))
+        return ChunkPos.rangeClosed(
+                        new ChunkPos(
+                                SectionPos.blockToSectionCoord(box.minX()), SectionPos.blockToSectionCoord(box.minZ())),
+                        new ChunkPos(
+                                SectionPos.blockToSectionCoord(box.maxX()), SectionPos.blockToSectionCoord(box.maxZ())))
                 .allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null);
     }
 
     /** Builds the structure again from its saved plan, as {@code /place structure} does. */
     private static void build(ServerLevel level, StructureStart start) {
         BoundingBox box = start.getBoundingBox();
-        ChunkPos.rangeClosed(new ChunkPos(SectionPos.blockToSectionCoord(box.minX()), SectionPos.blockToSectionCoord(box.minZ())),
-                new ChunkPos(SectionPos.blockToSectionCoord(box.maxX()), SectionPos.blockToSectionCoord(box.maxZ())))
-                .forEach(c -> start.placeInChunk(level, level.structureManager(), level.getChunkSource().getGenerator(),
-                        level.getRandom(), new BoundingBox(c.getMinBlockX(), level.getMinBuildHeight(), c.getMinBlockZ(),
-                                c.getMaxBlockX(), level.getMaxBuildHeight(), c.getMaxBlockZ()), c));
+        ChunkPos.rangeClosed(
+                        new ChunkPos(
+                                SectionPos.blockToSectionCoord(box.minX()), SectionPos.blockToSectionCoord(box.minZ())),
+                        new ChunkPos(
+                                SectionPos.blockToSectionCoord(box.maxX()), SectionPos.blockToSectionCoord(box.maxZ())))
+                .forEach(c -> start.placeInChunk(
+                        level,
+                        level.structureManager(),
+                        level.getChunkSource().getGenerator(),
+                        level.getRandom(),
+                        new BoundingBox(
+                                c.getMinBlockX(),
+                                level.getMinBuildHeight(),
+                                c.getMinBlockZ(),
+                                c.getMaxBlockX(),
+                                level.getMaxBuildHeight(),
+                                c.getMaxBlockZ()),
+                        c));
     }
 
     // The floating text
@@ -699,7 +747,7 @@ public final class BossArenas {
             try {
                 look.put("transformation", TagParser.parseTag("{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],"
                         + "scale:[2.5f,2.5f,2.5f],right_rotation:[0f,0f,0f,1f]}"));
-            } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+            } catch (CommandSyntaxException e) {
                 throw new IllegalStateException(e);
             }
             display.load(look);
@@ -718,12 +766,19 @@ public final class BossArenas {
     }
 
     private static MutableComponent line(String key, Object... args) {
-        return Component.translatable("message.mintmachine_tweaks.boss_arena.text." + key, args).withStyle(ChatFormatting.WHITE);
+        return Component.translatable("message.mintmachine_tweaks.boss_arena.text." + key, args)
+                .withStyle(ChatFormatting.WHITE);
     }
 
     private static Vec3 textPos(Arena arena, Rule rule) {
-        double up = rule.kind() == Kind.ALTAR || rule.kind() == Kind.BLOCKS ? 2.5
-                : Math.min(6.0, BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(arena.boss)).getHeight()) + 1.0;
+        double up = rule.kind() == Kind.ALTAR || rule.kind() == Kind.BLOCKS
+                ? 2.5
+                : Math.min(
+                                6.0,
+                                BuiltInRegistries.ENTITY_TYPE
+                                        .get(ResourceLocation.parse(arena.boss))
+                                        .getHeight())
+                        + 1.0;
         return new Vec3(arena.home.getX() + 0.5, arena.home.getY() + up, arena.home.getZ() + 0.5);
     }
 
@@ -757,7 +812,8 @@ public final class BossArenas {
                 if (level.getChunkSource().getChunkNow(c.x, c.z) == null) {
                     continue;
                 }
-                for (StructureStart start : level.structureManager().startsForStructure(SectionPos.of(c, 0), structure)) {
+                for (StructureStart start :
+                        level.structureManager().startsForStructure(SectionPos.of(c, 0), structure)) {
                     if (start.isValid()) {
                         double distance = distance(start.getBoundingBox(), pos);
                         if (distance < bestDistance) {
@@ -780,8 +836,10 @@ public final class BossArenas {
 
     private static StructureStart start(ServerLevel level, Arena arena) {
         Structure structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(arena.structure);
-        StructureStart start = structure == null ? null
-                : level.getChunk(ChunkPos.getX(arena.start), ChunkPos.getZ(arena.start)).getStartForStructure(structure);
+        StructureStart start = structure == null
+                ? null
+                : level.getChunk(ChunkPos.getX(arena.start), ChunkPos.getZ(arena.start))
+                        .getStartForStructure(structure);
         return start != null && start.isValid() ? start : null;
     }
 
@@ -797,7 +855,7 @@ public final class BossArenas {
     private static void setNotConquered(StructureStart start, ServerLevel level) {
         if (Boolean.TRUE.equals(conquered(start))) {
             try {
-                start.getClass().getMethod("setConquered", boolean.class, net.minecraft.world.level.LevelAccessor.class)
+                start.getClass().getMethod("setConquered", boolean.class, LevelAccessor.class)
                         .invoke(start, false, level);
             } catch (ReflectiveOperationException e) {
                 PackTweaks.LOG.warn("Pack Tweaks: couldn't reopen {}: {}", start.getStructure(), e.toString());

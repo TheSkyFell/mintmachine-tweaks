@@ -15,7 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "velrondevs.botania.common.item.equipment.tool.elementium.ElementiumPickaxeItem", remap = false)
 abstract class ElvenSiftingMixin {
     @Inject(method = "shouldFilterOut", at = @At("HEAD"), cancellable = true, remap = false)
-    private static void mintmachine$builtPickaxe(Entity miner, ItemStack tool, ItemStack drop, CallbackInfoReturnable<Boolean> cir) {
+    private static void mintmachine$builtPickaxe(
+            Entity miner, ItemStack tool, ItemStack drop, CallbackInfoReturnable<Boolean> cir) {
         if (ElvenSifting.clears(miner, tool, drop)) {
             cir.setReturnValue(true);
         }

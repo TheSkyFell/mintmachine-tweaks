@@ -52,7 +52,9 @@ public final class QuestBookUpdate {
 
         String packHash = QuestBookSync.hashTree(pack);
         String worldHash = QuestBookSync.hashTree(deployed);
-        String lastSynced = Files.isRegularFile(marker) ? Files.readString(marker, StandardCharsets.UTF_8).trim() : null;
+        String lastSynced = Files.isRegularFile(marker)
+                ? Files.readString(marker, StandardCharsets.UTF_8).trim()
+                : null;
 
         switch (QuestBookSync.decide(packHash, worldHash, lastSynced)) {
             case NO_PACK_BOOK, NOT_DEPLOYED -> {

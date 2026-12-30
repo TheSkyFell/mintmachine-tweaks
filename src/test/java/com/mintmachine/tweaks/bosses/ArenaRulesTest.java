@@ -18,11 +18,26 @@ class ArenaRulesTest {
 
     @Test
     void aLaterFileChangesOnlyWhatItNames() {
-        Map<String, JsonObject> merged = ArenaRules.merge(Map.of(
-                "a:own", json("{priority:10,arenas:{'x:boss':{hours:48}}}"),
-                "z:pack", json("{arenas:{'x:boss':{returns:'altar',structures:['x:lair'],blocks:['x:altar'],offering:'x:gift'}}}")));
+        Map<String, JsonObject> merged = ArenaRules.merge(
+                Map.of(
+                        "a:own", json("{priority:10,arenas:{'x:boss':{hours:48}}}"),
+                        "z:pack",
+                                json(
+                                        "{arenas:{'x:boss':{returns:'altar',structures:['x:lair'],blocks:['x:altar'],offering:'x:gift'}}}")));
         ArenaRules.Rule rule = ArenaRules.parse(merged.get("x:boss"));
-        assertEquals(new ArenaRules.Rule(ArenaRules.Kind.ALTAR, List.of("x:lair"), List.of("x:altar"), "x:gift", 48.0, "", "", List.of(), Map.of(), ""), rule);
+        assertEquals(
+                new ArenaRules.Rule(
+                        ArenaRules.Kind.ALTAR,
+                        List.of("x:lair"),
+                        List.of("x:altar"),
+                        "x:gift",
+                        48.0,
+                        "",
+                        "",
+                        List.of(),
+                        Map.of(),
+                        ""),
+                rule);
     }
 
     @Test

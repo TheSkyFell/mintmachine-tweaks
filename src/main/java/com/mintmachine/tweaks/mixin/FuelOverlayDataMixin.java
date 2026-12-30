@@ -12,7 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * Create: Fuel and Water Information's item list and fill levels: the Back Jetpack is added, and Create Stuff and
- * Netherite Additions' gear is measured against the 6400 it holds, so it no longer looks full until it's three quarters empty.
+ * Netherite Additions' gear is measured against the 6400 it holds, so it no longer looks full until it's three quarters
+ * empty.
  */
 @Pseudo
 @Mixin(targets = "com.jopgood.cfwinfo.common.data.TankDataManager", remap = false)

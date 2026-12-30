@@ -63,7 +63,10 @@ public final class TerrainPacks {
         }
         PackLocationInfo info = new PackLocationInfo(PackTweaks.MOD_ID + "_" + name, Component.literal(title),
                 PackSource.BUILT_IN, Optional.empty());
-        Pack pack = Pack.readMetaAndCreate(info, new PathPackResources.PathResourcesSupplier(root), PackType.SERVER_DATA,
+        Pack pack = Pack.readMetaAndCreate(
+                info,
+                new PathPackResources.PathResourcesSupplier(root),
+                PackType.SERVER_DATA,
                 new PackSelectionConfig(true, Pack.Position.TOP, false));
         if (pack == null) {
             PackTweaks.LOG.error("Terrain: couldn't read built-in pack {}", name);

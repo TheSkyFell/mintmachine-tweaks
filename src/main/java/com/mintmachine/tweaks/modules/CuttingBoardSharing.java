@@ -29,7 +29,8 @@ import com.mintmachine.tweaks.recipe.RecipeSet;
  * recipes as they're looked up), and {@link LetsDoCreate} leaves out its own saw copy for those inputs.
  * <p>
  * Runs before {@link LetsDoCreate}; Almost Unified merges the items afterwards. Ids:
- * mintmachine:shared/farmersdelight_cutting/&lt;source id&gt; and mintmachine:shared/farm_and_charm_cutting/&lt;source id&gt;.
+ * mintmachine:shared/farmersdelight_cutting/&lt;source id&gt; and mintmachine:shared/farm_and_charm_cutting/&lt;source
+ * id&gt;.
  */
 public final class CuttingBoardSharing implements RecipeModule {
     static final String FD = "farmersdelight:cutting";

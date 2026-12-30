@@ -27,7 +27,8 @@ abstract class TaczGunPackLoaderMixin {
             require = 0)
     private static void mintmachine_tweaks$moreFolders(Path scanned, CallbackInfoReturnable<List> cir) {
         List<?> found = cir.getReturnValue();
-        List<Object> more = TaczGunPackFolders.extraPacks(scanned, FMLPaths.GAMEDIR.get(), found == null ? List.of() : found);
+        List<Object> more =
+                TaczGunPackFolders.extraPacks(scanned, FMLPaths.GAMEDIR.get(), found == null ? List.of() : found);
         if (!more.isEmpty()) {
             List<Object> all = found == null ? new ArrayList<>() : new ArrayList<>(found);
             all.addAll(more);

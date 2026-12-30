@@ -16,9 +16,9 @@ import noobanidus.mods.lootr.common.block.entity.BlockEntityTicker;
 
 /**
  * Keeps loot per player when the world ticks on several threads (Tessellate). When something looks inside an unopened
- * loot container, Lootr swaps the container for its own and stops the game from rolling the loot, but only on the server
- * thread. On a Tessellate thread it logs an error and lets the roll go ahead, and the container is an ordinary one from
- * then on: the first player to open it takes everything.
+ * loot container, Lootr swaps the container for its own and stops the game from rolling the loot, but only on the
+ * server thread. On a Tessellate thread it logs an error and lets the roll go ahead, and the container is an ordinary
+ * one from then on: the first player to open it takes everything.
  */
 public final class LootrOffThread {
     private static final boolean LOOTR = ModList.get() != null && ModList.get().isLoaded("lootr");

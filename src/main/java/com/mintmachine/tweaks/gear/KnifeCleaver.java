@@ -33,10 +33,11 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 
 /**
- * Kitchen knives do what Hearth and Harvest's cleavers do, so the pack doesn't need a cleaver beside every knife: raised
- * and thrown (Loyalty brings them back), used in crafting without being used up, and half as much meat again from farm
- * animals. Unlike a cleaver, a knife leaves the hide. Which items count is the tag
- * {@code mintmachine_tweaks:knives_with_cleaver_jobs}; the mixins on Farmer's Delight's and Silent Gear's knives call in here.
+ * Kitchen knives do what Hearth and Harvest's cleavers do, so the pack doesn't need a cleaver beside every knife:
+ * raised and thrown (Loyalty brings them back), used in crafting without being used up, and half as much meat again
+ * from farm animals. Unlike a cleaver, a knife leaves the hide. Which items count is the tag
+ * {@code mintmachine_tweaks:knives_with_cleaver_jobs}; the mixins on Farmer's Delight's and Silent Gear's knives call
+ * in here.
  */
 public final class KnifeCleaver {
     public static final TagKey<Item> KNIVES = TagKey.create(Registries.ITEM,
@@ -73,18 +74,23 @@ public final class KnifeCleaver {
     }
 
     public static void release(ItemStack knife, Level level, LivingEntity holder, int ticksRaised) {
-        if (level.isClientSide || !(holder instanceof Player player) || ticksRaised < AIM_TICKS || !throwsKnife(knife)) {
+        if (level.isClientSide
+                || !(holder instanceof Player player)
+                || ticksRaised < AIM_TICKS
+                || !throwsKnife(knife)) {
             return;
         }
         player.awardStat(Stats.ITEM_USED.get(knife.getItem()));
-        knife.hurtAndBreak(1, player, player.getOffhandItem() == knife ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND);
+        knife.hurtAndBreak(
+                1, player, player.getOffhandItem() == knife ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND);
         if (knife.isEmpty()) {
             return;
         }
         ThrownCleaver thrown = new ThrownCleaver(level, player, knife);
         thrown.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 2.0F, 1.0F);
         level.addFreshEntity(thrown);
-        SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.fromNamespaceAndPath("hearthandharvest", "items.cleaver.throw"));
+        SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(
+                ResourceLocation.fromNamespaceAndPath("hearthandharvest", "items.cleaver.throw"));
         if (sound != null) {
             level.playSound(null, thrown, sound, SoundSource.PLAYERS, 1.0F, 1.2F);
         }
@@ -110,16 +116,27 @@ public final class KnifeCleaver {
     }
 
     private static void onDrops(LivingDropsEvent event) {
-        if (!(event.getSource().getEntity() instanceof Player player) || event.getSource().getDirectEntity() != player
-                || !event.getEntity().getType().is(BUTCHERED) || !throwsKnife(player.getMainHandItem())
-                || player.getMainHandItem().getItem().getClass().getSimpleName().equals("CleaverItem")) { // those see to it themselves
+        if (!(event.getSource().getEntity() instanceof Player player)
+                || event.getSource().getDirectEntity() != player
+                || !event.getEntity().getType().is(BUTCHERED)
+                || !throwsKnife(player.getMainHandItem())
+                || player.getMainHandItem()
+                        .getItem()
+                        .getClass()
+                        .getSimpleName()
+                        .equals("CleaverItem")) { // those see to it themselves
             return;
         }
         List<ItemEntity> meat = event.getDrops().stream().filter(d -> d.getItem().is(ItemTags.MEAT)).toList();
         int extra = GearRules.extraMeat(meat.stream().mapToInt(d -> d.getItem().getCount()).sum());
         if (extra > 0) {
             ItemEntity first = meat.getFirst();
-            ItemEntity more = new ItemEntity(event.getEntity().level(), first.getX(), first.getY(), first.getZ(), first.getItem().copyWithCount(extra));
+            ItemEntity more = new ItemEntity(
+                    event.getEntity().level(),
+                    first.getX(),
+                    first.getY(),
+                    first.getZ(),
+                    first.getItem().copyWithCount(extra));
             more.setDefaultPickUpDelay();
             event.getDrops().add(more);
         }

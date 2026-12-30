@@ -58,8 +58,10 @@ public final class BossFights {
             cap = null;
         }
         AttributeInstance health = boss.getAttribute(Attributes.MAX_HEALTH);
-        double hidden = health != null && (health.hasModifier(AshOfSinScaling.HEALTH) || health.hasModifier(GRUDGE_HEALTH))
-                ? BossMath.hiddenHealth(unlimited(health), health.getValue()) : 1.0;
+        double hidden =
+                health != null && (health.hasModifier(AshOfSinScaling.HEALTH) || health.hasModifier(GRUDGE_HEALTH))
+                        ? BossMath.hiddenHealth(unlimited(health), health.getValue())
+                        : 1.0;
         if (cap != null || hidden > 1.0) {
             event.setAmount(BossMath.hit(event.getAmount(), cap == null ? 0.0F : cap, hidden));
         }

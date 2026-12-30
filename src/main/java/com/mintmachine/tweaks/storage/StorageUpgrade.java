@@ -52,10 +52,16 @@ record StorageUpgrade(List<StorageFamily> from, StorageFamily to) {
         }
         Player player = context.getPlayer();
         if (!worksOn(block, kind)) {
-            return refuse(player, Component.translatable("message.mintmachine_tweaks.storage.wrong_step", from.getFirst().title()));
+            return refuse(
+                    player,
+                    Component.translatable(
+                            "message.mintmachine_tweaks.storage.wrong_step",
+                            from.getFirst().title()));
         }
         boolean free = player != null && player.getAbilities().instabuild;
-        int used = block instanceof TankBlock ? upgradeTank(server, pos, player) : upgradeStorage(server, pos, player, free ? Integer.MAX_VALUE : stack.getCount());
+        int used = block instanceof TankBlock
+                ? upgradeTank(server, pos, player)
+                : upgradeStorage(server, pos, player, free ? Integer.MAX_VALUE : stack.getCount());
         if (used == 0) {
             return InteractionResult.FAIL;
         }
@@ -73,9 +79,12 @@ record StorageUpgrade(List<StorageFamily> from, StorageFamily to) {
         return InteractionResult.FAIL;
     }
 
-    /** Tanks on top of each other are one tank, kept by its lowest block; one item upgrades them all, as with Botania's. */
+    /**
+     * Tanks on top of each other are one tank, kept by its lowest block; one item upgrades them all, as with Botania's.
+     */
     private int upgradeTank(ServerLevel level, BlockPos pos, Player player) {
-        if (!(level.getBlockEntity(pos) instanceof TankBlockEntity clicked) || !(to.block("tank") instanceof TankBlock target)) {
+        if (!(level.getBlockEntity(pos) instanceof TankBlockEntity clicked)
+                || !(to.block("tank") instanceof TankBlock target)) {
             return 0;
         }
         TankBlockEntity tank = clicked.getPrimary().orElse(clicked);
@@ -131,14 +140,16 @@ record StorageUpgrade(List<StorageFamily> from, StorageFamily to) {
     }
 
     /** One block of the storage: a barrel or single chest is one half, a double chest two, its main half first. */
-    private record Half(BlockPos pos, BlockState state, StorageBlockEntity old, StorageBlockBase target, boolean main) {}
+    private record Half(
+            BlockPos pos, BlockState state, StorageBlockEntity old, StorageBlockBase target, boolean main) {}
 
     private List<Half> halves(ServerLevel level, BlockPos clicked) {
         Half first = half(level, clicked);
         if (first == null) {
             return null;
         }
-        if (!(first.state.getBlock() instanceof ChestBlock) || first.state.getValue(ChestBlock.TYPE) == ChestType.SINGLE) {
+        if (!(first.state.getBlock() instanceof ChestBlock)
+                || first.state.getValue(ChestBlock.TYPE) == ChestType.SINGLE) {
             return List.of(first);
         }
         Half second = half(level, clicked.relative(ChestBlock.getConnectedDirection(first.state)));
@@ -151,9 +162,17 @@ record StorageUpgrade(List<StorageFamily> from, StorageFamily to) {
     private Half half(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         String kind = StorageFamily.kindOf(state.getBlock());
-        return kind != null && worksOn(state.getBlock(), kind) && to.block(kind) instanceof StorageBlockBase target
-                && level.getBlockEntity(pos) instanceof StorageBlockEntity old
-                ? new Half(pos.immutable(), state, old, target, !(old instanceof ChestBlockEntity chest) || chest.isMainChest()) : null;
+        return kind != null
+                        && worksOn(state.getBlock(), kind)
+                        && to.block(kind) instanceof StorageBlockBase target
+                        && level.getBlockEntity(pos) instanceof StorageBlockEntity old
+                ? new Half(
+                        pos.immutable(),
+                        state,
+                        old,
+                        target,
+                        !(old instanceof ChestBlockEntity chest) || chest.isMainChest())
+                : null;
     }
 
     private static StorageBlockEntity replace(ServerLevel level, Half half, int halves) {
@@ -182,7 +201,9 @@ record StorageUpgrade(List<StorageFamily> from, StorageFamily to) {
             PackTweaks.LOG.warn("Linked storage at {} kept its old size after its upgrade", half.pos);
         } else if (half.target instanceof LimitedBarrelBlock barrel) {
             // Linked limited barrels would hold no more than before until the world is loaded again
-            storage.getStorageWrapper().getInventoryHandler().setBaseSlotLimit(Item.DEFAULT_MAX_STACK_SIZE * barrel.getBaseStackSizeMultiplier());
+            storage.getStorageWrapper()
+                    .getInventoryHandler()
+                    .setBaseSlotLimit(Item.DEFAULT_MAX_STACK_SIZE * barrel.getBaseStackSizeMultiplier());
         }
         return storage;
     }

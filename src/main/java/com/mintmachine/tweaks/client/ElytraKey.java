@@ -31,7 +31,9 @@ public final class ElytraKey {
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
-        ENABLED = builder.comment("Whether Space in midair opens a worn elytra. The elytra key (Alt + F by default) switches this in game.")
+        ENABLED = builder.comment(
+                        "Whether Space in midair opens a worn elytra. The elytra key (Alt + F by default) switches"
+                                + " this in game.")
                 .define("elytraEnabled", true);
         SPEC = builder.build();
     }

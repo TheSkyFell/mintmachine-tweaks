@@ -18,7 +18,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Farmer's Delight's knives: thrown and kept in crafting like a cleaver, see {@link KnifeCleaver}. The class has only the last of these methods itself. */
+/**
+ * Farmer's Delight's knives: thrown and kept in crafting like a cleaver, see {@link KnifeCleaver}. The class has only
+ * the last of these methods itself.
+ */
 @Pseudo
 @Mixin(targets = "vectorwing.farmersdelight.common.item.KnifeItem", remap = false)
 public abstract class FarmersKnifeCleaverMixin extends Item {
@@ -54,11 +57,14 @@ public abstract class FarmersKnifeCleaverMixin extends Item {
 
     @Override
     public ItemStack getCraftingRemainingItem(ItemStack stack) {
-        return KnifeCleaver.throwsKnife(stack) ? KnifeCleaver.afterCrafting(stack) : super.getCraftingRemainingItem(stack);
+        return KnifeCleaver.throwsKnife(stack)
+                ? KnifeCleaver.afterCrafting(stack)
+                : super.getCraftingRemainingItem(stack);
     }
 
     @Inject(method = "supportsEnchantment", at = @At("HEAD"), cancellable = true, remap = false)
-    private void mintmachine$loyalty(ItemStack stack, Holder<Enchantment> enchantment, CallbackInfoReturnable<Boolean> cir) {
+    private void mintmachine$loyalty(
+            ItemStack stack, Holder<Enchantment> enchantment, CallbackInfoReturnable<Boolean> cir) {
         if (KnifeCleaver.isLoyalty(enchantment) && KnifeCleaver.throwsKnife(stack)) {
             cir.setReturnValue(true);
         }

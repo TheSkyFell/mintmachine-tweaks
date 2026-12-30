@@ -23,7 +23,12 @@ import net.neoforged.neoforge.common.CommonHooks;
  */
 public class SovereignCraftingRecipe extends ShapedRecipe {
     public SovereignCraftingRecipe(ShapedRecipe shaped) {
-        super(shaped.getGroup(), shaped.category(), shaped.pattern, shaped.getResultItem(null), shaped.showNotification());
+        super(
+                shaped.getGroup(),
+                shaped.category(),
+                shaped.pattern,
+                shaped.getResultItem(null),
+                shaped.showNotification());
     }
 
     @Override

@@ -8,7 +8,10 @@ import net.p3pp3rf1y.sophisticatedstorage.item.ChestBlockItem;
 import net.p3pp3rf1y.sophisticatedstorage.item.StorageBlockItem;
 import net.p3pp3rf1y.sophisticatedstorage.item.WoodStorageBlockItem;
 
-/** Chest and barrel items. A stack that names neither a wood nor colours (from a command, say) gets a wood, so that it has a picture. */
+/**
+ * Chest and barrel items. A stack that names neither a wood nor colours (from a command, say) gets a wood, so that it
+ * has a picture.
+ */
 final class WoodenItems {
     static final WoodType FALLBACK_WOOD = WoodType.OAK;
 

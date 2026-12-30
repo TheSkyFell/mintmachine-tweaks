@@ -62,19 +62,31 @@ public final class StorageClient {
             return null;
         }
         String side = type == ChestType.SINGLE ? "" : type.getSerializedName() + "_";
-        return new Material(Sheets.CHEST_SHEET, ResourceLocation.fromNamespaceAndPath(PackTweaks.MOD_ID, "entity/chest/" + side + metal + "_tier"));
+        return new Material(
+                Sheets.CHEST_SHEET,
+                ResourceLocation.fromNamespaceAndPath(PackTweaks.MOD_ID, "entity/chest/" + side + metal + "_tier"));
     }
 
     /** The trim of one of our shulker boxes, or null for any other block. */
     public static Material shulkerBoxTrim(Block block) {
         String metal = StorageContent.metalOf(block, "shulker_box");
-        return metal == null ? null : new Material(Sheets.SHULKER_SHEET, ResourceLocation.fromNamespaceAndPath(PackTweaks.MOD_ID, "entity/shulker_box/" + metal + "_tier"));
+        return metal == null
+                ? null
+                : new Material(
+                        Sheets.SHULKER_SHEET,
+                        ResourceLocation.fromNamespaceAndPath(
+                                PackTweaks.MOD_ID, "entity/shulker_box/" + metal + "_tier"));
     }
 
     public static boolean isOurs(StorageContainerMenuBase<?> menu) {
         var level = Minecraft.getInstance().level;
-        if (level != null && menu.getBlockPosition().filter(pos ->
-                BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).getNamespace().equals(PackTweaks.MOD_ID)).isPresent()) {
+        if (level != null
+                && menu.getBlockPosition()
+                        .filter(pos -> BuiltInRegistries.BLOCK
+                                .getKey(level.getBlockState(pos).getBlock())
+                                .getNamespace()
+                                .equals(PackTweaks.MOD_ID))
+                        .isPresent()) {
             return true;
         }
         ItemStack stack = menu.getStorageWrapper().getWrappedStorageStack();
@@ -101,7 +113,8 @@ public final class StorageClient {
         public BlockEntityWithoutLevelRenderer getCustomRenderer() {
             if (renderer == null) {
                 Minecraft minecraft = Minecraft.getInstance();
-                renderer = new BackpackItemStackRenderer(minecraft.getBlockEntityRenderDispatcher(), minecraft.getEntityModels());
+                renderer = new BackpackItemStackRenderer(
+                        minecraft.getBlockEntityRenderDispatcher(), minecraft.getEntityModels());
             }
             return renderer;
         }
@@ -113,7 +126,10 @@ public final class StorageClient {
         paintAs(event, ModBlocks.NETHERITE_BARREL.get(), StorageContent.blocks(Storage::barrel));
         paintAs(event, ModBlocks.LIMITED_NETHERITE_BARREL_1.get(), StorageContent.limitedBarrels());
         paintAs(event, ModBlocks.NETHERITE_SHULKER_BOX.get(), StorageContent.shulkerBoxes());
-        paintAs(event, net.p3pp3rf1y.sophisticatedbackpacks.init.ModBlocks.NETHERITE_BACKPACK.get(), StorageContent.blocks(Storage::backpack));
+        paintAs(
+                event,
+                net.p3pp3rf1y.sophisticatedbackpacks.init.ModBlocks.NETHERITE_BACKPACK.get(),
+                StorageContent.blocks(Storage::backpack));
     }
 
     private static void paintAs(RegisterColorHandlersEvent.Block event, Block example, Block[] blocks) {
@@ -125,7 +141,10 @@ public final class StorageClient {
     private static void itemColors(RegisterColorHandlersEvent.Item event) {
         event.register(StorageClient::barrelColor, StorageContent.items(Storage::barrelItem));
         event.register(StorageClient::barrelColor, StorageContent.limitedBarrelItems());
-        event.register((stack, tint) -> tint == 0 ? BackpackItem.getMainColor(stack) : tint == 1 ? BackpackItem.getAccentColor(stack) : -1,
+        event.register(
+                (stack, tint) -> tint == 0
+                        ? BackpackItem.getMainColor(stack)
+                        : tint == 1 ? BackpackItem.getAccentColor(stack) : -1,
                 StorageContent.items(Storage::backpackItem));
     }
 
@@ -134,21 +153,33 @@ public final class StorageClient {
             return -1;
         }
         boolean main = tint == BARREL_MAIN;
-        Optional<Integer> paint = main ? StorageBlockItem.getMainColorFromComponentHolder(stack) : StorageBlockItem.getAccentColorFromComponentHolder(stack);
+        Optional<Integer> paint = main
+                ? StorageBlockItem.getMainColorFromComponentHolder(stack)
+                : StorageBlockItem.getAccentColorFromComponentHolder(stack);
         if (paint.isPresent()) {
             return paint.get();
         }
         // Woods of other mods have no barrel picture of their own: a plain one is tinted
-        return WoodStorageBlockItem.getWoodType(stack).filter(GenericWoodStorageHelper::isGenericWood)
-                .map(wood -> main ? GenericWoodStorageTintCache.getMainColor(wood) : GenericWoodStorageTintCache.getAccentColor(wood)).orElse(-1);
+        return WoodStorageBlockItem.getWoodType(stack)
+                .filter(GenericWoodStorageHelper::isGenericWood)
+                .map(wood -> main
+                        ? GenericWoodStorageTintCache.getMainColor(wood)
+                        : GenericWoodStorageTintCache.getAccentColor(wood))
+                .orElse(-1);
     }
 
     /** A tank item is drawn by code, to show its fluid; the model only lends its angles. */
     @SuppressWarnings("deprecation")
     private static void tankItemModels(ModelEvent.ModifyBakingResult event) {
         for (Item tank : StorageContent.items(Storage::tankItem)) {
-            event.getModels().computeIfPresent(ModelResourceLocation.inventory(BuiltInRegistries.ITEM.getKey(tank)), (location, model) ->
-                    new BuiltInModel(model.getTransforms(), model.getOverrides(), model.getParticleIcon(ModelData.EMPTY), model.usesBlockLight()));
+            event.getModels()
+                    .computeIfPresent(
+                            ModelResourceLocation.inventory(BuiltInRegistries.ITEM.getKey(tank)),
+                            (location, model) -> new BuiltInModel(
+                                    model.getTransforms(),
+                                    model.getOverrides(),
+                                    model.getParticleIcon(ModelData.EMPTY),
+                                    model.usesBlockLight()));
         }
     }
 }

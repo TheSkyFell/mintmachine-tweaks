@@ -16,7 +16,8 @@ import java.util.function.Consumer;
 @Mixin(targets = "net.silentchaos512.gear.util.GearHelper", remap = false)
 abstract class GearManaWearMixin {
     @ModifyVariable(method = "damageItem", at = @At("HEAD"), argsOnly = true, ordinal = 0, remap = false)
-    private static int mintmachine$manaFirst(int amount, ItemStack stack, int sameAmount, LivingEntity holder, Consumer<?> onBroken) {
+    private static int mintmachine$manaFirst(
+            int amount, ItemStack stack, int sameAmount, LivingEntity holder, Consumer<?> onBroken) {
         return ManaWear.pay(stack, amount, holder);
     }
 }

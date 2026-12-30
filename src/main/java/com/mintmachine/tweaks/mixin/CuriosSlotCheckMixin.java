@@ -18,14 +18,16 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Accessories' Curios layer tells Curios mods that every item fits every slot. Quark's Totem of Holding trusts that when
- * it puts worn items back on after a death, so rings ended up in the focus slot and tools in the backpack slot. The
- * layer now answers with Accessories' own rule for the slot, and turns down items that don't fit, as Curios does.
- * Accessories' cosmetic armour slots ({@code accessories:chest} and so on), which Curios doesn't have, take nothing from
- * Curios mods: an elytra put back there wouldn't fly.
+ * Accessories' Curios layer tells Curios mods that every item fits every slot. Quark's Totem of Holding trusts that
+ * when it puts worn items back on after a death, so rings ended up in the focus slot and tools in the backpack slot.
+ * The layer now answers with Accessories' own rule for the slot, and turns down items that don't fit, as Curios does.
+ * Accessories' cosmetic armour slots ({@code accessories:chest} and so on), which Curios doesn't have, take nothing
+ * from Curios mods: an elytra put back there wouldn't fly.
  */
 @Pseudo
-@Mixin(targets = "io.wispforest.accessories_compat.curios.wrapper.AccessoriesBasedStackHandler$HandlerImpl", remap = false)
+@Mixin(
+        targets = "io.wispforest.accessories_compat.curios.wrapper.AccessoriesBasedStackHandler$HandlerImpl",
+        remap = false)
 abstract class CuriosSlotCheckMixin {
     @Shadow
     @Final

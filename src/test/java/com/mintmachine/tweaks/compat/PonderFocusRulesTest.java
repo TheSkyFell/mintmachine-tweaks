@@ -11,8 +11,10 @@ import org.junit.jupiter.api.Test;
 class PonderFocusRulesTest {
     @Test
     void gunsAndRoundsAskForTheirOwnLesson() {
-        assertEquals("firearms_gun_create_armorer_pistol_revolver_torque",
-                PonderFocusRules.wanted("tacz:modern_kinetic_gun", Map.of("GunId", "create_armorer:pistol_revolver_torque")::get));
+        assertEquals(
+                "firearms_gun_create_armorer_pistol_revolver_torque",
+                PonderFocusRules.wanted(
+                        "tacz:modern_kinetic_gun", Map.of("GunId", "create_armorer:pistol_revolver_torque")::get));
         assertEquals("firearms_ammo_create_armorer_40mmhe",
                 PonderFocusRules.wanted("tacz:ammo", Map.of("AmmoId", "create_armorer:40mmhe", "Other", "x")::get));
     }

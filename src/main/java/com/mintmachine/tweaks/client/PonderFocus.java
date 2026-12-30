@@ -83,7 +83,9 @@ public final class PonderFocus {
             startWithValue.invoke(lerp, (double) i);
         } catch (ReflectiveOperationException | RuntimeException e) {
             broken = true;
-            LOGGER.warn("[Pack Tweaks] Couldn't open Ponder on the hovered item's own lesson; it opens on the first one", e);
+            LOGGER.warn(
+                    "[Pack Tweaks] Couldn't open Ponder on the hovered item's own lesson; it opens on the first one",
+                    e);
         }
     }
 

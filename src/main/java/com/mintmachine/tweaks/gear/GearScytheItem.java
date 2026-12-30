@@ -26,20 +26,25 @@ import net.silentchaos512.gear.item.gear.GearSwordItem;
 import net.silentchaos512.gear.util.GearHelper;
 
 /**
- * A scythe built from parts. Using it on crops harvests and replants every ripe one around, further with a better metal.
- * As a weapon it is slow and wide; Better Combat gives it the sweep.
+ * A scythe built from parts. Using it on crops harvests and replants every ripe one around, further with a better
+ * metal. As a weapon it is slow and wide; Better Combat gives it the sweep.
  */
 public class GearScytheItem extends GearSwordItem {
     public GearScytheItem(Supplier<GearType> gearType) {
         super(gearType);
     }
 
-    /** Ahead of Quark's Simple Harvest, which would take the one crop clicked on, and after the claims have had their say. */
+    /**
+     * Ahead of Quark's Simple Harvest, which would take the one crop clicked on, and after the claims have had their
+     * say.
+     */
     static void register() {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, PlayerInteractEvent.RightClickBlock.class, event -> {
-            if (event.getItemStack().getItem() instanceof GearScytheItem scythe && !event.getEntity().isSecondaryUseActive()
+            if (event.getItemStack().getItem() instanceof GearScytheItem scythe
+                    && !event.getEntity().isSecondaryUseActive()
                     && isCrop(event.getLevel().getBlockState(event.getPos()))) {
-                InteractionResult result = scythe.useOn(new UseOnContext(event.getEntity(), event.getHand(), event.getHitVec()));
+                InteractionResult result =
+                        scythe.useOn(new UseOnContext(event.getEntity(), event.getHand(), event.getHitVec()));
                 if (result.consumesAction()) {
                     event.setCancellationResult(result);
                     event.setCanceled(true);
@@ -65,7 +70,8 @@ public class GearScytheItem extends GearSwordItem {
         }
         int reach = GearRules.scytheReach(GearTiers.of(scythe));
         if (!(context.getLevel() instanceof ServerLevel level)) {
-            for (BlockPos pos : BlockPos.betweenClosed(center.offset(-reach, 0, -reach), center.offset(reach, 0, reach))) {
+            for (BlockPos pos :
+                    BlockPos.betweenClosed(center.offset(-reach, 0, -reach), center.offset(reach, 0, reach))) {
                 if (young(context.getLevel().getBlockState(pos)) != null) {
                     return InteractionResult.SUCCESS;
                 }
@@ -74,7 +80,9 @@ public class GearScytheItem extends GearSwordItem {
         }
         int crops = 0;
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-reach, 0, -reach), center.offset(reach, 0, reach))) {
-            if (level.hasChunkAt(pos) && level.mayInteract(player, pos) && harvest(level, pos.immutable(), player, scythe)) {
+            if (level.hasChunkAt(pos)
+                    && level.mayInteract(player, pos)
+                    && harvest(level, pos.immutable(), player, scythe)) {
                 crops++;
             }
         }
@@ -96,7 +104,8 @@ public class GearScytheItem extends GearSwordItem {
         if (state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state)) {
             return crop.getStateForAge(0);
         }
-        if (state.getBlock() instanceof NetherWartBlock && state.getValue(NetherWartBlock.AGE) == NetherWartBlock.MAX_AGE) {
+        if (state.getBlock() instanceof NetherWartBlock
+                && state.getValue(NetherWartBlock.AGE) == NetherWartBlock.MAX_AGE) {
             return state.setValue(NetherWartBlock.AGE, 0);
         }
         return null;
@@ -105,7 +114,10 @@ public class GearScytheItem extends GearSwordItem {
     private static boolean harvest(ServerLevel level, BlockPos pos, Player player, ItemStack scythe) {
         BlockState state = level.getBlockState(pos);
         BlockState young = young(state);
-        if (young == null || NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, player)).isCanceled()) {
+        if (young == null
+                || NeoForge.EVENT_BUS
+                        .post(new BlockEvent.BreakEvent(level, pos, state, player))
+                        .isCanceled()) {
             return false; // somebody else's claim, for one
         }
         Item seed = state.getBlock().getCloneItemStack(level, pos, state).getItem();

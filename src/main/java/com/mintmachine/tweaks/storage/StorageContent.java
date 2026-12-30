@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -34,15 +35,20 @@ import net.p3pp3rf1y.sophisticatedstorage.block.TankTier;
 import net.p3pp3rf1y.sophisticatedstorage.item.ShulkerBoxItem;
 import net.p3pp3rf1y.sophisticatedstorage.item.TankBlockItem;
 
-/** Everything the pack's storage registers: a {@link Storage} for each metal, {@link Boxes} for each metal and Botania's too, and the items that upgrade placed storage. */
+/**
+ * Everything the pack's storage registers: a {@link Storage} for each metal, {@link Boxes} for each metal and Botania's
+ * too, and the items that upgrade placed storage.
+ */
 public final class StorageContent {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(PackTweaks.MOD_ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PackTweaks.MOD_ID);
-    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, PackTweaks.MOD_ID);
+    private static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, PackTweaks.MOD_ID);
 
     private static final Map<StorageMetal, Storage> STORAGE = new EnumMap<>(StorageMetal.class);
     private static final Map<StorageMetal, Boxes> BOXES = new EnumMap<>(StorageMetal.class);
-    private static final Map<StorageMetal, DeferredItem<StorageUpgradeItem>> UPGRADES = new EnumMap<>(StorageMetal.class);
+    private static final Map<StorageMetal, DeferredItem<StorageUpgradeItem>> UPGRADES =
+            new EnumMap<>(StorageMetal.class);
 
     /** The blocks and items of one metal. The stack upgrade is null for a metal that has none. */
     public record Storage(
@@ -57,33 +63,36 @@ public final class StorageContent {
             List<DeferredBlock<LimitedBarrelBlock>> limitedBarrels, List<DeferredItem<BlockItem>> limitedBarrelItems,
             DeferredBlock<ShulkerBoxBlock> shulkerBox, DeferredItem<ShulkerBoxItem> shulkerBoxItem) {}
 
-    private static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("storage", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.mintmachine_tweaks.storage"))
-            .icon(() -> STORAGE.get(StorageMetal.NOCTITE).stackUpgrade().toStack())
-            .displayItems((parameters, output) -> {
-                BOXES.forEach((metal, boxes) -> {
-                    if (!metal.isObtainable()) {
-                        return;
-                    }
-                    Storage storage = STORAGE.get(metal);
-                    if (storage != null) {
-                        storage.chest().get().addCreativeTabItems(output::accept);
-                        storage.barrel().get().addCreativeTabItems(output::accept);
-                    }
-                    boxes.limitedBarrels().forEach(barrel -> barrel.get().addCreativeTabItems(output::accept));
-                    boxes.shulkerBox().get().addCreativeTabItems(output::accept);
-                    if (storage != null) {
-                        output.accept(storage.tank());
-                        storage.backpackItem().get().addCreativeTabItems(output::accept);
-                        if (storage.stackUpgrade() != null) {
-                            output.accept(storage.stackUpgrade());
-                        }
-                    }
-                    if (UPGRADES.containsKey(metal)) {
-                        output.accept(UPGRADES.get(metal));
-                    }
-                });
-            }).build());
+    private static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB =
+            TABS.register("storage", () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.mintmachine_tweaks.storage"))
+                    .icon(() -> STORAGE.get(StorageMetal.NOCTITE).stackUpgrade().toStack())
+                    .displayItems((parameters, output) -> {
+                        BOXES.forEach((metal, boxes) -> {
+                            if (!metal.isObtainable()) {
+                                return;
+                            }
+                            Storage storage = STORAGE.get(metal);
+                            if (storage != null) {
+                                storage.chest().get().addCreativeTabItems(output::accept);
+                                storage.barrel().get().addCreativeTabItems(output::accept);
+                            }
+                            boxes.limitedBarrels()
+                                    .forEach(barrel -> barrel.get().addCreativeTabItems(output::accept));
+                            boxes.shulkerBox().get().addCreativeTabItems(output::accept);
+                            if (storage != null) {
+                                output.accept(storage.tank());
+                                storage.backpackItem().get().addCreativeTabItems(output::accept);
+                                if (storage.stackUpgrade() != null) {
+                                    output.accept(storage.stackUpgrade());
+                                }
+                            }
+                            if (UPGRADES.containsKey(metal)) {
+                                output.accept(UPGRADES.get(metal));
+                            }
+                        });
+                    })
+                    .build());
 
     private StorageContent() {}
 
@@ -95,9 +104,12 @@ public final class StorageContent {
             }
             BOXES.put(metal, boxes(metal));
         }
-        // Botania's other two items also work on our half of its steps (BotaniaUpgradeItems). Its own one for Elementium
-        // only takes Manasteel, a step the pack leaves out; Manasteel storage that players already have can still go on
-        UPGRADES.put(StorageMetal.ELEMENTIUM, upgrade(StorageMetal.ELEMENTIUM, StorageFamily.NETHERITE, StorageFamily.MANASTEEL));
+        // Botania's other two items also work on our half of its steps (BotaniaUpgradeItems). Its own one for
+        // Elementium only takes Manasteel, a step the pack leaves out; Manasteel storage that players already have can
+        // still go on
+        UPGRADES.put(
+                StorageMetal.ELEMENTIUM,
+                upgrade(StorageMetal.ELEMENTIUM, StorageFamily.NETHERITE, StorageFamily.MANASTEEL));
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         TABS.register(modBus);
@@ -105,19 +117,42 @@ public final class StorageContent {
 
     private static Storage storage(StorageMetal metal) {
         String id = metal.id();
-        DeferredBlock<ChestBlock> chest = BLOCKS.register(id + "_chest", () -> new ChestBlock(
-                () -> StorageSettings.chestSlots(metal), () -> StorageSettings.chestUpgrades(metal), StorageMetal.BLAST_RESISTANCE));
-        DeferredBlock<BarrelBlock> barrel = BLOCKS.register(id + "_barrel", () -> new BarrelBlock(
-                () -> StorageSettings.chestSlots(metal), () -> StorageSettings.chestUpgrades(metal), StorageMetal.BLAST_RESISTANCE));
-        DeferredBlock<TankBlock> tank = BLOCKS.register(id + "_tank", () -> new TankBlock(TankTier.valueOf(metal.name())));
-        DeferredBlock<BackpackBlock> backpack = BLOCKS.register(id + "_backpack", () -> new BackpackBlock(StorageMetal.BLAST_RESISTANCE));
+        DeferredBlock<ChestBlock> chest = BLOCKS.register(
+                id + "_chest",
+                () -> new ChestBlock(
+                        () -> StorageSettings.chestSlots(metal),
+                        () -> StorageSettings.chestUpgrades(metal),
+                        StorageMetal.BLAST_RESISTANCE));
+        DeferredBlock<BarrelBlock> barrel = BLOCKS.register(
+                id + "_barrel",
+                () -> new BarrelBlock(
+                        () -> StorageSettings.chestSlots(metal),
+                        () -> StorageSettings.chestUpgrades(metal),
+                        StorageMetal.BLAST_RESISTANCE));
+        DeferredBlock<TankBlock> tank =
+                BLOCKS.register(id + "_tank", () -> new TankBlock(TankTier.valueOf(metal.name())));
+        DeferredBlock<BackpackBlock> backpack =
+                BLOCKS.register(id + "_backpack", () -> new BackpackBlock(StorageMetal.BLAST_RESISTANCE));
         return new Storage(
-                chest, ITEMS.register(id + "_chest", () -> new WoodenItems.Chest(chest.get(), fireproof())),
-                barrel, ITEMS.register(id + "_barrel", () -> new WoodenItems.Barrel(barrel.get(), fireproof())),
-                tank, ITEMS.register(id + "_tank", () -> new TankBlockItem(tank.get(), fireproof())),
-                backpack, ITEMS.register(id + "_backpack", () -> new BackpackItem(
-                        () -> StorageSettings.backpackSlots(metal), () -> StorageSettings.backpackUpgrades(metal), backpack, Item.Properties::fireResistant)),
-                metal.hasStackUpgrade() ? ITEMS.register(id + "_stack_upgrade", () -> new StackUpgradeItem(metal.step.stackMultiplier, NoLimit.INSTANCE)) : null);
+                chest,
+                ITEMS.register(id + "_chest", () -> new WoodenItems.Chest(chest.get(), fireproof())),
+                barrel,
+                ITEMS.register(id + "_barrel", () -> new WoodenItems.Barrel(barrel.get(), fireproof())),
+                tank,
+                ITEMS.register(id + "_tank", () -> new TankBlockItem(tank.get(), fireproof())),
+                backpack,
+                ITEMS.register(
+                        id + "_backpack",
+                        () -> new BackpackItem(
+                                () -> StorageSettings.backpackSlots(metal),
+                                () -> StorageSettings.backpackUpgrades(metal),
+                                backpack,
+                                Item.Properties::fireResistant)),
+                metal.hasStackUpgrade()
+                        ? ITEMS.register(
+                                id + "_stack_upgrade",
+                                () -> new StackUpgradeItem(metal.step.stackMultiplier, NoLimit.INSTANCE))
+                        : null);
     }
 
     private static Boxes boxes(StorageMetal metal) {
@@ -126,15 +161,29 @@ public final class StorageContent {
         for (int kinds = 1; kinds <= metal.step.limitedStacks.length; kinds++) {
             int slots = kinds;
             String id = "limited_" + metal.id() + "_barrel_" + slots;
-            DeferredBlock<LimitedBarrelBlock> barrel = BLOCKS.register(id, () -> new LimitedBarrelBlock(slots,
-                    () -> StorageSettings.limitedBarrelStacks(metal, slots), () -> StorageSettings.limitedBarrelUpgrades(metal), StorageMetal.BLAST_RESISTANCE));
+            DeferredBlock<LimitedBarrelBlock> barrel = BLOCKS.register(
+                    id,
+                    () -> new LimitedBarrelBlock(
+                            slots,
+                            () -> StorageSettings.limitedBarrelStacks(metal, slots),
+                            () -> StorageSettings.limitedBarrelUpgrades(metal),
+                            StorageMetal.BLAST_RESISTANCE));
             barrels.add(barrel);
             barrelItems.add(ITEMS.register(id, () -> new WoodenItems.Barrel(barrel.get(), fireproof())));
         }
         String id = metal.id() + "_shulker_box";
-        DeferredBlock<ShulkerBoxBlock> box = BLOCKS.register(id, () -> new ShulkerBoxBlock(
-                () -> StorageSettings.chestSlots(metal), () -> StorageSettings.chestUpgrades(metal), StorageMetal.BLAST_RESISTANCE));
-        return new Boxes(barrels, barrelItems, box, ITEMS.register(id, () -> new ShulkerBoxItem(box.get(), fireproof().stacksTo(1))));
+        DeferredBlock<ShulkerBoxBlock> box = BLOCKS.register(
+                id,
+                () -> new ShulkerBoxBlock(
+                        () -> StorageSettings.chestSlots(metal),
+                        () -> StorageSettings.chestUpgrades(metal),
+                        StorageMetal.BLAST_RESISTANCE));
+        return new Boxes(
+                barrels,
+                barrelItems,
+                box,
+                ITEMS.register(
+                        id, () -> new ShulkerBoxItem(box.get(), fireproof().stacksTo(1))));
     }
 
     private static DeferredItem<StorageUpgradeItem> upgrade(StorageMetal to, StorageFamily... from) {
@@ -155,11 +204,17 @@ public final class StorageContent {
     }
 
     public static LimitedBarrelBlock[] limitedBarrels() {
-        return BOXES.values().stream().flatMap(boxes -> boxes.limitedBarrels().stream()).map(Supplier::get).toArray(LimitedBarrelBlock[]::new);
+        return BOXES.values().stream()
+                .flatMap(boxes -> boxes.limitedBarrels().stream())
+                .map(Supplier::get)
+                .toArray(LimitedBarrelBlock[]::new);
     }
 
     public static Item[] limitedBarrelItems() {
-        return BOXES.values().stream().flatMap(boxes -> boxes.limitedBarrelItems().stream()).map(Supplier::get).toArray(Item[]::new);
+        return BOXES.values().stream()
+                .flatMap(boxes -> boxes.limitedBarrelItems().stream())
+                .map(Supplier::get)
+                .toArray(Item[]::new);
     }
 
     public static Block[] shulkerBoxes() {
@@ -175,7 +230,7 @@ public final class StorageContent {
     }
 
     @SafeVarargs
-    public static Block[] blocks(java.util.function.Function<Storage, ? extends Supplier<? extends Block>>... parts) {
+    public static Block[] blocks(Function<Storage, ? extends Supplier<? extends Block>>... parts) {
         List<Block> blocks = new ArrayList<>();
         for (Storage storage : STORAGE.values()) {
             for (var part : parts) {
@@ -186,7 +241,7 @@ public final class StorageContent {
     }
 
     @SafeVarargs
-    public static Item[] items(java.util.function.Function<Storage, ? extends Supplier<? extends Item>>... parts) {
+    public static Item[] items(Function<Storage, ? extends Supplier<? extends Item>>... parts) {
         List<Item> items = new ArrayList<>();
         for (Storage storage : STORAGE.values()) {
             for (var part : parts) {

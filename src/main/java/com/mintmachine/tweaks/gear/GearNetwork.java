@@ -12,15 +12,20 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-/** Tells the server that a player swung a blade or pressed Cataclysm's helmet or boots key. The server decides what happens. */
+/**
+ * Tells the server that a player swung a blade or pressed Cataclysm's helmet or boots key. The server decides what
+ * happens.
+ */
 public final class GearNetwork {
     public static final int SWING = 0;
     public static final int HELMET = 1;
     public static final int BOOTS = 2;
 
     public record Act(int what) implements CustomPacketPayload {
-        public static final Type<Act> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(PackTweaks.MOD_ID, "gear_act"));
-        static final StreamCodec<ByteBuf, Act> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Act::what, Act::new);
+        public static final Type<Act> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(PackTweaks.MOD_ID, "gear_act"));
+        static final StreamCodec<ByteBuf, Act> CODEC =
+                StreamCodec.composite(ByteBufCodecs.VAR_INT, Act::what, Act::new);
 
         @Override
         public Type<Act> type() {

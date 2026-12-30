@@ -21,8 +21,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "velrondevs.botania.common.item.equipment.bauble.InvisibilityCloakItem", remap = false)
 abstract class BotaniaInvisibilityCloakMixin {
-    @ModifyConstant(method = "onWornTick(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)V",
-            constant = @Constant(intValue = Integer.MAX_VALUE), require = 0)
+    @ModifyConstant(
+            method = "onWornTick(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)V",
+            constant = @Constant(intValue = Integer.MAX_VALUE),
+            require = 0)
     private int mintmachine_tweaks$infiniteDuration(int duration) {
         return MobEffectInstance.INFINITE_DURATION;
     }

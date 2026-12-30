@@ -21,16 +21,22 @@ final class ArenaCommand {
     }
 
     static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("bosstimer").requires(s -> s.hasPermission(2))
+        dispatcher.register(Commands.literal("bosstimer")
+                .requires(s -> s.hasPermission(2))
                 .then(Commands.literal("list").executes(c -> list(c.getSource())))
                 .then(Commands.literal("ready").executes(c -> set(c.getSource(), 0L)))
-                .then(Commands.literal("set").then(Commands.argument("hours", DoubleArgumentType.doubleArg(0.0, 10000.0))
-                        .executes(c -> set(c.getSource(), Math.round(DoubleArgumentType.getDouble(c, "hours") * 72000.0))))));
+                .then(Commands.literal("set")
+                        .then(Commands.argument("hours", DoubleArgumentType.doubleArg(0.0, 10000.0))
+                                .executes(c -> set(
+                                        c.getSource(),
+                                        Math.round(DoubleArgumentType.getDouble(c, "hours") * 72000.0))))));
     }
 
     private static int list(CommandSourceStack source) {
         long now = BossArenas.now(source.getLevel());
-        List<Arena> waiting = BossArenas.all(source.getServer()).stream().filter(a -> a.state == State.WAITING).toList();
+        List<Arena> waiting = BossArenas.all(source.getServer()).stream()
+                .filter(a -> a.state == State.WAITING)
+                .toList();
         if (waiting.isEmpty()) {
             source.sendSuccess(() -> Component.translatable("message.mintmachine_tweaks.boss_arena.none"), false);
         }
@@ -46,8 +52,10 @@ final class ArenaCommand {
         BlockPos pos = BlockPos.containing(source.getPosition());
         Arena best = null;
         for (Arena a : BossArenas.all(source.getServer())) {
-            if (a.state == State.WAITING && a.dimension.equals(source.getLevel().dimension().location())
-                    && a.home.distSqr(pos) <= 256.0 * 256.0 && (best == null || a.home.distSqr(pos) < best.home.distSqr(pos))) {
+            if (a.state == State.WAITING
+                    && a.dimension.equals(source.getLevel().dimension().location())
+                    && a.home.distSqr(pos) <= 256.0 * 256.0
+                    && (best == null || a.home.distSqr(pos) < best.home.distSqr(pos))) {
                 best = a;
             }
         }

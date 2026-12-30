@@ -6,11 +6,11 @@ import java.util.function.Function;
 
 /**
  * Which Ponder lesson to open first for an item whose kind lives in its data rather than its id. Every TaCZ gun is one
- * item ({@code tacz:modern_kinetic_gun}) and every round another ({@code tacz:ammo}), so Ponder lists all of their lessons
- * together and starts at the first. A lesson whose id path is a rule's prefix followed by {@link #key} of the item's
- * {@code GunId} or {@code AmmoId} is opened instead (the pack's {@code kubejs/client_scripts/firearms_ponder.js} names
- * them that way, e.g. {@code firearms_gun_create_armorer_pistol_revolver_torque}). Pure, so it can be unit tested;
- * {@code client.PonderFocus} applies it to Ponder's screen.
+ * item ({@code tacz:modern_kinetic_gun}) and every round another ({@code tacz:ammo}), so Ponder lists all of their
+ * lessons together and starts at the first. A lesson whose id path is a rule's prefix followed by {@link #key} of the
+ * item's {@code GunId} or {@code AmmoId} is opened instead (the pack's {@code kubejs/client_scripts/firearms_ponder.js}
+ * names them that way, e.g. {@code firearms_gun_create_armorer_pistol_revolver_torque}). Pure, so it can be unit
+ * tested; {@code client.PonderFocus} applies it to Ponder's screen.
  */
 public final class PonderFocusRules {
     /** An item, the custom data field that says which one it is, and the lesson id prefix. */

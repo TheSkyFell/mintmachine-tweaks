@@ -73,11 +73,13 @@ public final class FirearmsSettings {
     /** The file's JSON: an explanation, then each switch. */
     public static synchronized JsonObject write() {
         JsonObject out = new JsonObject();
-        out.addProperty("_about", "Create: Mint & Machine - Pack Tweaks, firearms. Change these with the /firearms command"
-                + " (operators): /firearms blastingprotocol on|off. blasting_protocol: whether the Salamander's Blasting"
-                + " Protocol refit can be made (it only does something while /firearms blockbreaking is on)."
-                + " jei_hide_uncraftable: whether JEI leaves out TaCZ guns, rounds and attachments that no recipe makes"
-                + " (each player's own file; change it here and restart).");
+        out.addProperty(
+                "_about",
+                "Create: Mint & Machine - Pack Tweaks, firearms. Change these with the /firearms command (operators):"
+                    + " /firearms blastingprotocol on|off. blasting_protocol: whether the Salamander's Blasting"
+                    + " Protocol refit can be made (it only does something while /firearms blockbreaking is on)."
+                    + " jei_hide_uncraftable: whether JEI leaves out TaCZ guns, rounds and attachments that no recipe"
+                    + " makes (each player's own file; change it here and restart).");
         VALUES.forEach(out::addProperty);
         return out;
     }

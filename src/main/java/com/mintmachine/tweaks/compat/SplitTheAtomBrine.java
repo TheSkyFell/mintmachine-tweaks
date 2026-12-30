@@ -47,10 +47,13 @@ public final class SplitTheAtomBrine {
     public static void register(IEventBus modBus) {
         modBus.addListener((FMLCommonSetupEvent event) -> {
             if (KEEP) {
-                PackTweaks.LOG.info("[Pack Tweaks] Split the Atom: brinelogging kept (-Dmintmachine.keepBrinelogged=true)");
+                PackTweaks.LOG.info(
+                        "[Pack Tweaks] Split the Atom: brinelogging kept (-Dmintmachine.keepBrinelogged=true)");
             } else {
-                PackTweaks.LOG.info("[Pack Tweaks] Split the Atom: left the brinelogged property out of {} waterloggable "
-                        + "block(s)", LEFT_OUT.get());
+                PackTweaks.LOG.info(
+                        "[Pack Tweaks] Split the Atom: left the brinelogged property out of {} waterloggable "
+                                + "block(s)",
+                        LEFT_OUT.get());
             }
         });
     }

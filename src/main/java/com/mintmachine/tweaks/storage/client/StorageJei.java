@@ -24,7 +24,10 @@ public class StorageJei implements IModPlugin {
         @Override
         public Object getSubtypeData(ItemStack stack, UidContext context) {
             Optional<String> wood = WoodStorageBlockItem.getWoodType(stack).map(WoodType::name);
-            return List.of(wood, StorageBlockItem.getMainColorFromComponentHolder(stack), StorageBlockItem.getAccentColorFromComponentHolder(stack));
+            return List.of(
+                    wood,
+                    StorageBlockItem.getMainColorFromComponentHolder(stack),
+                    StorageBlockItem.getAccentColorFromComponentHolder(stack));
         }
 
         @Override

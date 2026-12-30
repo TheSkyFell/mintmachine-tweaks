@@ -26,22 +26,28 @@ import net.neoforged.neoforge.common.loot.LootModifier;
  * gear built from parts in place of the plain metal gear it no longer has:
  * <pre>
  * {"type": "mintmachine_tweaks:build_gear", "conditions": [], "items": {
- *    "minecraft:iron_sword": [ {"id": "silentgear:sword_blade", "count": 1, "components": {...}}, {"id": "minecraft:stick", "count": 1} ] }}
+ *    "minecraft:iron_sword": [ {"id": "silentgear:sword_blade", "count": 1, "components": {...}}, {"id":
+ * "minecraft:stick", "count": 1} ] }}
  * </pre>
  * The optional map "swap" gives a plain item in place of another: {"swap": {"mod:old": "mod:new"}}.
  * If the parts make nothing, the loot stays as it was (logged once for each item).
  */
 public final class BuiltGearModifier extends LootModifier implements PackLootModifier {
     public static final MapCodec<BuiltGearModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> codecStart(inst)
-            .and(Codec.unboundedMap(Codec.STRING, ItemStack.CODEC.listOf()).fieldOf("items").forGetter(m -> m.parts))
-            .and(Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("swap", Map.of()).forGetter(m -> m.swap))
+            .and(Codec.unboundedMap(Codec.STRING, ItemStack.CODEC.listOf())
+                    .fieldOf("items")
+                    .forGetter(m -> m.parts))
+            .and(Codec.unboundedMap(Codec.STRING, Codec.STRING)
+                    .optionalFieldOf("swap", Map.of())
+                    .forGetter(m -> m.swap))
             .apply(inst, BuiltGearModifier::new));
 
     private final Map<String, List<ItemStack>> parts;
     private final Map<String, String> swap;
     private final Map<String, ItemStack> built = new ConcurrentHashMap<>();
 
-    public BuiltGearModifier(LootItemCondition[] conditions, Map<String, List<ItemStack>> parts, Map<String, String> swap) {
+    public BuiltGearModifier(
+            LootItemCondition[] conditions, Map<String, List<ItemStack>> parts, Map<String, String> swap) {
         super(conditions);
         this.parts = Map.copyOf(parts);
         this.swap = Map.copyOf(swap);
@@ -56,7 +62,8 @@ public final class BuiltGearModifier extends LootModifier implements PackLootMod
             if (parts.containsKey(id)) {
                 made = built.computeIfAbsent(id, k -> craft(k, parts.get(k), context.getLevel()));
             } else if (swap.containsKey(id)) {
-                made = built.computeIfAbsent(id, k -> new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(swap.get(k)))));
+                made = built.computeIfAbsent(
+                        id, k -> new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(swap.get(k)))));
             } else {
                 continue;
             }

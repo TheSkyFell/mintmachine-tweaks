@@ -74,8 +74,10 @@ public final class TaczJeiHide implements IModPlugin {
             if (!hide.isEmpty()) {
                 ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, hide);
             }
-            PackTweaks.LOG.info("[Pack Tweaks] JEI: hid {} TaCZ entries that no recipe makes ({} recipes make TaCZ items)",
-                    hide.size(), recipes);
+            PackTweaks.LOG.info(
+                    "[Pack Tweaks] JEI: hid {} TaCZ entries that no recipe makes ({} recipes make TaCZ items)",
+                    hide.size(),
+                    recipes);
         } catch (RuntimeException e) {
             PackTweaks.LOG.warn("[Pack Tweaks] JEI: could not hide uncraftable TaCZ entries", e);
         }

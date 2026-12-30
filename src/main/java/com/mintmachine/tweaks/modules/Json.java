@@ -1,6 +1,7 @@
 package com.mintmachine.tweaks.modules;
 
 import java.util.Map;
+import java.util.TreeMap;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -89,7 +90,7 @@ final class Json {
             return sb.append(']').toString();
         }
         if (e.isJsonObject()) {
-            java.util.TreeMap<String, JsonElement> sorted = new java.util.TreeMap<>();
+            TreeMap<String, JsonElement> sorted = new TreeMap<>();
             for (Map.Entry<String, JsonElement> m : e.getAsJsonObject().entrySet()) {
                 sorted.put(m.getKey(), m.getValue());
             }

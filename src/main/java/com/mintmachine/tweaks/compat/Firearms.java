@@ -183,7 +183,8 @@ public final class Firearms {
 
     private record Result(boolean ok, String message) {}
 
-    private static LiteralArgumentBuilder<CommandSourceStack> switchNode(String name, Function<Boolean, Result> action) {
+    private static LiteralArgumentBuilder<CommandSourceStack> switchNode(
+            String name, Function<Boolean, Result> action) {
         LiteralArgumentBuilder<CommandSourceStack> node = Commands.literal(name);
         for (boolean on : new boolean[] {true, false}) {
             node.then(Commands.literal(on ? "on" : "off").executes(c -> {

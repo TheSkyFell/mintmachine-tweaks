@@ -13,7 +13,9 @@ import net.minecraft.world.entity.LivingEntity;
  * {@link #afterUnequip} once Botania's own removal has run.
  */
 public final class BotaniaCloakEffect {
-    /** Longer than any potion or beacon gives: only the cloak's own renewals (Integer.MAX_VALUE ticks) last this long. */
+    /**
+     * Longer than any potion or beacon gives: only the cloak's own renewals (Integer.MAX_VALUE ticks) last this long.
+     */
     static final int CLOAK_LENGTH = 1_000_000_000;
 
     private BotaniaCloakEffect() {}

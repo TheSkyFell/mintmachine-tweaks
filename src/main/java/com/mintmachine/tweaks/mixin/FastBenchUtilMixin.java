@@ -37,9 +37,17 @@ public abstract class FastBenchUtilMixin {
         }
     }
 
-    @WrapMethod(method = "handleShiftCraft(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/inventory/AbstractContainerMenu;Lnet/minecraft/world/inventory/Slot;Ldev/shadowsoffire/fastbench/util/CraftingInventoryExt;Lnet/minecraft/world/inventory/ResultContainer;Ldev/shadowsoffire/fastbench/util/FastBenchUtil$OutputMover;)Lnet/minecraft/world/item/ItemStack;", require = 0)
-    private static ItemStack mintmachine_tweaks$shiftCraftAsPlayer(Player player, AbstractContainerMenu container,
-            Slot resultSlot, CraftingInventoryExt craftMatrix, ResultContainer craftResult, FastBenchUtil.OutputMover mover,
+    @WrapMethod(
+            method =
+                    "handleShiftCraft(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/inventory/AbstractContainerMenu;Lnet/minecraft/world/inventory/Slot;Ldev/shadowsoffire/fastbench/util/CraftingInventoryExt;Lnet/minecraft/world/inventory/ResultContainer;Ldev/shadowsoffire/fastbench/util/FastBenchUtil$OutputMover;)Lnet/minecraft/world/item/ItemStack;",
+            require = 0)
+    private static ItemStack mintmachine_tweaks$shiftCraftAsPlayer(
+            Player player,
+            AbstractContainerMenu container,
+            Slot resultSlot,
+            CraftingInventoryExt craftMatrix,
+            ResultContainer craftResult,
+            FastBenchUtil.OutputMover mover,
             Operation<ItemStack> original) {
         Player before = CommonHooks.getCraftingPlayer();
         CommonHooks.setCraftingPlayer(player);

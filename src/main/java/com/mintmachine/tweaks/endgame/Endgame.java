@@ -1,5 +1,7 @@
 package com.mintmachine.tweaks.endgame;
 
+import com.mintmachine.tweaks.endgame.client.EndgameClient;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -18,7 +20,7 @@ public final class Endgame {
         EndgameContent.register(modBus);
         Mastery.register(NeoForge.EVENT_BUS);
         if (client) {
-            com.mintmachine.tweaks.endgame.client.EndgameClient.register(modBus, NeoForge.EVENT_BUS);
+            EndgameClient.register(modBus, NeoForge.EVENT_BUS);
         }
     }
 }

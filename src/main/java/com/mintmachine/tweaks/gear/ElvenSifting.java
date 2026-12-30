@@ -7,7 +7,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-/** What a pickaxe with {@link GearTraits#ELVEN_SIFTING} leaves out of a block's drops: Botania's tags; sneaking keeps the second one. */
+/**
+ * What a pickaxe with {@link GearTraits#ELVEN_SIFTING} leaves out of a block's drops: Botania's tags; sneaking keeps
+ * the second one.
+ */
 public final class ElvenSifting {
     private static final TagKey<Item> DISPOSABLE = tag("disposable");
     private static final TagKey<Item> SEMI_DISPOSABLE = tag("semi_disposable");
@@ -20,7 +23,8 @@ public final class ElvenSifting {
     }
 
     public static boolean clears(Entity miner, ItemStack tool, ItemStack drop) {
-        return !drop.isEmpty() && (drop.is(DISPOSABLE) || drop.is(SEMI_DISPOSABLE) && !(miner != null && miner.isShiftKeyDown()))
+        return !drop.isEmpty()
+                && (drop.is(DISPOSABLE) || drop.is(SEMI_DISPOSABLE) && !(miner != null && miner.isShiftKeyDown()))
                 && GearTraits.has(tool, GearTraits.ELVEN_SIFTING);
     }
 }

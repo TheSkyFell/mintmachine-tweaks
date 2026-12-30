@@ -60,10 +60,12 @@ public final class EndgameSettings {
             return;
         }
         JsonObject out = new JsonObject();
-        out.addProperty("_about", "Create: Mint & Machine - Pack Tweaks, the endgame. Striking a Sovereign opens the recipes for the"
-                + " creative items to that player. creative_recipes_in_multiplayer: they always work in single player;"
-                + " true also lets them work on a server and in a world opened to LAN (a server needs a restart)."
-                + " announce: tell everyone on the server when someone strikes a Sovereign.");
+        out.addProperty(
+                "_about",
+                "Create: Mint & Machine - Pack Tweaks, the endgame. Striking a Sovereign opens the recipes for the"
+                        + " creative items to that player. creative_recipes_in_multiplayer: they always work in single"
+                        + " player; true also lets them work on a server and in a world opened to LAN (a server needs a"
+                        + " restart). announce: tell everyone on the server when someone strikes a Sovereign.");
         out.addProperty("creative_recipes_in_multiplayer", false);
         out.addProperty("announce", true);
         try {

@@ -23,8 +23,11 @@ import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
  */
 public final class WornTanks {
     private static final boolean CURIOS = ModList.get() != null && ModList.get().isLoaded("curios");
-    private static final ResourceLocation BACK_JETPACK = ResourceLocation.fromNamespaceAndPath("create_sa", "curios_jetpack");
-    /** What Create Stuff and Netherite Additions' jetpack and exoskeleton hold; the overlay takes 1600 for all items. */
+    private static final ResourceLocation BACK_JETPACK =
+            ResourceLocation.fromNamespaceAndPath("create_sa", "curios_jetpack");
+    /**
+     * What Create Stuff and Netherite Additions' jetpack and exoskeleton hold; the overlay takes 1600 for all items.
+     */
     private static final double NETHERITE_CAPACITY = 6400;
 
     private static Player seenPlayer;

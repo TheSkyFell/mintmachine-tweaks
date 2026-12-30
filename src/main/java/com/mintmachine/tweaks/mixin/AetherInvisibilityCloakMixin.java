@@ -16,8 +16,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "com.aetherteam.aether.item.accessories.cape.InvisibilityCloakItem", remap = false)
 abstract class AetherInvisibilityCloakMixin {
-    @Inject(method = "onUnequip(Lnet/minecraft/world/item/ItemStack;Lio/wispforest/accessories/api/slot/SlotReference;)V",
-            at = @At("TAIL"), require = 0)
+    @Inject(
+            method =
+                    "onUnequip(Lnet/minecraft/world/item/ItemStack;Lio/wispforest/accessories/api/slot/SlotReference;)V",
+            at = @At("TAIL"),
+            require = 0)
     private void mintmachine_tweaks$endInvisibility(ItemStack stack, SlotReference reference, CallbackInfo ci) {
         CloakInvisibility.afterUnequip(reference.entity());
     }
