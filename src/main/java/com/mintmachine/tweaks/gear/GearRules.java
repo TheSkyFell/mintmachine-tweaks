@@ -5,6 +5,9 @@ public final class GearRules {
     /** Blocks a scythe reaches to each side, by tier (I to V): 5x5, 7x7, 11x11, 13x13, 17x17, as Mystical Agriculture's best of each tier. */
     private static final int[] REACH = {2, 3, 5, 6, 8};
 
+    /** Forgotten metal against the Undergarden's creatures and blocks. */
+    public static final float UNDERGARDEN_MIGHT = 1.5F;
+
     private GearRules() {
     }
 
@@ -20,6 +23,11 @@ public final class GearRules {
     /** Half as much meat again, rounded up, as Hearth and Harvest's cleavers. */
     public static int extraMeat(int meat) {
         return meat <= 0 ? 0 : (meat + 1) / 2;
+    }
+
+    /** Knightmetal, as in the Twilight Forest: axes hit bare targets harder, everything else armored ones. */
+    public static float knightlyBonus(boolean axe, boolean armored) {
+        return axe != armored ? 2.0F : 0.0F;
     }
 
     /** Points of wear that mana mends in one go. */

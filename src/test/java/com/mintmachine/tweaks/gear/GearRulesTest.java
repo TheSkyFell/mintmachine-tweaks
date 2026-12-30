@@ -41,4 +41,12 @@ class GearRulesTest {
         assertEquals(11, GearRules.beamCooldown(12.5F));
         assertEquals(4, GearRules.beamCooldown(1F));
     }
+
+    @Test
+    void knightmetalAxesHitBareTargetsAndTheRestArmoredOnes() {
+        assertEquals(2.0F, GearRules.knightlyBonus(false, true));
+        assertEquals(0.0F, GearRules.knightlyBonus(false, false));
+        assertEquals(2.0F, GearRules.knightlyBonus(true, false));
+        assertEquals(0.0F, GearRules.knightlyBonus(true, true));
+    }
 }

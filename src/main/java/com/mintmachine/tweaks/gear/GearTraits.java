@@ -41,6 +41,10 @@ public final class GearTraits {
     public static final String UNDEAD_REVIVE = "undead_revive";
     public static final String GHOST_DODGE = "ghost_dodge";
     public static final String GHOST_STEP = "ghost_step";
+    /** Awakened supremium, all four pieces: flight. */
+    public static final String SKYBORNE = "skyborne";
+    public static final String KNIGHTLY = "knightly";
+    public static final String UNDERGARDEN_MIGHT = "undergarden_might";
 
     static final EquipmentSlot[] ARMOR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
