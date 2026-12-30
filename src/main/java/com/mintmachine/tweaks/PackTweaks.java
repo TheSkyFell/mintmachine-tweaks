@@ -111,7 +111,9 @@ public final class PackTweaks {
         }
         com.mintmachine.tweaks.gear.GearPowers.register(modBus);
         com.mintmachine.tweaks.gear.MetalPowers.register(modBus);
-        com.mintmachine.tweaks.gear.KnifeCleaver.register();
+        if (ModList.get().isLoaded("hearthandharvest")) {
+            com.mintmachine.tweaks.gear.KnifeCleaver.register();
+        }
         com.mintmachine.tweaks.bosses.BossFights.register(modBus);
         com.mintmachine.tweaks.bosses.BossArenas.register(container);
         Endgame.register(modBus, FMLEnvironment.dist == Dist.CLIENT);
