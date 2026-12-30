@@ -1,0 +1,132 @@
+{
+  "values": [
+    {
+      "id": "silentgear:knife",
+      "required": false
+    },
+    {
+      "id": "arsdelight:enchanters_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:diamond_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:flint_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:golden_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:iron_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:netherite_knife",
+      "required": false
+    },
+    {
+      "id": "farmersknives:brass_knife",
+      "required": false
+    },
+    {
+      "id": "farmersknives:copper_knife",
+      "required": false
+    },
+    {
+      "id": "farmersknives:fiery_knife",
+      "required": false
+    },
+    {
+      "id": "farmersknives:ironwood_knife",
+      "required": false
+    },
+    {
+      "id": "farmersknives:knightmetal_knife",
+      "required": false
+    },
+    {
+      "id": "farmersknives:steeleaf_knife",
+      "required": false
+    },
+    {
+      "id": "farmersknives:zinc_knife",
+      "required": false
+    },
+    {
+      "id": "mysticaldelight:awakened_supremium_knife",
+      "required": false
+    },
+    {
+      "id": "mysticaldelight:imperium_knife",
+      "required": false
+    },
+    {
+      "id": "mysticaldelight:inferium_knife",
+      "required": false
+    },
+    {
+      "id": "mysticaldelight:prudentium_knife",
+      "required": false
+    },
+    {
+      "id": "mysticaldelight:supremium_knife",
+      "required": false
+    },
+    {
+      "id": "mysticaldelight:tertium_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:fiery_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:ice_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:ironwood_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:knightmetal_knife",
+      "required": false
+    },
+    {
+      "id": "twilightdelight:steeleaf_knife",
+      "required": false
+    },
+    {
+      "id": "undergardendelight:brute_tusk_knife",
+      "required": false
+    },
+    {
+      "id": "undergardendelight:cloggrum_knife",
+      "required": false
+    },
+    {
+      "id": "undergardendelight:depthrock_knife",
+      "required": false
+    },
+    {
+      "id": "undergardendelight:forgotten_knife",
+      "required": false
+    },
+    {
+      "id": "undergardendelight:frosteel_knife",
+      "required": false
+    },
+    {
+      "id": "undergardendelight:rogdorium_knife",
+      "required": false
+    },
+    {
+      "id": "undergardendelight:utherium_knife",
+      "required": false
+    }
+  ]
+}

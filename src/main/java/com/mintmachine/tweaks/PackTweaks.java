@@ -62,6 +62,9 @@ import net.neoforged.fml.loading.FMLEnvironment;
  * {@link com.mintmachine.tweaks.bosses.BossFights}: a limit on what one hit does to a boss, and Ash Of Sin's scaling by
  * nearby players put right ({@link com.mintmachine.tweaks.bosses.AshOfSinScaling}).
  * {@link com.mintmachine.tweaks.bosses.BossArenas}: bosses with an arena return to it after a time, with a countdown.
+ * {@link com.mintmachine.tweaks.gear.GearPowers}: what the perks of Ignitium, Cursium, Manasteel, Elementium, Terrasteel
+ * and Gaia Spirit do on gear built from parts. {@link com.mintmachine.tweaks.gear.GearContent}: the scythe as a shape for
+ * Silent Gear. {@link com.mintmachine.tweaks.gear.KnifeCleaver}: kitchen knives do a cleaver's jobs.
  * {@link StoragePaths}: chests, barrels, limited barrels, shulker boxes, tanks and backpacks after netherite.
  */
 @Mod(PackTweaks.MOD_ID)
@@ -102,6 +105,11 @@ public final class PackTweaks {
             com.mintmachine.tweaks.compat.TaczGunBalance.register();
         }
         com.mintmachine.tweaks.compat.bows.BowBalance.register();
+        if (ModList.get().isLoaded("silentgear")) {
+            com.mintmachine.tweaks.gear.GearContent.register(modBus);
+        }
+        com.mintmachine.tweaks.gear.GearPowers.register(modBus);
+        com.mintmachine.tweaks.gear.KnifeCleaver.register();
         com.mintmachine.tweaks.bosses.BossFights.register(modBus);
         com.mintmachine.tweaks.bosses.BossArenas.register(container);
         Endgame.register(modBus, FMLEnvironment.dist == Dist.CLIENT);
@@ -113,6 +121,9 @@ public final class PackTweaks {
             ExtraTooltips.register(modBus);
             BlockNotices.register(modBus);
             ElytraKey.register(modBus, container);
+            if (ModList.get().isLoaded("silentgear")) {
+                com.mintmachine.tweaks.client.GearPowersClient.register();
+            }
         }
     }
 }

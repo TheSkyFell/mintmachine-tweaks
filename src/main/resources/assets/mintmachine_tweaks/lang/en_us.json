@@ -195,5 +195,10 @@
   "message.mintmachine_tweaks.boss_arena.text.ready": "has returned",
   "message.mintmachine_tweaks.boss_arena.text.altar": "Right-click the altar to begin",
   "message.mintmachine_tweaks.boss_arena.text.step_back": "Leave the wreck to begin",
-  "message.mintmachine_tweaks.boss_arena.retired": "Bosses return to their arenas by themselves now"
+  "message.mintmachine_tweaks.boss_arena.retired": "Bosses return to their arenas by themselves now",
+  "item.mintmachine_tweaks.scythe": "Scythe",
+  "item.mintmachine_tweaks.scythe.nameProper": "%s Scythe",
+  "item.mintmachine_tweaks.scythe_blade": "Scythe Blade",
+  "item.mintmachine_tweaks.scythe_blade.nameProper": "%s Scythe Blade",
+  "gearType.mintmachine_tweaks.scythe": "Scythe"
 }
