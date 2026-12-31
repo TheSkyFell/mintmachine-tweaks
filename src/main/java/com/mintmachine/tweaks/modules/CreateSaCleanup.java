@@ -23,12 +23,14 @@ import net.minecraft.resources.ResourceLocation;
  * Create Stuff 'N Additions (and its Create Stuff &amp; Netherite Additions add-on), trimmed to what the pack doesn't
  * already have. Uncraftable (and hidden from JEI by {@link CreateSaHidden}): its own netherite jetpack and exoskeleton
  * when the add-on (create_nj) is installed; its copper and brass armor and tools (VanillaBackport has the copper set,
- * Create: Ironworks the brass set); and jetpacks from any mod other than these two. Recipes that used one of them take
- * the kept equivalent instead (VanillaBackport's copper, Ironworks' brass, the add-on's netherite). Items are matched
- * by name, so exact ids don't need to be known. Was the recipe part of create_sa_cleanup.js.
+ * Create: Ironworks the brass set); and every jetpack but one mod's. With Create Jetpack installed that mod is Create
+ * Jetpack, and these two mods' jetpacks go; without it theirs stay. Recipes that used one of these items take the kept
+ * equivalent instead (VanillaBackport's copper, Ironworks' brass, the add-on's netherite). Items are matched by name,
+ * so exact ids don't need to be known. Was the recipe part of create_sa_cleanup.js.
  */
 public final class CreateSaCleanup implements RecipeModule {
     private static final String NAMESPACE = "create_sa";
+    private static final String CREATE_JETPACK = "create_jetpack";
     private static final List<String> KEEP_JETPACKS_FROM = List.of("create_sa", "create_nj");
     private static final Pattern SA_GEAR = Pattern.compile(
             "^(copper|brass)_(helmet|chestplate|leggings|boots|sword|pickaxe|axe|shovel|hoe)$");
@@ -51,10 +53,11 @@ public final class CreateSaCleanup implements RecipeModule {
 
     static List<String> hidden(Predicate<String> modLoaded) {
         List<String> out = new ArrayList<>();
+        boolean createJetpack = modLoaded.test(CREATE_JETPACK);
         for (ResourceLocation rl : BuiltInRegistries.ITEM.keySet()) {
             String ns = rl.getNamespace();
             String path = rl.getPath();
-            boolean jetpack = path.contains("jetpack") && !KEEP_JETPACKS_FROM.contains(ns);
+            boolean jetpack = path.contains("jetpack") && !keepsJetpack(ns, path, createJetpack);
             boolean dupeGear = ns.equals(NAMESPACE) && SA_GEAR.matcher(path).matches();
             if (jetpack || dupeGear) {
                 out.add(rl.toString());
@@ -66,6 +69,13 @@ public final class CreateSaCleanup implements RecipeModule {
             }
         }
         return out;
+    }
+
+    /** Create Jetpack's own, and what other mods make for it (Sophisticated Air Tank's create_jetpack_upgrade). */
+    static boolean keepsJetpack(String namespace, String path, boolean createJetpack) {
+        return createJetpack
+                ? namespace.equals(CREATE_JETPACK) || path.contains(CREATE_JETPACK)
+                : KEEP_JETPACKS_FROM.contains(namespace);
     }
 
     static String equivalentOf(String id) {
@@ -97,7 +107,7 @@ public final class CreateSaCleanup implements RecipeModule {
         Map<String, String> swaps = new LinkedHashMap<>();
         for (String id : hidden) {
             String eq = equivalentOf(id);
-            if (eq != null && recipes.itemExists(eq)) {
+            if (eq != null && !hiddenIds.contains(eq) && recipes.itemExists(eq)) {
                 swaps.put(id, eq);
             }
         }

@@ -38,6 +38,9 @@ The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJ
 - **(1.26.0) JEI lists built gear by metal** (client). With Silent Gear, every part, handle and piece of gear that the
   recipes can make is in JEI under its own name, with its own recipe: a search for "iron pickaxe" finds it. Silent Gear's
   blank parts, example gear and one-recipe-a-shape page are left out.
+- **(1.27.0) One mod's jetpacks.** With Create Jetpack installed, its jetpacks are the ones that can be made, and Create
+  Stuff 'N Additions' and its netherite add-on's can't (they are hidden in JEI; ones players own keep working). Without
+  it, everything is as before.
 - **(1.25.0) Finished gear in recipes and chests.** With Silent Gear, the ingredient type `mintmachine_tweaks:built_gear`
   takes any piece of the same shape and metal, worn, repaired or enchanted, so that a recipe can ask for a built netherite
   chestplate. `build_gear` loot can list a finished piece in place of parts, and recipes of any mod can make one:
