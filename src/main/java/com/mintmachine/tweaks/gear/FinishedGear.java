@@ -1,6 +1,7 @@
 package com.mintmachine.tweaks.gear;
 
 import com.mintmachine.tweaks.PackTweaks;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -10,6 +11,9 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.silentchaos512.gear.api.item.GearItem;
+import net.silentchaos512.gear.gear.material.MaterialInstance;
+import net.silentchaos512.gear.gear.part.PartInstance;
+import net.silentchaos512.gear.item.CompoundPartItem;
 import net.silentchaos512.gear.util.GearData;
 
 import java.lang.reflect.Field;
@@ -62,6 +66,18 @@ public final class FinishedGear {
             GearData.getProperties(stack); // works them out if there are none
         }
         return stack;
+    }
+
+    /** The first material of a cast part, or of a gear item's main part; null for other items and blank ones. */
+    public static ResourceLocation mainMetal(ItemStack stack) {
+        ItemStack part = stack;
+        if (stack.getItem() instanceof GearItem) {
+            PartInstance main = GearData.getConstruction(stack).getPrimaryPart();
+            part = main == null ? ItemStack.EMPTY : main.getItem();
+        }
+        MaterialInstance material =
+                part.getItem() instanceof CompoundPartItem ? CompoundPartItem.getPrimaryMaterial(part) : null;
+        return material == null ? null : material.getId();
     }
 
     /** Recipes only hand out copies of their result, so the stack they keep is found in their fields. */

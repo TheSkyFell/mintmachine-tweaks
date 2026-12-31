@@ -35,6 +35,9 @@ The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJ
 - **(1.12.1) A broken block inventory no longer crashes Split the Atom's radiation scan.** The scan reads every block inventory near players and mobs; a block whose item handler had no inventory behind it stopped the server on each load. Such a block is now skipped and named in the log (block, position, dimension) once per game start. Everything else is scanned as before.
 - **(1.12.2) Broken chests and Meadow's cookpot no longer crash hoppers, funnels and other mods.** A chest with nothing behind its item handler (vanilla, Quark, Vanilla Backport copper) now counts as having no inventory for every mod that asks, and is named in the log (block, position, dimension) once per game start. Let's Do: Create Filter reads a sixth slot of Meadow's cookpot and cooking frame, which have five; that slot is now empty, so a hopper or chute below them is safe.
 - **(1.12.3) The backpack tab opens a backpack worn in an accessory slot.** Yukami's Sophisticated Backpack Tab does nothing when it finds two matching backpacks, and with Accessories' Curios layer a worn one is listed twice, by Accessories and by Curios. The Curios repeat is now skipped; two identical worn backpacks still count as two. Client only.
+- **(1.26.0) JEI lists built gear by metal** (client). With Silent Gear, every part, handle and piece of gear that the
+  recipes can make is in JEI under its own name, with its own recipe: a search for "iron pickaxe" finds it. Silent Gear's
+  blank parts, example gear and one-recipe-a-shape page are left out.
 - **(1.25.0) Finished gear in recipes and chests.** With Silent Gear, the ingredient type `mintmachine_tweaks:built_gear`
   takes any piece of the same shape and metal, worn, repaired or enchanted, so that a recipe can ask for a built netherite
   chestplate. `build_gear` loot can list a finished piece in place of parts, and recipes of any mod can make one:

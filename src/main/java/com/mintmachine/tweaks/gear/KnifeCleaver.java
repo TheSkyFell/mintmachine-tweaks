@@ -17,6 +17,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -86,9 +87,7 @@ public final class KnifeCleaver {
         if (knife.isEmpty()) {
             return;
         }
-        ThrownCleaver thrown = new ThrownCleaver(level, player, knife);
-        thrown.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 2.0F, 1.0F);
-        level.addFreshEntity(thrown);
+        Entity thrown = Throw.at(level, player, knife);
         SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(
                 ResourceLocation.fromNamespaceAndPath("hearthandharvest", "items.cleaver.throw"));
         if (sound != null) {
@@ -96,6 +95,16 @@ public final class KnifeCleaver {
         }
         if (!player.getAbilities().instabuild) {
             player.getInventory().removeItem(knife);
+        }
+    }
+
+    /** On its own, so that this class loads without Hearth and Harvest: JEI asks every knife about enchantments. */
+    private static final class Throw {
+        static Entity at(Level level, Player player, ItemStack knife) {
+            ThrownCleaver thrown = new ThrownCleaver(level, player, knife);
+            thrown.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 2.0F, 1.0F);
+            level.addFreshEntity(thrown);
+            return thrown;
         }
     }
 

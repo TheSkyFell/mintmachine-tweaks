@@ -7,10 +7,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import net.neoforged.neoforge.common.crafting.IngredientType;
-import net.silentchaos512.gear.gear.material.MaterialInstance;
-import net.silentchaos512.gear.gear.part.PartInstance;
-import net.silentchaos512.gear.item.CompoundPartItem;
-import net.silentchaos512.gear.util.GearData;
 
 import java.util.stream.Stream;
 
@@ -39,15 +35,8 @@ public final class BuiltGearIngredient implements ICustomIngredient {
         if (!stack.is(gear.getItem())) {
             return false;
         }
-        ResourceLocation metal = mainMetal(gear);
-        return metal != null && metal.equals(mainMetal(stack));
-    }
-
-    /** The first material of a gear item's main part, or null. */
-    private static ResourceLocation mainMetal(ItemStack stack) {
-        PartInstance part = GearData.getConstruction(stack).getPrimaryPart();
-        MaterialInstance material = part == null ? null : CompoundPartItem.getPrimaryMaterial(part.getItem());
-        return material == null ? null : material.getId();
+        ResourceLocation metal = FinishedGear.mainMetal(gear);
+        return metal != null && metal.equals(FinishedGear.mainMetal(stack));
     }
 
     @Override
