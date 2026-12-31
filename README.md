@@ -41,6 +41,9 @@ The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJ
 - **(1.27.0) One mod's jetpacks.** With Create Jetpack installed, its jetpacks are the ones that can be made, and Create
   Stuff 'N Additions' and its netherite add-on's can't (they are hidden in JEI; ones players own keep working). Without
   it, everything is as before.
+- **(1.27.1) Crucibles and Tessellate; the accessories key.** Slag n' Embers' Crucibles no longer crash the server when
+  Tessellate ticks machines on several threads. The accessories screen closes on its key only with the same Alt, Shift or
+  Ctrl: with Alt + 2, a plain 2 swaps items again instead of closing it.
 - **(1.25.0) Finished gear in recipes and chests.** With Silent Gear, the ingredient type `mintmachine_tweaks:built_gear`
   takes any piece of the same shape and metal, worn, repaired or enchanted, so that a recipe can ask for a built netherite
   chestplate. `build_gear` loot can list a finished piece in place of parts, and recipes of any mod can make one:

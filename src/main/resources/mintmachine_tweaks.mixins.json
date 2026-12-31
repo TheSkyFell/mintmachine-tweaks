@@ -15,6 +15,7 @@
     "BotaniaInvisibilityCloakMixin",
     "CraftResultSlotExtMixin",
     "CraftingMenuMixin",
+    "CrucibleQueueMixin",
     "CuriosSlotCheckMixin",
     "DynamicLanternCuriosSlotMixin",
     "ElvenSiftingMixin",
@@ -45,6 +46,7 @@
   ],
   "client": [
     "AccessoriesScreenAreasMixin",
+    "AccessoriesScreenKeyMixin",
     "FuelOverlayDataMixin",
     "FuelOverlaySpriteMixin",
     "FuelOverlayTextMixin",
