@@ -35,6 +35,12 @@ The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJ
 - **(1.12.1) A broken block inventory no longer crashes Split the Atom's radiation scan.** The scan reads every block inventory near players and mobs; a block whose item handler had no inventory behind it stopped the server on each load. Such a block is now skipped and named in the log (block, position, dimension) once per game start. Everything else is scanned as before.
 - **(1.12.2) Broken chests and Meadow's cookpot no longer crash hoppers, funnels and other mods.** A chest with nothing behind its item handler (vanilla, Quark, Vanilla Backport copper) now counts as having no inventory for every mod that asks, and is named in the log (block, position, dimension) once per game start. Let's Do: Create Filter reads a sixth slot of Meadow's cookpot and cooking frame, which have five; that slot is now empty, so a hopper or chute below them is safe.
 - **(1.12.3) The backpack tab opens a backpack worn in an accessory slot.** Yukami's Sophisticated Backpack Tab does nothing when it finds two matching backpacks, and with Accessories' Curios layer a worn one is listed twice, by Accessories and by Curios. The Curios repeat is now skipped; two identical worn backpacks still count as two. Client only.
+- **(1.25.0) Finished gear in recipes and chests.** With Silent Gear, the ingredient type `mintmachine_tweaks:built_gear`
+  takes any piece of the same shape and metal, worn, repaired or enchanted, so that a recipe can ask for a built netherite
+  chestplate. `build_gear` loot can list a finished piece in place of parts, and recipes of any mod can make one:
+  its numbers, name and look are worked out when the recipes load. What a recipe turns gear into keeps its enchantments
+  and wear, but not the gear's own name and parts. The pack casts armor in one go with it. `mintmachine_tweaks:shown_part`
+  is a Silent Gear part ingredient that shows other items in JEI: bows show string, not the mod's own cord.
 - **(1.24.0) More for gear built from parts.** Perks: `skyborne` (a full suit flies), `knightly` (knightmetal's bonus) and
   `undergarden_might` (forgotten metal's). Shears and shields built with Silent Gear work from a dispenser, and any working shears
   pass a loot table that asks for `minecraft:shears` by name, which some 30 mods do for leaves and wild plants.

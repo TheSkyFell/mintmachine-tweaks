@@ -27,6 +27,7 @@
     "LetsDoFilterOutputMixin",
     "LootModifierOrderMixin",
     "MatchToolShearsMixin",
+    "GearTracesMixin",
     "MixerBuiltGearMixin",
     "RandomizableContainerMixin",
     "RecipeApplyMixin",

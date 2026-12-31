@@ -1,6 +1,7 @@
 package com.mintmachine.tweaks.loot;
 
 import com.mintmachine.tweaks.PackTweaks;
+import com.mintmachine.tweaks.gear.FinishedGear;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -17,6 +18,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 
@@ -30,7 +32,8 @@ import net.neoforged.neoforge.common.loot.LootModifier;
  * "minecraft:stick", "count": 1} ] }}
  * </pre>
  * The optional map "swap" gives a plain item in place of another: {"swap": {"mod:old": "mod:new"}}.
- * If the parts make nothing, the loot stays as it was (logged once for each item).
+ * A single item that no recipe takes is given as it is: finished gear, such as cast armor.
+ * If several parts make nothing, the loot stays as it was (logged once for each item).
  */
 public final class BuiltGearModifier extends LootModifier implements PackLootModifier {
     public static final MapCodec<BuiltGearModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> codecStart(inst)
@@ -78,6 +81,10 @@ public final class BuiltGearModifier extends LootModifier implements PackLootMod
         CraftingInput input = CraftingInput.of(parts.size(), 1, parts.stream().map(ItemStack::copy).toList());
         ItemStack made = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level)
                 .map(r -> r.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+        if (made.isEmpty() && parts.size() == 1) {
+            ItemStack whole = parts.getFirst().copy();
+            return ModList.get().isLoaded("silentgear") ? FinishedGear.finish(whole) : whole;
+        }
         if (made.isEmpty()) {
             PackTweaks.LOG.warn("[Pack Tweaks] build_gear: the parts listed for {} make nothing; it stays in loot", id);
         }
