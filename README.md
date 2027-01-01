@@ -44,6 +44,8 @@ The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJ
 - **(1.27.1) Crucibles and Tessellate; the accessories key.** Slag n' Embers' Crucibles no longer crash the server when
   Tessellate ticks machines on several threads. The accessories screen closes on its key only with the same Alt, Shift or
   Ctrl: with Alt + 2, a plain 2 swaps items again instead of closing it.
+- **(1.27.2) Feeding troughs and Tessellate.** Quark's feeding troughs are safe when Tessellate ticks animals on several
+  threads, also with a Quark version newer than Tessellate's own patch accepts. With that patch in place, this does nothing.
 - **(1.25.0) Finished gear in recipes and chests.** With Silent Gear, the ingredient type `mintmachine_tweaks:built_gear`
   takes any piece of the same shape and metal, worn, repaired or enchanted, so that a recipe can ask for a built netherite
   chestplate. `build_gear` loot can list a finished piece in place of parts, and recipes of any mod can make one:

@@ -19,6 +19,7 @@
     "CuriosSlotCheckMixin",
     "DynamicLanternCuriosSlotMixin",
     "ElvenSiftingMixin",
+    "FeedingTroughMixin",
     "FarmersDelightAbilityIngredientMixin",
     "FarmersKnifeCleaverMixin",
     "FastBenchUtilMixin",
