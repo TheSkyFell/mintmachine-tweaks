@@ -44,8 +44,13 @@ The pack's recipe, tag and tooltip tweaks, read from data files instead of KubeJ
 - **(1.27.1) Crucibles and Tessellate; the accessories key.** Slag n' Embers' Crucibles no longer crash the server when
   Tessellate ticks machines on several threads. The accessories screen closes on its key only with the same Alt, Shift or
   Ctrl: with Alt + 2, a plain 2 swaps items again instead of closing it.
-- **(1.27.2) Feeding troughs and Tessellate.** Quark's feeding troughs are safe when Tessellate ticks animals on several
-  threads, also with a Quark version newer than Tessellate's own patch accepts. With that patch in place, this does nothing.
+- **(1.28.0) Lists that several threads use.** Tessellate ticks mobs and machines on several threads, and some mods keep
+  one plain list for the whole server. Two threads in such a list at once can crash or hang it. Found in a test and fixed:
+  TaCZ's list of changed entities (crashed a test server, without any gun in use), Sophisticated Air Tank's waiting list
+  (in use at every block update), Lootr's list of block replacements and Quark's feeding troughs (Tessellate has its own
+  patch for these, but not for the newest Quark; with that patch in place ours does nothing). About 60 more lists of
+  some 25 mods that could have the same problem are made safe too; they are in `threads/SharedListsTable.java`. A mod that
+  changed such a list is left alone and named in the log.
 - **(1.25.0) Finished gear in recipes and chests.** With Silent Gear, the ingredient type `mintmachine_tweaks:built_gear`
   takes any piece of the same shape and metal, worn, repaired or enchanted, so that a recipe can ask for a built netherite
   chestplate. `build_gear` loot can list a finished piece in place of parts, and recipes of any mod can make one:

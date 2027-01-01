@@ -1,10 +1,10 @@
-package com.mintmachine.tweaks.mixin;
+package com.mintmachine.tweaks.threads.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.mintmachine.tweaks.compat.TroughCache;
-import com.mintmachine.tweaks.compat.TroughPlayers;
+import com.mintmachine.tweaks.threads.TroughCache;
+import com.mintmachine.tweaks.threads.TroughPlayers;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.Animal;

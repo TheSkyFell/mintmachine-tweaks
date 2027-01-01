@@ -1,4 +1,4 @@
-package com.mintmachine.tweaks.compat;
+package com.mintmachine.tweaks.threads;
 
 import com.google.common.collect.MapMaker;
 

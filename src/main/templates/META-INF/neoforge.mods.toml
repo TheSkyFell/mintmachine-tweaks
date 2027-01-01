@@ -20,6 +20,9 @@ config="mintmachine_tweaks.mixins.json"
 [[mixins]]
 config="mintmachine_tweaks.storage.mixins.json"
 
+[[mixins]]
+config="mintmachine_tweaks.threads.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"

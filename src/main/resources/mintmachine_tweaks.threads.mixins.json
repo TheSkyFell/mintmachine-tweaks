@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.mintmachine.tweaks.threads.mixin",
+  "plugin": "com.mintmachine.tweaks.threads.mixin.SharedListsPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FeedingTroughMixin",
+    "SharedListsInterfaceMixin",
+    "SharedListsMixin",
+    "TaczChangedEntitiesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

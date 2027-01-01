@@ -83,6 +83,7 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.11.0'
     testImplementation 'com.google.guava:guava:32.1.2-jre'
+    testImplementation 'it.unimi.dsi:fastutil:8.5.12'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
