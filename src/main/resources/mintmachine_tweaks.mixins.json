@@ -47,6 +47,7 @@
   "client": [
     "AccessoriesScreenAreasMixin",
     "AccessoriesScreenKeyMixin",
+    "BossesRiseRollGuiMixin",
     "FuelOverlayDataMixin",
     "FuelOverlaySpriteMixin",
     "FuelOverlayTextMixin",

@@ -101,7 +101,8 @@ public final class ElytraKey {
         tell(player, enabled);
     }
 
-    private static boolean isEnabled() {
+    /** Whether Space in midair opens the elytra (the key's setting); shown by the HUD's elytra badge. */
+    public static boolean isEnabled() {
         return !SPEC.isLoaded() || ENABLED.get();
     }
 

@@ -18,6 +18,7 @@ import com.mojang.logging.LogUtils;
 
 import com.mintmachine.tweaks.client.BlockNotices;
 import com.mintmachine.tweaks.client.ElytraKey;
+import com.mintmachine.tweaks.client.hud.HudTrackers;
 import com.mintmachine.tweaks.client.ExtraTooltips;
 import com.mintmachine.tweaks.compat.AbilityItems;
 import com.mintmachine.tweaks.compat.AccessoriesResend;
@@ -136,6 +137,7 @@ public final class PackTweaks {
             ExtraTooltips.register(modBus);
             BlockNotices.register(modBus);
             ElytraKey.register(modBus, container);
+            HudTrackers.register(modBus, container);
             if (ModList.get().isLoaded("silentgear")) {
                 GearPowersClient.register();
             }
