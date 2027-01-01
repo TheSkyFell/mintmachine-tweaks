@@ -1,5 +1,6 @@
 package com.mintmachine.tweaks.client;
 
+import com.mintmachine.tweaks.compat.ParCoolGrip;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.ChatFormatting;
@@ -10,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -22,8 +24,10 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * A key (Alt + F) that turns the elytra off and on. While it's off, Space in midair doesn't open it, so a jetpack on
  * the same key can be used alone; turning it off while gliding folds it. On, everything is as without this mod, and
- * the jetpacks boost the glide. Covers whatever glides through Minecraft's own check: a worn elytra, one in an
- * accessory slot (Caelus) and the glide of other mods' armor. Client only, so it works on any server.
+ * the jetpacks boost the glide. Hanging on a ledge with ParCool, Space climbs up and leaves it closed.
+ *
+ * <p>Covers whatever glides through Minecraft's own check: a worn elytra, one in an accessory slot (Caelus) and the
+ * glide of other mods' armor. Client only, so it works on any server.
  */
 public final class ElytraKey {
     private static final ModConfigSpec SPEC;
@@ -41,6 +45,8 @@ public final class ElytraKey {
     private static final KeyMapping KEY = new KeyMapping("key.mintmachine_tweaks.toggle_elytra",
             KeyConflictContext.IN_GAME, KeyModifier.ALT, InputConstants.Type.KEYSYM, InputConstants.KEY_F,
             "key.categories.movement");
+
+    private static final boolean PARCOOL = ModList.get().isLoaded("parcool");
 
     /** Whether the player was told in this world that the elytra is off. */
     private static boolean reminded;
@@ -68,6 +74,9 @@ public final class ElytraKey {
      * @return true to leave the elytra closed
      */
     public static boolean keepsClosed(LocalPlayer player) {
+        if (PARCOOL && ParCoolGrip.preventsGliding(player)) {
+            return true;
+        }
         if (isEnabled()) {
             return false;
         }
